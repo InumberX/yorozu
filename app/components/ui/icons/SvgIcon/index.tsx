@@ -4,6 +4,7 @@ export const SVG_ICON_VARIANT = {
   ANIMATED_IMAGES: 'animatedImages',
   CHEVRON_FORWARD: 'chevronForward',
   CHECK: 'check',
+  ERROR: 'error',
   FILTER: 'filter',
   TOOL_ADD: 'toolAdd',
   TOOL_IMAGE: 'toolImage',

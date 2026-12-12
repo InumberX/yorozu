@@ -60,6 +60,15 @@ export const svgIcon__check = style({
   },
 })
 
+export const svgIcon__error = style({
+  '@layer': {
+    [cssLayerComponentUiLow]: {
+      WebkitMaskImage: `url(/assets/img/icon-error.svg?${CACHE_BUSTER})`,
+      maskImage: `url(/assets/img/icon-error.svg?${CACHE_BUSTER})`,
+    },
+  },
+})
+
 export const svgIcon__filter = style({
   '@layer': {
     [cssLayerComponentUiLow]: {

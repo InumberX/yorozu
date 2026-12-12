@@ -64,8 +64,8 @@ describe('InputRadioCard', () => {
       result = renderWithProviders(<Harness defaultFormat="webp" onChange={handleChange} />)
     })
 
-    test('legend で名前の付いたグループに、選択肢が並ぶ', () => {
-      const group = result.getByRole('group', { name: '出力形式' })
+    test('legend で名前の付いたラジオボタンのグループに、選択肢が並ぶ', () => {
+      const group = result.getByRole('radiogroup', { name: '出力形式' })
       expect(group.querySelectorAll('input[type="radio"]')).toHaveLength(2)
     })
 
@@ -89,7 +89,7 @@ describe('InputRadioCard', () => {
     test('検証に失敗すると、グループにエラーが結び付く', async () => {
       fireEvent.click(result.getByRole('button', { name: '送信' }))
 
-      const group = result.getByRole('group', { name: '出力形式' })
+      const group = result.getByRole('radiogroup', { name: '出力形式' })
       await waitFor(() => expect(group).toHaveAccessibleDescription('選んでください'))
       expect(result.getByRole('radio', { name: 'WebP' }).getAttribute('aria-invalid')).toBe('true')
     })

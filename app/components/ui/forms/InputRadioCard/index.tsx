@@ -28,8 +28,9 @@ export type InputRadioCardProps = {
   onChange?: (event: React.ChangeEvent<HTMLInputElement>, newValue: string) => void
 }
 
-// 選択肢から 1 つを選ぶ、カード型のラジオボタン。
-// 本物の radio を見えない形で重ね、カードの枠と面は radio の状態から描く。
+// 選択肢から 1 つを選ぶラジオボタン。選択肢全体が label なので、どこを押しても選べる。
+// 本物の radio を見えない形で重ね、印（円と点）と面は radio の状態から描く。
+// 矢印キーでの移動はネイティブの radio の動きのまま。
 export const InputRadioCard = ({
   id,
   inputProps,
@@ -44,13 +45,20 @@ export const InputRadioCard = ({
   const hasErrors = !!errors?.length
   const describedBy = joinIds(hasErrors && getErrorId(id), !!helperText && getDescriptionId(id))
 
+  const legendId = `${id}-legend`
+
   return (
+    // fieldset のままラジオボタンのグループとして読ませる。名前は見えている legend から取る。
     <fieldset
+      role="radiogroup"
       className={[styles.inputRadioCard, className].filter(Boolean).join(' ')}
+      aria-labelledby={legendId}
       aria-describedby={describedBy}
       disabled={isDisabled}
     >
-      <legend className={styles.inputRadioCard_legend}>{legend}</legend>
+      <legend id={legendId} className={styles.inputRadioCard_legend}>
+        {legend}
+      </legend>
 
       <div className={styles.inputRadioCard_items}>
         {inputProps.map(({ key, ...props }, i) => {
@@ -72,14 +80,17 @@ export const InputRadioCard = ({
                   onChange?.(event, event.currentTarget.value)
                 }}
               />
-              <span id={labelId} className={styles.inputRadioCard_label}>
-                {option?.label}
-              </span>
-              {option?.note && (
-                <span id={noteId} className={styles.inputRadioCard_note}>
-                  {option.note}
+              <span aria-hidden="true" className={styles.inputRadioCard_mark} />
+              <span className={styles.inputRadioCard_body}>
+                <span id={labelId} className={styles.inputRadioCard_label}>
+                  {option?.label}
                 </span>
-              )}
+                {option?.note && (
+                  <span id={noteId} className={styles.inputRadioCard_note}>
+                    {option.note}
+                  </span>
+                )}
+              </span>
             </label>
           )
         })}
