@@ -6,8 +6,8 @@ import { cssVariables } from '~/styles/variables/css-variables.css'
 
 // テキスト入力・プルダウンの枠と面。入力中（:focus）は枠を主色に、面を薄い緑に変える。
 // フォーカスはこの枠の変化で示すので、ほかの部品のアンバーの輪郭は出さない（docs/design-guideline.md）。
-// 部品が自分の selectors を持つときは引数で渡す。スタイルの側で selectors を書くと、ここの
-// selectors がまるごと置き換わり、フォーカスとエラーの見た目が消えるため。
+// 部品が自分の selectors を持つときは引数で渡す。スタイルの側で selectors を書くと、
+// 片方がもう片方をまるごと置き換え、フォーカスとエラーの見た目か部品の指定が消えるため。
 export const getFormField = (selectors: NonNullable<StyleRule['selectors']> = {}): StyleRule => {
   return {
     border: `1px solid ${getLineColor(0.3)}`,

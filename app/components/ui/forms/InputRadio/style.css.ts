@@ -58,7 +58,8 @@ export const inputRadio_input = style({
 
 // 選択肢全体。未選択は枠も面もなく、選ぶと薄い緑の面を敷く。
 // 枠は透明で残し、エラーのときだけ色を付ける。
-// 文字の指定はラベルの文字で、印（_mark）も受け継ぐ。印の高さ 1lh がラベルの 1 行分になる。
+// ラベルの文字の種類と大きさをここで決め、ラベルと印（_mark）が受け継ぐ。
+// 印の高さ 1lh がラベルの 1 行分になるようにするため。
 export const inputRadio_item = style({
   '@layer': {
     [cssLayerComponentUiMiddle]: {
@@ -68,11 +69,11 @@ export const inputRadio_item = style({
       alignItems: 'start',
       columnGap: 10,
       paddingBlock: 12,
-      fontFamily: cssVariables.font.family.mono,
-      fontSize: getFontSize(16),
       paddingInline: 14,
       border: '1px solid transparent',
       backgroundColor: 'transparent',
+      fontFamily: cssVariables.font.family.mono,
+      fontSize: getFontSize(16),
       color: cssVariables.color.font.white.hex,
       cursor: 'pointer',
       transition: getTransition([
@@ -184,6 +185,7 @@ export const inputRadio_note = style({
       ...fontCaption,
       display: 'block',
       marginBlockStart: 4,
+      // 選択肢全体の等幅の文字を受け継がず、本文の書体に戻す
       fontFamily: cssVariables.font.family.main,
       color: cssVariables.color.font.pale.hex,
     },

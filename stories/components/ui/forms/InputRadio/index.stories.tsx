@@ -20,7 +20,7 @@ type Args = {
 
 const InputRadioStory = ({ legend, helperText, isDisabled, defaultFormat }: Args) => {
   const [form, fields] = useForm({
-    id: 'story-input-radio-card',
+    id: 'story-input-radio',
     defaultValue: { format: defaultFormat },
     shouldValidate: 'onBlur',
     shouldRevalidate: 'onInput',
