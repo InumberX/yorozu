@@ -9,7 +9,7 @@ import { cssVariables } from '~/styles/variables/css-variables.css'
 import { fontCaption, fontMediumBold } from '~/styles/variables/font.css'
 import { cssLayerComponentUiMiddle } from '~/styles/variables/layers.css'
 
-export const inputRadioCard = style({
+export const inputRadio = style({
   '@layer': {
     [cssLayerComponentUiMiddle]: {
       minInlineSize: 0,
@@ -27,7 +27,7 @@ export const inputRadioCard = style({
   },
 })
 
-export const inputRadioCard_legend = style({
+export const inputRadio_legend = style({
   '@layer': {
     [cssLayerComponentUiMiddle]: {
       ...fontMediumBold,
@@ -38,7 +38,7 @@ export const inputRadioCard_legend = style({
   },
 })
 
-export const inputRadioCard_items = style({
+export const inputRadio_items = style({
   '@layer': {
     [cssLayerComponentUiMiddle]: {
       display: 'grid',
@@ -48,7 +48,7 @@ export const inputRadioCard_items = style({
   },
 })
 
-export const inputRadioCard_input = style({
+export const inputRadio_input = style({
   '@layer': {
     [cssLayerComponentUiMiddle]: {
       ...visuallyHidden,
@@ -58,7 +58,8 @@ export const inputRadioCard_input = style({
 
 // 選択肢全体。未選択は枠も面もなく、選ぶと薄い緑の面を敷く。
 // 枠は透明で残し、エラーのときだけ色を付ける。
-export const inputRadioCard_item = style({
+// 文字の指定はラベルの文字で、印（_mark）も受け継ぐ。印の高さ 1lh がラベルの 1 行分になる。
+export const inputRadio_item = style({
   '@layer': {
     [cssLayerComponentUiMiddle]: {
       position: 'relative',
@@ -67,6 +68,8 @@ export const inputRadioCard_item = style({
       alignItems: 'start',
       columnGap: 10,
       paddingBlock: 12,
+      fontFamily: cssVariables.font.family.mono,
+      fontSize: getFontSize(16),
       paddingInline: 14,
       border: '1px solid transparent',
       backgroundColor: 'transparent',
@@ -78,20 +81,20 @@ export const inputRadioCard_item = style({
       ]),
 
       selectors: {
-        [`&:has(${inputRadioCard_input}:checked)`]: {
+        [`&:has(${inputRadio_input}:checked)`]: {
           backgroundColor: getRgba(cssVariables.color.background.primary.rgb, 0.14),
         },
 
-        [`&:has(${inputRadioCard_input}:focus-visible)`]: {
+        [`&:has(${inputRadio_input}:focus-visible)`]: {
           outline: `2px solid ${cssVariables.color.border.accent.hex}`,
           outlineOffset: 3,
         },
 
-        [`&:has(${inputRadioCard_input}[aria-invalid])`]: {
+        [`&:has(${inputRadio_input}[aria-invalid])`]: {
           borderColor: cssVariables.color.border.error.hex,
         },
 
-        [`&:has(${inputRadioCard_input}:disabled)`]: {
+        [`&:has(${inputRadio_input}:disabled)`]: {
           cursor: 'not-allowed',
         },
       },
@@ -99,7 +102,7 @@ export const inputRadioCard_item = style({
       '@media': {
         [getMediaQuery('hover')]: {
           selectors: {
-            [`&:hover:has(${inputRadioCard_input}:enabled:not(:checked))`]: {
+            [`&:hover:has(${inputRadio_input}:enabled:not(:checked))`]: {
               backgroundColor: getRgba(cssVariables.color.background.primary.rgb, 0.1),
             },
           },
@@ -112,16 +115,13 @@ export const inputRadioCard_item = style({
 // 印（直径 14px の円と、選ぶと現れる直径 6px の点）。
 // 高さをラベルの 1 行分（1lh）にして中央に置くので、ラベルの 1 行目の高さにそろう
 // （1 行のラベルでは縦の中央、添え書きのある 2 行では左上になる）。
-export const inputRadioCard_mark = style({
+export const inputRadio_mark = style({
   '@layer': {
     [cssLayerComponentUiMiddle]: {
       display: 'grid',
       placeItems: 'center',
       inlineSize: 14,
       blockSize: '1lh',
-      // 1lh をラベルの行の高さにするため、ラベルと同じ文字の大きさにする
-      fontFamily: cssVariables.font.family.mono,
-      fontSize: getFontSize(16),
 
       selectors: {
         '&::before, &::after': {
@@ -144,7 +144,7 @@ export const inputRadioCard_mark = style({
           transition: getTransition([{ property: 'transform', speed: 0.12 }]),
         },
 
-        [`${inputRadioCard_input}:checked + &::after`]: {
+        [`${inputRadio_input}:checked + &::after`]: {
           transform: 'scale(1)',
         },
       },
@@ -162,7 +162,7 @@ export const inputRadioCard_mark = style({
   },
 })
 
-export const inputRadioCard_body = style({
+export const inputRadio_body = style({
   '@layer': {
     [cssLayerComponentUiMiddle]: {
       minInlineSize: 0,
@@ -170,28 +170,27 @@ export const inputRadioCard_body = style({
   },
 })
 
-export const inputRadioCard_label = style({
+export const inputRadio_label = style({
   '@layer': {
     [cssLayerComponentUiMiddle]: {
       display: 'block',
-      fontFamily: cssVariables.font.family.mono,
-      fontSize: getFontSize(16),
     },
   },
 })
 
-export const inputRadioCard_note = style({
+export const inputRadio_note = style({
   '@layer': {
     [cssLayerComponentUiMiddle]: {
       ...fontCaption,
       display: 'block',
       marginBlockStart: 4,
+      fontFamily: cssVariables.font.family.main,
       color: cssVariables.color.font.pale.hex,
     },
   },
 })
 
-export const inputRadioCard_helperText = style({
+export const inputRadio_helperText = style({
   '@layer': {
     [cssLayerComponentUiMiddle]: {
       ...fontCaption,

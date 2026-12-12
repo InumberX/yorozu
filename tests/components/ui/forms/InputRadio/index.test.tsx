@@ -6,7 +6,7 @@ import { z } from 'zod'
 
 import { renderWithProviders } from '../../../../test-utils'
 
-import { InputRadioCard } from '~/components/ui/forms/InputRadioCard'
+import { InputRadio } from '~/components/ui/forms/InputRadio'
 
 const FORMATS = ['webp', 'avif'] as const
 
@@ -32,7 +32,7 @@ const Harness = ({
 
   return (
     <form {...getFormProps(form)}>
-      <InputRadioCard
+      <InputRadio
         id={fields.format.id}
         inputProps={getCollectionProps(fields.format, { type: 'radio', options: [...FORMATS] })}
         options={[
@@ -49,7 +49,7 @@ const Harness = ({
   )
 }
 
-describe('InputRadioCard', () => {
+describe('InputRadio', () => {
   let result: RenderResult
 
   afterEach(() => {
