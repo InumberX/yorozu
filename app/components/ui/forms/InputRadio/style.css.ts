@@ -31,8 +31,8 @@ export const inputRadio = style({
 // 呼び出し側が、外側の余白と同じ値を入れる（入れなければ広げない）。
 export const inputRadioScrollBleed = createVar()
 
-// 並べ方・大きさ・書体の修飾。fieldset に付け、中の要素が `${修飾} &` で受ける
-export const inputRadio__grid = style({})
+// 並べ方・大きさ・書体の修飾。fieldset に付け、中の要素が `${修飾} &` で受ける。
+// 既定（grid・large・mono）は修飾を付けない
 export const inputRadio__grid4 = style({})
 export const inputRadio__wrap = style({})
 export const inputRadio__scroll = style({
@@ -44,9 +44,7 @@ export const inputRadio__scroll = style({
     },
   },
 })
-export const inputRadio__large = style({})
 export const inputRadio__small = style({})
-export const inputRadio__mono = style({})
 export const inputRadio__text = style({})
 export const inputRadio__textBold = style({})
 export const inputRadio__centered = style({})

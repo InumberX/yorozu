@@ -77,5 +77,10 @@ export const useCropExport = () => {
     [stop]
   )
 
-  return { status, exportImage }
+  // 書き出せなかったことの知らせを消す（設定を変えたとき。今の設定で失敗したように見えないように）
+  const clearFailed = useCallback(() => {
+    setStatus((current) => (current === 'failed' ? 'idle' : current))
+  }, [])
+
+  return { status, exportImage, clearFailed }
 }

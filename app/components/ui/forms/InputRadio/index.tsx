@@ -75,9 +75,9 @@ export const InputRadio = ({
       role="radiogroup"
       className={[
         styles.inputRadio,
-        styles[`inputRadio__${layout}`],
-        styles[`inputRadio__${size}`],
-        styles[`inputRadio__${font}`],
+        layout !== 'grid' && styles[`inputRadio__${layout}`],
+        size !== 'large' && styles[`inputRadio__${size}`],
+        font !== 'mono' && styles[`inputRadio__${font}`],
         isCentered && styles.inputRadio__centered,
         className,
       ]

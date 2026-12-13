@@ -77,7 +77,7 @@ export const CropSizeOptions = ({ state, dispatch, outputSize, outputError }: Pr
           layout="wrap"
           size="small"
           inputProps={CROP_RATIOS.map((item) => ({
-            id: `${id}-ratio-${item.id.replace(':', '-')}`,
+            id: `${id}-ratio-${item.id.replaceAll(':', '-')}`,
             name: `${id}-ratio`,
             value: item.id,
             checked: selection.kind === 'ratio' && selection.id === item.id,
@@ -101,7 +101,7 @@ export const CropSizeOptions = ({ state, dispatch, outputSize, outputError }: Pr
                 className={axis === 'height' ? styles.cropSizeOptions_second : undefined}
                 aria-label={t(axis === 'width' ? 'size.customWidth' : 'size.customHeight')}
                 min={1}
-                max={MAX_OUTPUT_SIDE}
+                step={1}
                 value={customRatio[axis]}
                 onChange={(event) => dispatch({ type: 'setCustomRatio', axis, value: event.currentTarget.value })}
                 onBlur={(event) => {

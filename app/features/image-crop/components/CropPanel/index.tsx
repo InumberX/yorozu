@@ -18,6 +18,7 @@ import { useCropExport } from '~/features/image-crop/hooks/use-crop-export'
 import { useCropImage } from '~/features/image-crop/hooks/use-crop-image'
 import { toCropFileName } from '~/features/image-crop/utils/crop-label'
 import {
+  type CropAction,
   cropReducer,
   getOutputSize,
   getOutputSizeError,
@@ -30,9 +31,18 @@ import { downloadBlob } from '~/utils/download'
 // 出典: yorozu アーティファクト「yorozu-cyber-net-crop」（PC）/「yorozu-cyber-net-crop-sp」（SP）。
 export const CropPanel = () => {
   const { t } = useTranslation('pages/YZ40_100')
-  const [state, dispatch] = useReducer(cropReducer, INITIAL_CROP_STATE)
+  const [state, dispatchCrop] = useReducer(cropReducer, INITIAL_CROP_STATE)
   const cropImage = useCropImage()
   const cropExport = useCropExport()
+  const { clearFailed } = cropExport
+  // 設定や枠を変えたら、前の書き出しに失敗した知らせは消す
+  const dispatch = useCallback(
+    (action: CropAction) => {
+      clearFailed()
+      dispatchCrop(action)
+    },
+    [clearFailed]
+  )
   const fileInputRef = useRef<HTMLInputElement>(null)
   const loadErrorId = useId()
 
@@ -54,7 +64,7 @@ export const CropPanel = () => {
         dispatch({ type: 'loadImage', size: loaded.size })
       }
     },
-    [cropImage]
+    [cropImage, dispatch]
   )
 
   const handlePick = () => {
@@ -101,7 +111,12 @@ export const CropPanel = () => {
         }}
       />
 
-      <div className={styles.cropPanel_columns}>
+      {/* 受け止める場所の外にファイルを落としても、ブラウザがその画像を開いて作業が消えないようにする */}
+      <div
+        className={styles.cropPanel_columns}
+        onDragOver={(event) => event.preventDefault()}
+        onDrop={(event) => event.preventDefault()}
+      >
         <div className={styles.cropPanel_column}>
           <section className={styles.cropPanel_step}>
             <StepTitle step={1} title={t('steps.load')} />

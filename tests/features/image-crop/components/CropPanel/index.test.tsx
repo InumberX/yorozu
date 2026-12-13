@@ -17,6 +17,7 @@ const { imageState, exportState, downloadBlobMock } = vi.hoisted(() => ({
   exportState: {
     status: 'idle' as 'idle' | 'exporting' | 'failed',
     exportImage: vi.fn(),
+    clearFailed: vi.fn(),
   },
   downloadBlobMock: vi.fn(),
 }))
@@ -161,10 +162,35 @@ describe('CropPanel', () => {
     )
   })
 
-  test('書き出せなかったら知らせる', async () => {
+  test('書き出せなかったら知らせ、設定を変えたら知らせを消す', async () => {
     exportState.status = 'failed'
     result = renderWithProviders(<CropPanel />)
     await load(result)
     expect(result.getByRole('alert').textContent).toContain('書き出せませんでした')
+
+    exportState.clearFailed.mockClear()
+    fireEvent.click(result.getByRole('radio', { name: 'PNG' }))
+    expect(exportState.clearFailed).toHaveBeenCalled()
+  })
+
+  test('読み込んだあとにプレビューへドロップすると、画像を差し替える', async () => {
+    result = renderWithProviders(<CropPanel />)
+    await load(result)
+
+    const next = new File(['y'], 'next.png', { type: 'image/png' })
+    const stage = result.getByRole('img', { name: '読み込んだ画像のプレビュー' }).parentElement as HTMLElement
+    await act(async () => {
+      fireEvent.drop(stage, { dataTransfer: { files: [next] } })
+    })
+    expect(imageState.load).toHaveBeenLastCalledWith(next)
+  })
+
+  test('ドロップを受ける場所の外に落としたファイルは、ブラウザに開かせない', async () => {
+    result = renderWithProviders(<CropPanel />)
+    await load(result)
+
+    const outside = result.getByRole('radiogroup', { name: '用途から選ぶ' })
+    expect(fireEvent.dragOver(outside)).toBe(false)
+    expect(fireEvent.drop(outside, { dataTransfer: { files: [] } })).toBe(false)
   })
 })

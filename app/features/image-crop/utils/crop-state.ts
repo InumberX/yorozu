@@ -201,7 +201,9 @@ export const cropReducer = (state: CropState, action: CropAction): CropState => 
       const next = { ...state, manualOutput }
 
       const bounds = getBounds(next)
-      const lockedAspect = hasBothManual(manualOutput) ? getLockedAspect(next) : null
+      // 書き出せない値（入力の途中の 0 や範囲外）では、枠の形を変えない
+      const lockedAspect =
+        hasBothManual(manualOutput) && getOutputSizeError(manualOutput) === null ? getLockedAspect(next) : null
       if (isFree && lockedAspect !== null && bounds && next.frame) {
         return { ...next, frame: reshapeFrame(next.frame, bounds, lockedAspect) }
       }

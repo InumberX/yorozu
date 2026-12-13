@@ -90,10 +90,13 @@ export const scaleFrame = (frame: Rect, bounds: Size, scale: number): Rect => {
   return resizeAroundCenter(frame, bounds, { width: max.width * nextScale, height: max.height * nextScale })
 }
 
-// 縦横比を変える（出力サイズの幅と高さを両方入れたとき）。割合と中心を保つ
+// 縦横比を変える（出力サイズの幅と高さを両方入れたとき）。割合と中心を保つ。
+// 細長い比率では短い辺が MIN_FRAME_SIDE を下回るので、そのときは下限まで広げる
 export const reshapeFrame = (frame: Rect, bounds: Size, aspect: number): Rect => {
-  const scale = getFrameScale(frame, bounds)
   const max = getMaxFrameSize(bounds, aspect)
+  const minSide = getMinSide(bounds)
+  const minScale = Math.min(1, Math.max(minSide / max.width, minSide / max.height))
+  const scale = clamp(getFrameScale(frame, bounds), minScale, 1)
   return resizeAroundCenter(frame, bounds, { width: max.width * scale, height: max.height * scale })
 }
 

@@ -71,6 +71,11 @@ describe('crop-geometry', () => {
   test('縦横比を変えても、割合と中心を保つ', () => {
     const frame = { x: 1000, y: 500, width: 1000, height: 1000 }
     expect(reshapeFrame(frame, BOUNDS, 2)).toEqual({ x: 750, y: 625, width: 1500, height: 750 })
+    // 細長い比でも、短い辺は 16px を下回らない
+    expect(reshapeFrame({ x: 1000, y: 500, width: 100, height: 100 }, BOUNDS, 8 / 400)).toMatchObject({
+      width: 16,
+      height: 800,
+    })
   })
 
   test('四隅のハンドルでは反対側の角を動かさない', () => {

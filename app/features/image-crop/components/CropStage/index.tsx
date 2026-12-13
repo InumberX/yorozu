@@ -32,6 +32,10 @@ type Props = {
 
 const CORNERS: FrameCorner[] = ['nw', 'ne', 'sw', 'se']
 
+// 枠のピクセル数のラベルを枠の上の外に置くのに要る高さ（px）。
+// ラベルの高さ（style.css.ts の cropStage_size: 12px × 行の高さ 1.4 + 上下の余白 2px ずつ ≒ 21px）と、枠との間 4px
+const SIZE_LABEL_SPACE = 26
+
 // サイズの切り替え（lg 未満でプレビューの上に出す）の選択肢。プリセットは短い名前、比率はカスタム以外
 const QUICK_ITEMS = [
   ...CROP_PRESETS.map((item) => ({ value: `preset:${item.id}`, kind: 'preset', id: item.id }) as const),
@@ -251,7 +255,7 @@ export const CropStage = ({ state, dispatch, preview, isLoading, onPick, onDropF
         font="text"
         className={styles.cropStage_quick}
         inputProps={QUICK_ITEMS.map((item) => ({
-          id: `${id}-quick-${item.value.replace(':', '-').replace(':', '-')}`,
+          id: `${id}-quick-${item.value.replaceAll(':', '-')}`,
           name: `${id}-quick`,
           value: item.value,
           checked: item.value === quickValue,
@@ -270,7 +274,14 @@ export const CropStage = ({ state, dispatch, preview, isLoading, onPick, onDropF
         }}
       />
 
-      <div ref={stageRef} className={styles.cropStage_stage}>
+      {/* 読み込んだあとも、プレビューにドロップすれば画像を差し替える */}
+      <div
+        ref={stageRef}
+        className={[styles.cropStage_stage, isDragOver && styles.cropStage_stage__dragOver].filter(Boolean).join(' ')}
+        onDragOver={handleDragOver}
+        onDragLeave={handleDragLeave}
+        onDrop={handleDrop}
+      >
         {layout && (
           <>
             <canvas
@@ -333,7 +344,7 @@ export const CropStage = ({ state, dispatch, preview, isLoading, onPick, onDropF
                 className={[
                   styles.cropStage_size,
                   // 枠が上の端に近く、外に出すと隠れるときは、枠の内側に出す
-                  layout.offsetY + frame.y * layout.scale < 24 && styles.cropStage_size__inside,
+                  layout.offsetY + frame.y * layout.scale < SIZE_LABEL_SPACE && styles.cropStage_size__inside,
                 ]
                   .filter(Boolean)
                   .join(' ')}

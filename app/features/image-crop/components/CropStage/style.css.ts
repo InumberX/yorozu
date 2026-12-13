@@ -143,6 +143,15 @@ export const cropStage_stage = style({
   },
 })
 
+export const cropStage_stage__dragOver = style({
+  '@layer': {
+    [cssLayerComponentPage]: {
+      outline: `1px dashed ${cssVariables.color.border.primary.hex}`,
+      outlineOffset: -1,
+    },
+  },
+})
+
 export const cropStage_image = style({
   '@layer': {
     [cssLayerComponentPage]: {

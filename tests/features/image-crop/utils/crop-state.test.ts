@@ -71,6 +71,19 @@ describe('crop-state', () => {
       expect(rotated.frame).toMatchObject({ width: 2000, height: 2000 })
     })
 
+    test('入れている途中の書き出せない値では、枠の形を変えない', () => {
+      const state = run(
+        [
+          { type: 'setOutput', axis: 'height', value: 400 },
+          { type: 'setOutput', axis: 'width', value: 0 },
+        ],
+        free
+      )
+      expect(state.frame).toEqual(free.frame)
+      const tooWide = run([{ type: 'setOutput', axis: 'width', value: 9000 }], state)
+      expect(tooWide.frame).toEqual(free.frame)
+    })
+
     test('サイズを選び直すと、手入力した値を捨てる', () => {
       const state = run(
         [
