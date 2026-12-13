@@ -3,7 +3,7 @@ import { getZodConstraint, parseWithZod } from '@conform-to/zod/v4'
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { InputRadioCard } from '~/components/ui/forms/InputRadioCard'
+import { InputRadio } from '~/components/ui/forms/InputRadio'
 import { InputRange } from '~/components/ui/forms/InputRange'
 import { InputSelect } from '~/components/ui/forms/InputSelect'
 import { ConvertFileList, ConvertFileListItem } from '~/features/file-convert/components/ConvertFileList'
@@ -146,7 +146,7 @@ export const VideoConvertPanel = () => {
         }
         optionsElm={
           <>
-            <InputRadioCard
+            <InputRadio
               id={fields.codec.id}
               inputProps={getCollectionProps(fields.codec, {
                 type: 'radio',

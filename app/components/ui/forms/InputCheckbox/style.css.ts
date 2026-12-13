@@ -22,21 +22,51 @@ export const inputCheckbox_input = style({
   },
 })
 
+// 文字の長さに合わせた幅の、押せる面。オフは面なし、オンで薄い緑の面を敷く。
+// 枠は透明で残し、エラーのときだけ色を付ける。
 export const inputCheckbox_label = style({
   '@layer': {
     [cssLayerComponentUiMiddle]: {
       position: 'relative',
-      display: 'inline-flex',
+      display: 'flex',
       alignItems: 'center',
       gap: 10,
-      minBlockSize: 40,
+      inlineSize: 'fit-content',
+      maxInlineSize: '100%',
+      minBlockSize: 44,
+      paddingBlock: 6,
+      paddingInline: '10px 14px',
+      border: '1px solid transparent',
+      backgroundColor: 'transparent',
       cursor: 'pointer',
-      transition: getTransition([{ property: 'opacity' }]),
+      transition: getTransition([
+        { property: 'opacity' },
+        { property: 'border-color', speed: 0.12 },
+        { property: 'background-color', speed: 0.12 },
+      ]),
 
       selectors: {
+        [`&:has(${inputCheckbox_input}:checked)`]: {
+          backgroundColor: getRgba(cssVariables.color.background.primary.rgb, 0.14),
+        },
+
+        [`&:has(${inputCheckbox_input}[aria-invalid])`]: {
+          borderColor: cssVariables.color.border.error.hex,
+        },
+
         [`&:has(${inputCheckbox_input}:disabled)`]: {
           cursor: 'not-allowed',
           opacity: cssVariables.opacity.disabled,
+        },
+      },
+
+      '@media': {
+        [getMediaQuery('hover')]: {
+          selectors: {
+            [`&:hover:has(${inputCheckbox_input}:enabled:not(:checked))`]: {
+              backgroundColor: getRgba(cssVariables.color.background.primary.rgb, 0.1),
+            },
+          },
         },
       },
     },
@@ -54,7 +84,6 @@ export const inputCheckbox_box = style({
       blockSize: 22,
       border: `1px solid ${cssVariables.color.border.primary.hex}`,
       backgroundColor: 'transparent',
-      transition: getTransition([{ property: 'background-color' }, { property: 'border-color' }]),
 
       selectors: {
         '&::after': {
@@ -66,10 +95,6 @@ export const inputCheckbox_box = style({
           transition: getTransition([{ property: 'transform', speed: 0.12 }]),
         },
 
-        [`${inputCheckbox_input}:checked + &`]: {
-          backgroundColor: getRgba(cssVariables.color.background.primary.rgb, 0.12),
-        },
-
         [`${inputCheckbox_input}:checked + &::after`]: {
           transform: 'scale(1)',
         },
@@ -78,21 +103,9 @@ export const inputCheckbox_box = style({
           outline: `2px solid ${cssVariables.color.border.accent.hex}`,
           outlineOffset: 3,
         },
-
-        [`${inputCheckbox_input}[aria-invalid] + &`]: {
-          borderColor: cssVariables.color.border.error.hex,
-        },
       },
 
       '@media': {
-        [getMediaQuery('hover')]: {
-          selectors: {
-            [`${inputCheckbox_label}:hover ${inputCheckbox_input}:enabled + &`]: {
-              borderColor: cssVariables.color.border.primaryLight.hex,
-            },
-          },
-        },
-
         [getMediaQuery('reduced-motion')]: {
           selectors: {
             '&::after': {
@@ -109,7 +122,7 @@ export const inputCheckbox_text = style({
   '@layer': {
     [cssLayerComponentUiMiddle]: {
       ...fontMedium,
-      color: cssVariables.color.font.pale.hex,
+      color: cssVariables.color.font.white.hex,
     },
   },
 })
