@@ -28,4 +28,5 @@ export type PagesConfig = {
   YZ10_100: PageInfo<never, never>
   YZ20_100: PageInfo<never, never>
   YZ30_100: PageInfo<never, never>
+  YZ40_100: PageInfo<never, never>
 }

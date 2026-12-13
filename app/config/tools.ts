@@ -25,6 +25,11 @@ export const TOOLS = [
     category: 'VIDEO',
     page: PAGES.YZ30_100,
   },
+  {
+    id: 'crop',
+    category: 'IMAGE',
+    page: PAGES.YZ40_100,
+  },
 ] as const satisfies readonly ToolConfig[]
 
 export type ToolId = (typeof TOOLS)[number]['id']

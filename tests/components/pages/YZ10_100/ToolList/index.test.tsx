@@ -29,12 +29,14 @@ describe('ToolList', () => {
     expect(image?.getAttribute('href')).toBe('/image')
     expect(image?.getAttribute('target')).toBe(null)
     expect(result.getByText('動画を変換する').closest('a')?.getAttribute('href')).toBe('/video')
+    expect(result.getByText('画像を切り抜く').closest('a')?.getAttribute('href')).toBe('/crop')
   })
 
   test('英語ではツールが /en 接頭辞のページを指す', () => {
     const result = renderWithProviders(<ToolList lang="en" id="tools" />, { route: '/en' })
     expect(result.container.querySelector('a[href="/en/image"]')).not.toBe(null)
     expect(result.container.querySelector('a[href="/en/video"]')).not.toBe(null)
+    expect(result.container.querySelector('a[href="/en/crop"]')).not.toBe(null)
   })
 
   test('次のツールは要望の受付を別タブで開く', () => {
@@ -59,6 +61,6 @@ describe('ToolList', () => {
   test('ツールと次のツールの名前が h3 で出力される', () => {
     const result = renderWithProviders(<ToolList lang="ja" id="tools" />)
     const headings = result.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)
-    expect(headings).toEqual(['画像を変換する', '動画を変換する', '次のツール'])
+    expect(headings).toEqual(['画像を変換する', '動画を変換する', '画像を切り抜く', '次のツール'])
   })
 })

@@ -18,7 +18,8 @@
     "nav": {
       "home": "Home",
       "image": "Image",
-      "video": "Video"
+      "video": "Video",
+      "crop": "Crop"
     },
     "language": {
       "label": "Language",
@@ -37,7 +38,8 @@
       "label": "Tools",
       "title": "TOOLS",
       "image": "Convert images",
-      "video": "Convert videos"
+      "video": "Convert videos",
+      "crop": "Crop images"
     },
     "links": {
       "label": "Links",

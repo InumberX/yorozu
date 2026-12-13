@@ -3,10 +3,12 @@ import enCommon from '~/locales/en/common.json'
 import enPagesYZ10_100 from '~/locales/en/pages/YZ10_100.json'
 import enPagesYZ20_100 from '~/locales/en/pages/YZ20_100.json'
 import enPagesYZ30_100 from '~/locales/en/pages/YZ30_100.json'
+import enPagesYZ40_100 from '~/locales/en/pages/YZ40_100.json'
 import jaCommon from '~/locales/ja/common.json'
 import jaPagesYZ10_100 from '~/locales/ja/pages/YZ10_100.json'
 import jaPagesYZ20_100 from '~/locales/ja/pages/YZ20_100.json'
 import jaPagesYZ30_100 from '~/locales/ja/pages/YZ30_100.json'
+import jaPagesYZ40_100 from '~/locales/ja/pages/YZ40_100.json'
 
 export const i18n = {
   supportedLngs: [LANG.EN, LANG.JA],
@@ -26,12 +28,14 @@ export const i18n = {
       'pages/YZ10_100': enPagesYZ10_100,
       'pages/YZ20_100': enPagesYZ20_100,
       'pages/YZ30_100': enPagesYZ30_100,
+      'pages/YZ40_100': enPagesYZ40_100,
     },
     ja: {
       common: jaCommon,
       'pages/YZ10_100': jaPagesYZ10_100,
       'pages/YZ20_100': jaPagesYZ20_100,
       'pages/YZ30_100': jaPagesYZ30_100,
+      'pages/YZ40_100': jaPagesYZ40_100,
     },
   },
 }

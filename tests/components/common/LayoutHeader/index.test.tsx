@@ -22,10 +22,11 @@ describe('LayoutHeader', () => {
       expect(logo.closest('a')?.getAttribute('href')).toBe('/')
     })
 
-    test('ナビゲーション（ホーム / 画像 / 動画）が出力されている', () => {
+    test('ナビゲーション（ホーム / 画像 / 動画 / 切り抜き）が出力されている', () => {
       expect(result.getByText('ホーム')).not.toBe(null)
       expect(result.getByText('画像変換')).not.toBe(null)
       expect(result.getByText('動画変換')).not.toBe(null)
+      expect(result.getByText('切り抜き')).not.toBe(null)
     })
 
     test('ナビゲーションが日本語（接頭辞なし）を指す', () => {
@@ -33,6 +34,7 @@ describe('LayoutHeader', () => {
       expect(nav?.querySelector('a[href="/"]')).not.toBe(null)
       expect(nav?.querySelector('a[href="/image"]')).not.toBe(null)
       expect(nav?.querySelector('a[href="/video"]')).not.toBe(null)
+      expect(nav?.querySelector('a[href="/crop"]')).not.toBe(null)
     })
 
     test('現在のページに aria-current="page" が付く', () => {

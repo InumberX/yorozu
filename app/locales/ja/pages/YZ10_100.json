@@ -24,6 +24,10 @@
       "video": {
         "name": "動画を変換する",
         "description": "MP4 / MOV を WebM へ再符号化"
+      },
+      "crop": {
+        "name": "画像を切り抜く",
+        "description": "用途や比率に合わせて切り抜き、回転・反転"
       }
     },
     "next": {

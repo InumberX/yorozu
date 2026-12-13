@@ -8,5 +8,6 @@ export default [
     index('routes/YZ10_100/route.tsx'),
     route('image', 'routes/YZ20_100/route.tsx'),
     route('video', 'routes/YZ30_100/route.tsx'),
+    route('crop', 'routes/YZ40_100/route.tsx'),
   ]),
 ] satisfies RouteConfig

@@ -26,6 +26,9 @@ export const PAGE_INFO = {
     YZ30_100: {
       NAME: '動画変換',
     },
+    YZ40_100: {
+      NAME: '画像切り抜き',
+    },
   },
   EN: {
     YZ10_100: {
@@ -36,6 +39,9 @@ export const PAGE_INFO = {
     },
     YZ30_100: {
       NAME: 'Video Converter',
+    },
+    YZ40_100: {
+      NAME: 'Image Cropper',
     },
   },
 } as const

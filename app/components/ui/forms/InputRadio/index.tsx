@@ -1,5 +1,4 @@
-import { type getCollectionProps } from '@conform-to/react'
-import { type ReactNode } from 'react'
+import { type InputHTMLAttributes, type ReactNode } from 'react'
 
 import * as styles from './style.css'
 
@@ -12,15 +11,33 @@ export type InputRadioOption = {
   note?: ReactNode
 }
 
+// 1 つの選択肢の input に渡すもの。Conform の `getCollectionProps` の戻り値の 1 件をそのまま渡せる。
+// Conform を使わないときは、id・name・value と checked を渡す（変更は onChange で受ける）。
+export type InputRadioInputProps = InputHTMLAttributes<HTMLInputElement> & {
+  key?: string
+  id: string
+  value: string
+}
+
 export type InputRadioProps = {
   // フィールドの id（`fields.x.id`）。エラーと説明の ID をここから求める。
   id: string
-  // `getCollectionProps(fields.x, { type: 'radio', options })` の戻り値
-  inputProps: ReturnType<typeof getCollectionProps>
+  // 選択肢ごとの input の props。`getCollectionProps(fields.x, { type: 'radio', options })` の戻り値を渡せる
+  inputProps: InputRadioInputProps[]
   // `inputProps` と同じ並びの、各選択肢の表示
   options: InputRadioOption[]
   // 選択肢のまとまりの名前（fieldset の legend）
   legend: ReactNode
+  // legend を見せずに、読み上げだけに使う（見出しが別にあるときなど）
+  isLegendHidden?: boolean
+  // 並べ方。grid: 2 列 / grid4: 2 列、コンテナが md 以上で 4 列 / wrap: 折り返して横に並べる / scroll: 1 行で横にスクロール
+  layout?: 'grid' | 'grid4' | 'wrap' | 'scroll'
+  // large: 余白が広く、ラベルが大きい / small: 高さ 40px を基準にした小さめの選択肢
+  size?: 'large' | 'small'
+  // ラベルの書体。mono: 等幅（形式や比率） / text: 本文の書体 / textBold: 本文の書体の太字
+  font?: 'mono' | 'text' | 'textBold'
+  // 選択肢の中身を中央にそろえる
+  isCentered?: boolean
   errors?: string[]
   helperText?: ReactNode
   isDisabled?: boolean
@@ -36,6 +53,11 @@ export const InputRadio = ({
   inputProps,
   options,
   legend,
+  isLegendHidden,
+  layout = 'grid',
+  size = 'large',
+  font = 'mono',
+  isCentered,
   errors,
   helperText,
   isDisabled,
@@ -51,12 +73,26 @@ export const InputRadio = ({
     // fieldset のままラジオボタンのグループとして読ませる。名前は見えている legend から取る。
     <fieldset
       role="radiogroup"
-      className={[styles.inputRadio, className].filter(Boolean).join(' ')}
+      className={[
+        styles.inputRadio,
+        styles[`inputRadio__${layout}`],
+        styles[`inputRadio__${size}`],
+        styles[`inputRadio__${font}`],
+        isCentered && styles.inputRadio__centered,
+        className,
+      ]
+        .filter(Boolean)
+        .join(' ')}
       aria-labelledby={legendId}
       aria-describedby={describedBy}
       disabled={isDisabled}
     >
-      <legend id={legendId} className={styles.inputRadio_legend}>
+      <legend
+        id={legendId}
+        className={[styles.inputRadio_legend, isLegendHidden && styles.inputRadio_legend__hidden]
+          .filter(Boolean)
+          .join(' ')}
+      >
         {legend}
       </legend>
 
@@ -68,7 +104,7 @@ export const InputRadio = ({
           const noteId = option?.note ? `${props.id}-note` : undefined
 
           return (
-            <label key={key} className={styles.inputRadio_item}>
+            <label key={key ?? props.id} className={styles.inputRadio_item}>
               <input
                 {...props}
                 type="radio"

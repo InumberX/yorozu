@@ -87,6 +87,15 @@ export const svgIcon__toolAdd = style({
   },
 })
 
+export const svgIcon__toolCrop = style({
+  '@layer': {
+    [cssLayerComponentUiLow]: {
+      WebkitMaskImage: `url(/assets/img/icon-tool-crop.svg?${CACHE_BUSTER})`,
+      maskImage: `url(/assets/img/icon-tool-crop.svg?${CACHE_BUSTER})`,
+    },
+  },
+})
+
 export const svgIcon__toolImage = style({
   '@layer': {
     [cssLayerComponentUiLow]: {

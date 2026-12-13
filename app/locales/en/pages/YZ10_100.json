@@ -24,6 +24,10 @@
       "video": {
         "name": "Convert videos",
         "description": "Re-encode MP4 / MOV to WebM"
+      },
+      "crop": {
+        "name": "Crop images",
+        "description": "Crop to a ratio or common size, rotate and flip"
       }
     },
     "next": {

@@ -72,3 +72,32 @@ export const Disabled: Story = {
     isDisabled: true,
   },
 }
+
+// Conform を使わない、小さい選択肢の並べ方（画像切り抜きの比率と、スマホのサイズの切り替え）
+const RATIOS = ['自由', '1:1', '4:3', '3:2', '16:9', '9:16', '4:5']
+
+const SmallRadioStory = ({ layout }: { layout: 'wrap' | 'scroll' }) => (
+  <div style={{ maxInlineSize: 320 }}>
+    <InputRadio
+      id={`story-input-radio-${layout}`}
+      legend="比率で選ぶ"
+      layout={layout}
+      size="small"
+      inputProps={RATIOS.map((ratio, index) => ({
+        id: `story-input-radio-${layout}-${index}`,
+        name: `story-input-radio-${layout}`,
+        value: ratio,
+        defaultChecked: index === 0,
+      }))}
+      options={RATIOS.map((ratio) => ({ label: ratio }))}
+    />
+  </div>
+)
+
+export const SmallWrap: StoryObj<typeof SmallRadioStory> = {
+  render: () => <SmallRadioStory layout="wrap" />,
+}
+
+export const SmallScroll: StoryObj<typeof SmallRadioStory> = {
+  render: () => <SmallRadioStory layout="scroll" />,
+}
