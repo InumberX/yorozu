@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest'
 
 import {
   centerFrame,
+  clampAspect,
   clampFrame,
   createInitialFrame,
   getFrameScale,
@@ -34,6 +35,16 @@ describe('crop-geometry', () => {
   test('初めの枠は中央に置き、比率があれば最大、自由なら 80%', () => {
     expect(createInitialFrame(BOUNDS, 1)).toEqual({ x: 500, y: 0, width: 2000, height: 2000 })
     expect(createInitialFrame(BOUNDS, null)).toEqual({ x: 300, y: 200, width: 2400, height: 1600 })
+  })
+
+  test('小さい画像では、自由の初めの枠も辺が 16px を下回らない', () => {
+    expect(createInitialFrame({ width: 18, height: 18 }, null)).toMatchObject({ width: 16, height: 16 })
+  })
+
+  test('細長すぎる比率は、短い辺が 16px を取れる比率まで寄せる', () => {
+    expect(clampAspect(1000, BOUNDS)).toBe(3000 / 16)
+    expect(clampAspect(1 / 1000, BOUNDS)).toBe(16 / 2000)
+    expect(clampAspect(2, BOUNDS)).toBe(2)
   })
 
   test('枠は画像の外に出ない', () => {

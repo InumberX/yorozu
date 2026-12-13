@@ -31,6 +31,15 @@ describe('crop-state', () => {
     expect(custom.frame?.height).toBeCloseTo(3000 / (21 / 9))
     const square = run([{ type: 'setCustomRatio', axis: 'width', value: '9' }], custom)
     expect(square.frame).toMatchObject({ width: 2000, height: 2000 })
+    // 画像に対して細長すぎる比率でも、枠の短い辺は 16px を取る
+    const thin = run(
+      [
+        { type: 'setCustomRatio', axis: 'width', value: '1000' },
+        { type: 'setCustomRatio', axis: 'height', value: '1' },
+      ],
+      custom
+    )
+    expect(thin.frame).toMatchObject({ width: 3000, height: 16 })
   })
 
   test('比率を固定しているときは、入れた方からもう一方を求める', () => {
@@ -82,6 +91,9 @@ describe('crop-state', () => {
       expect(state.frame).toEqual(free.frame)
       const tooWide = run([{ type: 'setOutput', axis: 'width', value: 9000 }], state)
       expect(tooWide.frame).toEqual(free.frame)
+      // 回転しても、書き出せない値の比率では置き直さない（自由の初めの枠になる）
+      const rotated = run([{ type: 'rotate', direction: 'right' }], tooWide)
+      expect(rotated.frame).toEqual({ x: 200, y: 300, width: 1600, height: 2400 })
     })
 
     test('サイズを選び直すと、手入力した値を捨てる', () => {

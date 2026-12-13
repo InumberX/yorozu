@@ -9,6 +9,7 @@ import {
 import type { CropOutputFormat, Rect, Rotation, Size } from '~/features/image-crop/types'
 import {
   centerFrame,
+  clampAspect,
   createInitialFrame,
   getRotatedSize,
   reshapeFrame,
@@ -84,17 +85,16 @@ export const getSelectionAspect = (state: Pick<CropState, 'selection' | 'customR
 const hasBothManual = (manual: ManualOutput | null): manual is Required<ManualOutput> =>
   manual?.width !== undefined && manual.height !== undefined
 
-// 枠の比率を固定するか。サイズで比率を選んでいるか、自由で出力の幅と高さを両方入れたとき
+// 枠の比率を固定するか。サイズで比率を選んでいるか、自由で出力の幅と高さを両方入れたとき。
+// 自由で入れた値が書き出せない（入力の途中の 0、範囲外、面積の上限超え）あいだは、その比率を使わない。
+// 画像に対して細長すぎる比率は、枠の短い辺が下限を取れる比率まで寄せる（clampAspect）
 export const getLockedAspect = (state: CropState): number | null => {
-  const aspect = getSelectionAspect(state)
-  if (aspect !== null) {
-    return aspect
-  }
   const manual = state.manualOutput
-  if (hasBothManual(manual) && manual.width > 0 && manual.height > 0) {
-    return manual.width / manual.height
-  }
-  return null
+  const aspect =
+    getSelectionAspect(state) ??
+    (hasBothManual(manual) && getOutputSizeError(manual) === null ? manual.width / manual.height : null)
+  const bounds = getBounds(state)
+  return aspect !== null && bounds ? clampAspect(aspect, bounds) : aspect
 }
 
 export const getBounds = (state: CropState): Size | null =>
@@ -201,9 +201,8 @@ export const cropReducer = (state: CropState, action: CropAction): CropState => 
       const next = { ...state, manualOutput }
 
       const bounds = getBounds(next)
-      // 書き出せない値（入力の途中の 0 や範囲外）では、枠の形を変えない
-      const lockedAspect =
-        hasBothManual(manualOutput) && getOutputSizeError(manualOutput) === null ? getLockedAspect(next) : null
+      // 書き出せない値では getLockedAspect が null を返すので、枠の形を変えない
+      const lockedAspect = hasBothManual(manualOutput) ? getLockedAspect(next) : null
       if (isFree && lockedAspect !== null && bounds && next.frame) {
         return { ...next, frame: reshapeFrame(next.frame, bounds, lockedAspect) }
       }

@@ -33,7 +33,8 @@ type Props = {
 const CORNERS: FrameCorner[] = ['nw', 'ne', 'sw', 'se']
 
 // 枠のピクセル数のラベルを枠の上の外に置くのに要る高さ（px）。
-// ラベルの高さ（style.css.ts の cropStage_size: 12px × 行の高さ 1.4 + 上下の余白 2px ずつ ≒ 21px）と、枠との間 4px
+// ラベルの高さ（style.css.ts の cropStage_size: 12px × 行の高さ 1.4 + 上下の余白 2px ずつ ≒ 21px）、枠との間 4px、
+// 枠の線 1px（ラベルは線の内側から上へ置かれる）
 const SIZE_LABEL_SPACE = 26
 
 // サイズの切り替え（lg 未満でプレビューの上に出す）の選択肢。プリセットは短い名前、比率はカスタム以外

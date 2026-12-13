@@ -29,11 +29,21 @@ export const getMaxFrameSize = (bounds: Size, aspect: number | null): Size => {
 export const getFrameScale = (frame: Rect, bounds: Size): number =>
   frame.width / getMaxFrameSize(bounds, frame.width / frame.height).width
 
-// スライダーの下限。枠の辺が MIN_FRAME_SIDE を下回らない割合
-export const getMinFrameScale = (frame: Rect, bounds: Size): number => {
-  const max = getMaxFrameSize(bounds, frame.width / frame.height)
+// 枠の辺が MIN_FRAME_SIDE を下回らない、いちばん小さい割合
+const getMinScale = (bounds: Size, aspect: number | null): number => {
+  const max = getMaxFrameSize(bounds, aspect)
   const minSide = getMinSide(bounds)
   return Math.min(1, Math.max(minSide / max.width, minSide / max.height))
+}
+
+// スライダーの下限
+export const getMinFrameScale = (frame: Rect, bounds: Size): number => getMinScale(bounds, frame.width / frame.height)
+
+// 枠の比率を、画像の中で短い辺が MIN_FRAME_SIDE を取れる範囲に収める。
+// 画像に対して細長すぎる比率（カスタムの 1000:1 など）は、どの大きさでも短い辺が下限を下回るため
+export const clampAspect = (aspect: number, bounds: Size): number => {
+  const minSide = getMinSide(bounds)
+  return clamp(aspect, minSide / bounds.height, bounds.width / minSide)
 }
 
 // 枠を画像の中に収める（大きすぎれば縮め、はみ出していれば押し戻す）
@@ -60,9 +70,9 @@ const resizeAroundCenter = (frame: Rect, bounds: Size, size: Size): Rect =>
   )
 
 // 読み込んだとき・サイズを選び直したとき・回転したときの枠。中央に置く。
-// 比率があれば画像に収まるいちばん大きい枠、なければ画像の 80%。
+// 比率があれば画像に収まるいちばん大きい枠、なければ画像の 80%（小さい画像では、辺が下限を下回らない大きさ）。
 export const createInitialFrame = (bounds: Size, aspect: number | null): Rect => {
-  const scale = aspect === null ? FREE_INITIAL_SCALE : 1
+  const scale = aspect === null ? Math.max(FREE_INITIAL_SCALE, getMinScale(bounds, null)) : 1
   const max = getMaxFrameSize(bounds, aspect)
   const width = max.width * scale
   const height = max.height * scale
@@ -91,12 +101,10 @@ export const scaleFrame = (frame: Rect, bounds: Size, scale: number): Rect => {
 }
 
 // 縦横比を変える（出力サイズの幅と高さを両方入れたとき）。割合と中心を保つ。
-// 細長い比率では短い辺が MIN_FRAME_SIDE を下回るので、そのときは下限まで広げる
+// 枠が小さいときに細長い比率にすると、短い辺が MIN_FRAME_SIDE を下回ることがあるので、そのときは下限まで広げる
 export const reshapeFrame = (frame: Rect, bounds: Size, aspect: number): Rect => {
   const max = getMaxFrameSize(bounds, aspect)
-  const minSide = getMinSide(bounds)
-  const minScale = Math.min(1, Math.max(minSide / max.width, minSide / max.height))
-  const scale = clamp(getFrameScale(frame, bounds), minScale, 1)
+  const scale = clamp(getFrameScale(frame, bounds), getMinScale(bounds, aspect), 1)
   return resizeAroundCenter(frame, bounds, { width: max.width * scale, height: max.height * scale })
 }
 
