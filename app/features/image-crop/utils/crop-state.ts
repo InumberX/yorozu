@@ -108,8 +108,8 @@ export const getOutputSize = (state: CropState): OutputSize | null => {
   }
 
   if (manual) {
-    // 片方しか入れていなければ、もう一方は比率（自由なら今の枠の比率）から求める
-    const aspect = getSelectionAspect(state) ?? frame.width / frame.height
+    // 片方しか入れていなければ、もう一方は枠の比率から求める（枠と同じ、寄せたあとの比率。自由なら今の枠の比率）
+    const aspect = getLockedAspect(state) ?? frame.width / frame.height
     const width = manual.width ?? Math.round((manual.height ?? NaN) * aspect)
     const height = manual.height ?? Math.round((manual.width ?? NaN) / aspect)
     return { width, height, source: 'manual' }

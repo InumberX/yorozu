@@ -40,6 +40,13 @@ describe('crop-state', () => {
       custom
     )
     expect(thin.frame).toMatchObject({ width: 3000, height: 16 })
+    // 出力サイズも寄せた比率になり、片方を入れても枠と合う
+    expect(getOutputSize(thin)).toEqual({ width: 3000, height: 16, source: 'crop' })
+    expect(getOutputSize(run([{ type: 'setOutput', axis: 'width', value: 1500 }], thin))).toEqual({
+      width: 1500,
+      height: 8,
+      source: 'manual',
+    })
   })
 
   test('比率を固定しているときは、入れた方からもう一方を求める', () => {
