@@ -37,6 +37,7 @@ export const LayoutHeader = ({ lang }: Props) => {
       { key: 'home', page: PAGES.YZ10_100 },
       { key: 'image', page: PAGES.YZ20_100 },
       { key: 'video', page: PAGES.YZ30_100 },
+      { key: 'crop', page: PAGES.YZ40_100 },
     ],
     []
   )

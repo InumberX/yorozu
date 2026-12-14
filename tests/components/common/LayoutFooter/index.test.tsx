@@ -26,7 +26,8 @@ describe('LayoutFooter', () => {
       const nav = result.getByRole('navigation', { name: 'ツール一覧' })
       expect(result.getByText('画像を変換する').closest('a')?.getAttribute('href')).toBe('/image')
       expect(result.getByText('動画を変換する').closest('a')?.getAttribute('href')).toBe('/video')
-      expect(nav.querySelectorAll('a')).toHaveLength(2)
+      expect(result.getByText('画像を切り抜く').closest('a')?.getAttribute('href')).toBe('/crop')
+      expect(nav.querySelectorAll('a')).toHaveLength(3)
     })
 
     test('関連リンクのナビゲーションが外部サイトを指す', () => {
@@ -53,7 +54,7 @@ describe('LayoutFooter', () => {
 
     test('ツールのリンクは同じタブで開く', () => {
       const links = result.getByRole('navigation', { name: 'ツール一覧' }).querySelectorAll('a')
-      expect(links).toHaveLength(2)
+      expect(links).toHaveLength(3)
       links.forEach((link) => {
         expect(link.getAttribute('target')).toBe(null)
       })
@@ -74,6 +75,7 @@ describe('LayoutFooter', () => {
       const nav = result.getByRole('navigation', { name: 'ツール一覧' })
       expect(nav.querySelector('a[href="/en/image"]')).not.toBe(null)
       expect(nav.querySelector('a[href="/en/video"]')).not.toBe(null)
+      expect(nav.querySelector('a[href="/en/crop"]')).not.toBe(null)
     })
   })
 })

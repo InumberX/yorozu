@@ -199,6 +199,7 @@ describe('SvgIcon', () => {
           ERROR: 'error',
           FILTER: 'filter',
           TOOL_ADD: 'toolAdd',
+          TOOL_CROP: 'toolCrop',
           TOOL_IMAGE: 'toolImage',
           TOOL_VIDEO: 'toolVideo',
         })

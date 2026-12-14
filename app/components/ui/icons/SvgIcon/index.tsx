@@ -7,6 +7,7 @@ export const SVG_ICON_VARIANT = {
   ERROR: 'error',
   FILTER: 'filter',
   TOOL_ADD: 'toolAdd',
+  TOOL_CROP: 'toolCrop',
   TOOL_IMAGE: 'toolImage',
   TOOL_VIDEO: 'toolVideo',
 } as const
