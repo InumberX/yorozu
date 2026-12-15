@@ -135,6 +135,18 @@ export const getOutputSizeError = (size: Size): OutputSizeError | null => {
   return null
 }
 
+// 切り抜く範囲を拡大して書き出すときの倍率（%）。拡大しないとき・書き出せない出力サイズのときは null。
+// 縦と横で倍率が違うときは大きい方。四捨五入して 100% になるわずかな拡大は知らせない
+export const getUpscalePercent = (state: CropState): number | null => {
+  const output = getOutputSize(state)
+  if (!state.frame || !output || getOutputSizeError(output) !== null) {
+    return null
+  }
+  const ratio = Math.max(output.width / state.frame.width, output.height / state.frame.height)
+  const percent = Math.round(ratio * 100)
+  return percent > 100 ? percent : null
+}
+
 export type CropAction =
   | { type: 'loadImage'; size: Size }
   | { type: 'clearImage' }

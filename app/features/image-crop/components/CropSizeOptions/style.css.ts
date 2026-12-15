@@ -100,6 +100,18 @@ export const cropSizeOptions_outputSource = style({
   },
 })
 
+// 拡大して書き出すことの知らせ。書き出しは止めないので、エラーではなく差し色で出す
+export const cropSizeOptions_upscale = style({
+  '@layer': {
+    [cssLayerComponentPage]: {
+      ...fontCaption,
+      marginBlockStart: 8,
+      lineHeight: 1.7,
+      color: cssVariables.color.font.accent.hex,
+    },
+  },
+})
+
 export const cropSizeOptions_help = style({
   '@layer': {
     [cssLayerComponentPage]: {

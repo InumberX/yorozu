@@ -43,6 +43,7 @@
     },
     "help": "Change the width or height, and the other updates to keep the ratio.",
     "helpFree": "Enter both a width and a height to set the frame to that ratio.",
+    "upscale": "The crop area is smaller than the output size, so it will be enlarged to {{percent}}% when exported.",
     "errors": {
       "range": "Enter a width and height from 1 to {{max}} px.",
       "area": "The output size is too large. Reduce the width or height."

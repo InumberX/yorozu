@@ -114,6 +114,21 @@ describe('CropPanel', () => {
     expect(result.getByRole('button', { name: /ダウンロード/ }).hasAttribute('disabled')).toBe(true)
   })
 
+  test('切り抜く範囲より大きく書き出すときは、拡大を知らせ、ダウンロードは止めない', async () => {
+    result = renderWithProviders(<CropPanel />)
+    await load(result)
+
+    fireEvent.click(result.getAllByRole('radio', { name: '1:1' })[0])
+    expect(result.queryByText(/に拡大して書き出します/)).toBe(null)
+
+    const width = result.getByRole('spinbutton', { name: '出力の幅' })
+    fireEvent.change(width, { target: { value: '3000' } })
+    const notice = result.getByText('切り抜く範囲が出力サイズより小さいため、150% に拡大して書き出します。')
+    expect(width.getAttribute('aria-describedby')?.split(' ')).toContain(notice.id)
+    expect(result.getByText('2000 × 2000 → 3000 × 3000')).not.toBe(null)
+    expect(result.getByRole('button', { name: /ダウンロード/ }).hasAttribute('disabled')).toBe(false)
+  })
+
   test('PNG では品質を出さない', async () => {
     result = renderWithProviders(<CropPanel />)
     await load(result)

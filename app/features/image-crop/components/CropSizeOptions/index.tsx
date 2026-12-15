@@ -23,12 +23,14 @@ type Props = {
   dispatch: Dispatch<CropAction>
   outputSize: OutputSize | null
   outputError: OutputSizeError | null
+  // 拡大して書き出すときの倍率（%）。拡大しないときは null
+  upscalePercent: number | null
 }
 
 const toInputValue = (value: number | undefined) => (value === undefined || Number.isNaN(value) ? '' : value)
 
 // STEP 02 サイズを決める。用途のプリセットか比率を選び（どちらか一方だけ）、出力サイズを決める。
-export const CropSizeOptions = ({ state, dispatch, outputSize, outputError }: Props) => {
+export const CropSizeOptions = ({ state, dispatch, outputSize, outputError, upscalePercent }: Props) => {
   const { t } = useTranslation('pages/YZ40_100')
   const id = useId()
   const { selection, customRatio } = state
@@ -36,6 +38,7 @@ export const CropSizeOptions = ({ state, dispatch, outputSize, outputError }: Pr
   const outputLabelId = `${id}-output-label`
   const outputHelpId = `${id}-output-help`
   const outputErrorId = `${id}-output-error`
+  const upscaleId = `${id}-upscale`
 
   // 画像を読み込む前は、選んでいる用途のサイズを見せる
   const preset = selection.kind === 'preset' ? getCropPreset(selection.id) : null
@@ -136,7 +139,11 @@ export const CropSizeOptions = ({ state, dispatch, outputSize, outputError }: Pr
               className={axis === 'height' ? styles.cropSizeOptions_second : undefined}
               aria-label={t(axis === 'width' ? 'size.outputWidth' : 'size.outputHeight')}
               aria-invalid={!!outputError}
-              aria-describedby={joinIds(!!outputError && outputErrorId, outputHelpId)}
+              aria-describedby={joinIds(
+                !!outputError && outputErrorId,
+                upscalePercent !== null && upscaleId,
+                outputHelpId
+              )}
               min={1}
               max={MAX_OUTPUT_SIDE}
               step={1}
@@ -153,6 +160,11 @@ export const CropSizeOptions = ({ state, dispatch, outputSize, outputError }: Pr
           <span className={styles.cropSizeOptions_unit}>px</span>
         </div>
         <FormErrorMessage id={outputErrorId} errors={outputErrors} />
+        {upscalePercent !== null && (
+          <p id={upscaleId} className={styles.cropSizeOptions_upscale}>
+            {t('size.upscale', { percent: upscalePercent })}
+          </p>
+        )}
         <p id={outputHelpId} className={styles.cropSizeOptions_help}>
           {t('size.help')}
           {isFree && t('size.helpFree')}

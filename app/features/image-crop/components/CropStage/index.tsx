@@ -1,4 +1,4 @@
-import { type Dispatch, useEffect, useId, useRef, useState } from 'react'
+import { type Dispatch, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import * as styles from './style.css'
@@ -8,7 +8,7 @@ import { InputRadio } from '~/components/ui/forms/InputRadio'
 import { InputRange } from '~/components/ui/forms/InputRange'
 import { KEYBOARD_STEP, KEYBOARD_STEP_LARGE } from '~/features/image-crop/consts'
 import { CROP_PRESETS, CROP_RATIOS } from '~/features/image-crop/presets'
-import type { Rect } from '~/features/image-crop/types'
+import type { Rect, Size } from '~/features/image-crop/types'
 import {
   type FrameCorner,
   getFrameScale,
@@ -23,6 +23,8 @@ import { type CropAction, type CropState, getBounds, getLockedAspect } from '~/f
 type Props = {
   state: CropState
   dispatch: Dispatch<CropAction>
+  // 拡大して書き出すときの出力サイズ。枠のラベルに並べる。拡大しないときは null
+  upscaleOutput: Size | null
   // 読み込んだ画像のプレビュー。未読み込みは null
   preview: ImageBitmap | null
   isLoading: boolean
@@ -50,7 +52,7 @@ type Drag =
   | { type: 'resize'; pointerId: number; corner: FrameCorner; frame: Rect }
 
 // STEP 03 切り抜く。プレビューの上の枠を動かし、大きさを変え、画像を回転・反転する。
-export const CropStage = ({ state, dispatch, preview, isLoading, onPick, onDropFile }: Props) => {
+export const CropStage = ({ state, dispatch, upscaleOutput, preview, isLoading, onPick, onDropFile }: Props) => {
   const { t } = useTranslation('pages/YZ40_100')
   const id = useId()
   const helpId = `${id}-help`
@@ -60,11 +62,26 @@ export const CropStage = ({ state, dispatch, preview, isLoading, onPick, onDropF
   const [stageSize, setStageSize] = useState<{ width: number; height: number } | null>(null)
   const [isDragOver, setIsDragOver] = useState(false)
   const [isDragging, setIsDragging] = useState(false)
+  const sizeLabelRef = useRef<HTMLSpanElement>(null)
+  // 枠のラベルの、枠の左端（線の外側）からの位置と幅（px）。描いてから測る
+  const [sizeLabelBox, setSizeLabelBox] = useState({ left: 0, width: 0 })
 
   const { image, frame, rotation, flipHorizontal, flipVertical, selection } = state
   const bounds = getBounds(state)
   const lockedAspect = getLockedAspect(state)
   const hasImage = !!preview && !!image && !!frame && !!bounds
+
+  // ラベルは文字数で幅が変わり（拡大のときは出力サイズも並ぶ）、枠が上の端に近いと枠の内側に移るので、
+  // 枠・出力サイズ・領域の大きさが変わるたびに測る
+  useLayoutEffect(() => {
+    const label = sizeLabelRef.current
+    if (!label) {
+      return
+    }
+    const frameBorder = label.offsetParent instanceof HTMLElement ? label.offsetParent.clientLeft : 0
+    const next = { left: frameBorder + label.offsetLeft, width: label.offsetWidth }
+    setSizeLabelBox((prev) => (prev.left === next.left && prev.width === next.width ? prev : next))
+  }, [frame, upscaleOutput?.width, upscaleOutput?.height, stageSize])
 
   // プレビューの領域の大きさを測る（幅で縦横比が変わるので、描くたびに合わせる）
   useEffect(() => {
@@ -242,6 +259,13 @@ export const CropStage = ({ state, dispatch, preview, isLoading, onPick, onDropF
   const minFrameScale = getMinFrameScale(frame, bounds)
   const framePercent = Math.round(frameScale * 100)
   const frameLabel = `${Math.round(frame.width)} × ${Math.round(frame.height)}`
+  const frameSizeLabel = upscaleOutput ? `${frameLabel} → ${upscaleOutput.width} × ${upscaleOutput.height}` : frameLabel
+  // ラベルがプレビューの右端で切れるときは、切れない位置まで左へずらす（左端より先へはずらさない）
+  const sizeLabelStart = (layout ? layout.offsetX + frame.x * layout.scale : 0) + sizeLabelBox.left
+  const sizeLabelShift = Math.max(
+    Math.min(0, (stageSize?.width ?? 0) - (sizeLabelStart + sizeLabelBox.width)),
+    -sizeLabelStart
+  )
   const transformNote = toTransformNote(t, { rotation, flipHorizontal, flipVertical })
   const quickValue = `${selection.kind}:${selection.id}`
 
@@ -341,7 +365,9 @@ export const CropStage = ({ state, dispatch, preview, isLoading, onPick, onDropF
                 />
               ))}
               <span
+                ref={sizeLabelRef}
                 aria-hidden="true"
+                style={sizeLabelShift < 0 ? { transform: `translateX(${sizeLabelShift}px)` } : undefined}
                 className={[
                   styles.cropStage_size,
                   // 枠が上の端に近く、外に出すと隠れるときは、枠の内側に出す
@@ -350,7 +376,7 @@ export const CropStage = ({ state, dispatch, preview, isLoading, onPick, onDropF
                   .filter(Boolean)
                   .join(' ')}
               >
-                {frameLabel}
+                {frameSizeLabel}
               </span>
             </div>
           </>
