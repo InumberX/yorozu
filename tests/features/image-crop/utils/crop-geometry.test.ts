@@ -41,20 +41,10 @@ describe('crop-geometry', () => {
     expect(createInitialFrame({ width: 18, height: 18 }, null)).toMatchObject({ width: 16, height: 16 })
   })
 
-  test('細長すぎる比率は、短い辺が 1px を取れる比率まで寄せる', () => {
-    expect(clampAspect(10000, BOUNDS)).toBe(3000)
-    expect(clampAspect(1 / 10000, BOUNDS)).toBe(1 / 2000)
-    expect(clampAspect(1000, BOUNDS)).toBe(1000)
+  test('細長すぎる比率は、短い辺が 16px を取れる比率まで寄せる', () => {
+    expect(clampAspect(1000, BOUNDS)).toBe(3000 / 16)
+    expect(clampAspect(1 / 1000, BOUNDS)).toBe(16 / 2000)
     expect(clampAspect(2, BOUNDS)).toBe(2)
-  })
-
-  test('小さい画像でも、比率は寄せずに画像に収まるいちばん大きい枠にする', () => {
-    const small = { width: 20, height: 20 }
-    expect(clampAspect(1200 / 630, small)).toBe(1200 / 630)
-    expect(createInitialFrame(small, clampAspect(1200 / 630, small))).toMatchObject({
-      width: 20,
-      height: 20 / (1200 / 630),
-    })
   })
 
   test('枠は画像の外に出ない', () => {
