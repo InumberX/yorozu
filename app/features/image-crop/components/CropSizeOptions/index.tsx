@@ -160,11 +160,12 @@ export const CropSizeOptions = ({ state, dispatch, outputSize, outputError, upsc
           <span className={styles.cropSizeOptions_unit}>px</span>
         </div>
         <FormErrorMessage id={outputErrorId} errors={outputErrors} />
-        {upscalePercent !== null && (
-          <p id={upscaleId} className={styles.cropSizeOptions_upscale}>
-            {t('size.upscale', { percent: upscalePercent })}
-          </p>
-        )}
+        {/* 拡大の知らせ。aria-live の領域は常に置き、後から出た文言を読み上げさせる（FormErrorMessage と同じ） */}
+        <div id={upscaleId} aria-live="polite">
+          {upscalePercent !== null && (
+            <p className={styles.cropSizeOptions_upscale}>{t('size.upscale', { percent: upscalePercent })}</p>
+          )}
+        </div>
         <p id={outputHelpId} className={styles.cropSizeOptions_help}>
           {t('size.help')}
           {isFree && t('size.helpFree')}

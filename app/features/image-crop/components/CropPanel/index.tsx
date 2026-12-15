@@ -51,7 +51,7 @@ export const CropPanel = () => {
   const hasImage = !!image && !!state.frame
   const outputSize = getOutputSize(state)
   const outputError = outputSize ? getOutputSizeError(outputSize) : null
-  const upscalePercent = getUpscalePercent(state)
+  const upscalePercent = state.frame && outputSize ? getUpscalePercent(state.frame, outputSize) : null
   const fileName = image && outputSize ? toCropFileName(image.file.name, outputSize, state.format) : null
 
   const loadErrors = cropImage.error ? [t(`load.errors.${cropImage.error}`, { size: MAX_FILE_SIZE_LABEL })] : undefined

@@ -19,6 +19,7 @@ import {
 } from '~/features/image-crop/utils/crop-geometry'
 import { toTransformNote } from '~/features/image-crop/utils/crop-label'
 import { type CropAction, type CropState, getBounds, getLockedAspect } from '~/features/image-crop/utils/crop-state'
+import { getStageLabelShift } from '~/features/image-crop/utils/stage-label'
 
 type Props = {
   state: CropState
@@ -260,12 +261,11 @@ export const CropStage = ({ state, dispatch, upscaleOutput, preview, isLoading, 
   const framePercent = Math.round(frameScale * 100)
   const frameLabel = `${Math.round(frame.width)} × ${Math.round(frame.height)}`
   const frameSizeLabel = upscaleOutput ? `${frameLabel} → ${upscaleOutput.width} × ${upscaleOutput.height}` : frameLabel
-  // ラベルがプレビューの右端で切れるときは、切れない位置まで左へずらす（左端より先へはずらさない）
-  const sizeLabelStart = (layout ? layout.offsetX + frame.x * layout.scale : 0) + sizeLabelBox.left
-  const sizeLabelShift = Math.max(
-    Math.min(0, (stageSize?.width ?? 0) - (sizeLabelStart + sizeLabelBox.width)),
-    -sizeLabelStart
-  )
+  const sizeLabelShift = getStageLabelShift({
+    start: (layout ? layout.offsetX + frame.x * layout.scale : 0) + sizeLabelBox.left,
+    width: sizeLabelBox.width,
+    stageWidth: stageSize?.width ?? 0,
+  })
   const transformNote = toTransformNote(t, { rotation, flipHorizontal, flipVertical })
   const quickValue = `${selection.kind}:${selection.id}`
 

@@ -156,25 +156,30 @@ describe('crop-state', () => {
   })
 
   describe('拡大して書き出すときの倍率', () => {
+    const upscaleOf = (state: CropState) => {
+      const output = getOutputSize(state)
+      return state.frame && output ? getUpscalePercent(state.frame, output) : null
+    }
+
     test('プリセットより小さい画像では、切り抜く範囲から出力サイズへの倍率を返す', () => {
       // 600 × 300px の画像で OGP（1200 × 630）: 枠は 571.4 × 300、拡大は 210%
       const small = run([{ type: 'loadImage', size: { width: 600, height: 300 } }])
-      expect(getUpscalePercent(small)).toBe(210)
+      expect(upscaleOf(small)).toBe(210)
     })
 
     test('切り抜く範囲が出力サイズ以上なら null', () => {
-      expect(getUpscalePercent(loaded)).toBeNull()
+      expect(upscaleOf(loaded)).toBeNull()
       // 比率で選んだときは、出力サイズが切り抜いたサイズなので拡大しない
-      expect(getUpscalePercent(run([{ type: 'select', selection: { kind: 'ratio', id: '1:1' } }], loaded))).toBeNull()
+      expect(upscaleOf(run([{ type: 'select', selection: { kind: 'ratio', id: '1:1' } }], loaded))).toBeNull()
     })
 
     test('手で入れた出力サイズが切り抜く範囲より大きければ、その倍率を返す', () => {
       const square = run([{ type: 'select', selection: { kind: 'ratio', id: '1:1' } }], loaded)
-      expect(getUpscalePercent(run([{ type: 'setOutput', axis: 'width', value: 3000 }], square))).toBe(150)
+      expect(upscaleOf(run([{ type: 'setOutput', axis: 'width', value: 3000 }], square))).toBe(150)
     })
 
     test('書き出せない出力サイズでは null', () => {
-      expect(getUpscalePercent(run([{ type: 'setOutput', axis: 'width', value: 9000 }], loaded))).toBeNull()
+      expect(upscaleOf(run([{ type: 'setOutput', axis: 'width', value: 9000 }], loaded))).toBeNull()
     })
   })
 })
