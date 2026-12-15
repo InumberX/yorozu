@@ -367,7 +367,7 @@ export const CropStage = ({ state, dispatch, upscaleOutput, preview, isLoading, 
               <span
                 ref={sizeLabelRef}
                 aria-hidden="true"
-                style={sizeLabelShift < 0 ? { transform: `translateX(${sizeLabelShift}px)` } : undefined}
+                style={sizeLabelShift === 0 ? undefined : { transform: `translateX(${sizeLabelShift}px)` }}
                 className={[
                   styles.cropStage_size,
                   // 枠が上の端に近く、外に出すと隠れるときは、枠の内側に出す
