@@ -39,12 +39,11 @@ const getMinScale = (bounds: Size, aspect: number | null): number => {
 // スライダーの下限
 export const getMinFrameScale = (frame: Rect, bounds: Size): number => getMinScale(bounds, frame.width / frame.height)
 
-// 枠の比率を、画像の中で短い辺が MIN_FRAME_SIDE を取れる範囲に収める。
-// 画像に対して細長すぎる比率（カスタムの 1000:1 など）は、どの大きさでも短い辺が下限を下回るため
-export const clampAspect = (aspect: number, bounds: Size): number => {
-  const minSide = getMinSide(bounds)
-  return clamp(aspect, minSide / bounds.height, bounds.width / minSide)
-}
+// 枠の比率を、画像に収まるいちばん大きい枠の短い辺が 1px を取れる範囲に収める。
+// 画像に対して細長すぎる比率（3000 × 2000px の画像でカスタムの 10000:1 など）は、短い辺が 1px に満たないため。
+// MIN_FRAME_SIDE ではなく 1px で寄せるのは、小さい画像でもプリセットや比率の形を保つため
+// （MIN_FRAME_SIDE で寄せると、20 × 20px の画像で OGP を選んだ枠が 20 × 16 になる）
+export const clampAspect = (aspect: number, bounds: Size): number => clamp(aspect, 1 / bounds.height, bounds.width)
 
 // 枠を画像の中に収める（大きすぎれば縮め、はみ出していれば押し戻す）
 export const clampFrame = (frame: Rect, bounds: Size): Rect => {

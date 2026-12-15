@@ -20,6 +20,15 @@ describe('crop-state', () => {
     expect(getOutputSize(loaded)).toEqual({ width: 1200, height: 630, source: 'preset' })
   })
 
+  test('画像がプリセットより小さくても、プリセットの比率で最大の枠を置く', () => {
+    const small = run([{ type: 'loadImage', size: { width: 20, height: 20 } }])
+    expect(small.frame?.width).toBe(20)
+    expect(small.frame?.height).toBeCloseTo(20 / (1200 / 630))
+    const header = run([{ type: 'select', selection: { kind: 'preset', id: 'xhead' } }], small)
+    expect(header.frame?.width).toBe(20)
+    expect(header.frame?.height).toBeCloseTo(20 / 3)
+  })
+
   test('比率を選ぶと、出力サイズは切り抜いた範囲のピクセル数になる', () => {
     const state = run([{ type: 'select', selection: { kind: 'ratio', id: '1:1' } }], loaded)
     expect(getOutputSize(state)).toEqual({ width: 2000, height: 2000, source: 'crop' })
@@ -31,20 +40,20 @@ describe('crop-state', () => {
     expect(custom.frame?.height).toBeCloseTo(3000 / (21 / 9))
     const square = run([{ type: 'setCustomRatio', axis: 'width', value: '9' }], custom)
     expect(square.frame).toMatchObject({ width: 2000, height: 2000 })
-    // 画像に対して細長すぎる比率でも、枠の短い辺は 16px を取る
+    // 画像に対して細長すぎる比率でも、枠の短い辺は 1px を取る
     const thin = run(
       [
-        { type: 'setCustomRatio', axis: 'width', value: '1000' },
+        { type: 'setCustomRatio', axis: 'width', value: '10000' },
         { type: 'setCustomRatio', axis: 'height', value: '1' },
       ],
       custom
     )
-    expect(thin.frame).toMatchObject({ width: 3000, height: 16 })
+    expect(thin.frame).toMatchObject({ width: 3000, height: 1 })
     // 出力サイズも寄せた比率になり、片方を入れても枠と合う
-    expect(getOutputSize(thin)).toEqual({ width: 3000, height: 16, source: 'crop' })
-    expect(getOutputSize(run([{ type: 'setOutput', axis: 'width', value: 1500 }], thin))).toEqual({
-      width: 1500,
-      height: 8,
+    expect(getOutputSize(thin)).toEqual({ width: 3000, height: 1, source: 'crop' })
+    expect(getOutputSize(run([{ type: 'setOutput', axis: 'height', value: 2 }], thin))).toEqual({
+      width: 6000,
+      height: 2,
       source: 'manual',
     })
   })
