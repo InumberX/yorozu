@@ -22,7 +22,7 @@
     "remove": "Remove image: {{name}}",
     "errors": {
       "type": "Load a PNG, JPEG, WebP, AVIF or GIF image.",
-      "size": "This file is too large. Files can be up to {{size}}.",
+      "size": "Each file can be up to {{size}}.",
       "decode": "This image could not be loaded. It may be damaged or too large."
     }
   },
