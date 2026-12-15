@@ -1,0 +1,107 @@
+{
+  "heading": {
+    "breadcrumbLabel": "Breadcrumb",
+    "label": "IMAGE",
+    "title": "Crop images",
+    "lead": "Crop an image to a ratio or a preset size, then rotate, flip, and export it."
+  },
+  "steps": {
+    "load": "Load",
+    "size": "Choose a size",
+    "crop": "Crop",
+    "export": "Export"
+  },
+  "load": {
+    "helpWide": "Drop an image on the area to the right, or choose a file.",
+    "helpNarrow": "Choose an image to crop.",
+    "pick": "Choose an image",
+    "dropTitle": "Drop an image here",
+    "dropOr": "or",
+    "accept": "PNG / JPEG / WebP / AVIF / GIF",
+    "limit": "Up to {{size}} per file",
+    "remove": "Remove image: {{name}}",
+    "errors": {
+      "type": "Load a PNG, JPEG, WebP, AVIF or GIF image.",
+      "size": "Each file can be up to {{size}}.",
+      "decode": "This image could not be loaded. It may be damaged or too large."
+    }
+  },
+  "size": {
+    "preset": "Choose a preset",
+    "ratio": "Choose a ratio",
+    "free": "Free",
+    "custom": "Custom",
+    "customWidth": "Ratio width",
+    "customHeight": "Ratio height",
+    "output": "Output size",
+    "outputWidth": "Output width",
+    "outputHeight": "Output height",
+    "source": {
+      "preset": "Preset size",
+      "crop": "Cropped size",
+      "manual": "Custom size"
+    },
+    "help": "Change the width or height, and the other updates to keep the ratio.",
+    "helpFree": "Enter both a width and a height to set the frame to that ratio.",
+    "upscale": "The crop area is smaller than the output size, so it will be enlarged to {{percent}}% when exported.",
+    "errors": {
+      "range": "Enter a width and height from 1 to {{max}} px.",
+      "area": "The output size is too large. Reduce the width or height."
+    }
+  },
+  "presets": {
+    "ogp": "OGP",
+    "xpost": "X post",
+    "xhead": "X header",
+    "igpost": "Instagram post",
+    "igstory": "Instagram story",
+    "yt": "YouTube thumbnail",
+    "icon": "Icon"
+  },
+  "presetsShort": {
+    "ogp": "OGP",
+    "xpost": "X post",
+    "xhead": "X header",
+    "igpost": "IG post",
+    "igstory": "IG story",
+    "yt": "YouTube",
+    "icon": "Icon"
+  },
+  "crop": {
+    "quick": "Size shortcuts",
+    "emptyNarrow": "Load an image to adjust the crop area here.",
+    "imageAlt": "Preview of the loaded image",
+    "frame": "Crop frame",
+    "frameSize": "Frame size",
+    "rotateLeft": "Rotate 90° left",
+    "rotateRight": "Rotate 90° right",
+    "flipHorizontal": "Flip horizontally",
+    "flipVertical": "Flip vertically",
+    "center": "Center frame",
+    "help": "Drag the frame to move it, and drag a corner or use the slider to resize it. When the frame is focused, the arrow keys move it, and Alt (Option on Mac) with the arrow keys resizes it.",
+    "state": {
+      "rotated": "Rotated {{degree}}°",
+      "flipped": "Flipped {{direction}}",
+      "horizontal": "horizontally",
+      "vertical": "vertically",
+      "directionSeparator": " and ",
+      "separator": " / ",
+      "end": ". "
+    }
+  },
+  "export": {
+    "format": "Output format",
+    "quality": "Quality",
+    "qualityLow": "Smaller",
+    "qualityHigh": "Sharper",
+    "summary": "{{width}} × {{height}} px / {{format}}",
+    "summaryQuality": "{{width}} × {{height}} px / {{format}} / Quality {{quality}}",
+    "download": "Download",
+    "running": "Exporting",
+    "failed": "The image could not be exported. Try a smaller output size or another format."
+  },
+  "notes": {
+    "limitTitle": "Formats and limits",
+    "limit": "PNG, JPEG, WebP, AVIF and GIF files can be loaded, up to {{size}}, one image at a time. For animated GIFs, the first frame is cropped."
+  }
+}

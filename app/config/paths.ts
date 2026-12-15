@@ -47,6 +47,21 @@ export const PAGES: PagesConfig = {
       return `${langRoute}/video`
     },
   },
+  YZ40_100: {
+    id: 'YZ40_100',
+    getName: ({ lang }) => {
+      const pageInfo = getPageInfo({
+        lang,
+      })
+      return pageInfo.YZ40_100.NAME
+    },
+    getUrl: ({ lang }) => {
+      const langRoute = getLangRoute({
+        lang,
+      })
+      return `${langRoute}/crop`
+    },
+  },
 } as const
 
 export type PageKey = keyof typeof PAGES

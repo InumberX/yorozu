@@ -21,4 +21,11 @@ describe('FormErrorMessage', () => {
     const items = result.container.querySelectorAll('#field-error li')
     expect(Array.from(items).map((item) => item.textContent)).toEqual(['A', 'B'])
   })
+
+  test('各エラーの左に、読み上げから外した「!」の印を置く', () => {
+    const result = render(<FormErrorMessage id="field-error" errors={['A']} />)
+    const icon = result.container.querySelector('#field-error li i')
+    expect(icon?.className).toContain('svgIcon__error')
+    expect(icon?.getAttribute('aria-hidden')).toBe('true')
+  })
 })

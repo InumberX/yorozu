@@ -37,7 +37,7 @@
 - 番号プレフィックスは使わない。順序は `docs/README.md` の目次で管理する。
 - ツール個別の詳細が必要になったら `docs/tools/<name>/` に切り出す。
 - 参照: `docs/requirements.md`（要件）, `docs/screens.md`（画面）, `docs/design-guideline.md`（デザイン）。
-- **デザインの正は claude.ai の yorozu アーティファクト**（トップ `yorozu-cyber-net(-sp)` / 画像変換 `yorozu-cyber-net-image(-sp)` / 動画変換 `yorozu-cyber-net-video(-sp)` / `OGP`）。URL とファイルの対応は `docs/design-guideline.md`「デザインの正」。
+- **デザインの正は claude.ai の yorozu アーティファクト**（トップ `yorozu-cyber-net(-sp)` / 画像変換 `yorozu-cyber-net-image(-sp)` / 動画変換 `yorozu-cyber-net-video(-sp)` / 画像切り抜き `yorozu-cyber-net-crop(-sp)` / `OGP`）。URL とファイルの対応は `docs/design-guideline.md`「デザインの正」。
 
 ## 規約
 

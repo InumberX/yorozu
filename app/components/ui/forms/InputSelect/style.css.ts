@@ -1,8 +1,7 @@
 import { style } from '@vanilla-extract/css'
 
 import { buttonReset } from '~/styles/mixins/button-reset.css'
-import { getLineColor } from '~/styles/mixins/color.css'
-import { getTransition } from '~/styles/mixins/transition.css'
+import { getFormField } from '~/styles/mixins/form-field.css'
 import { cssVariables } from '~/styles/variables/css-variables.css'
 import { fontCaption, fontMedium, fontMediumBold } from '~/styles/variables/font.css'
 import { cssLayerComponentUiMiddle } from '~/styles/variables/layers.css'
@@ -39,7 +38,7 @@ export const inputSelect_field = style({
   },
 })
 
-// 出典: yorozu アーティファクトの解像度の選択（高さ 44px 以上・罫線・背景は地の色）
+// 出典: yorozu アーティファクトの解像度の選択（高さ 44px 以上）。枠と面は getFormField
 export const inputSelect_select = style({
   '@layer': {
     [cssLayerComponentUiMiddle]: {
@@ -50,27 +49,14 @@ export const inputSelect_select = style({
       minBlockSize: 44,
       paddingBlock: 0,
       paddingInline: '12px 36px',
-      border: `1px solid ${getLineColor(0.3)}`,
-      backgroundColor: cssVariables.color.background.base.hex,
-      color: cssVariables.color.font.white.hex,
-      appearance: 'none',
-      cursor: 'pointer',
-      transition: getTransition([{ property: 'border-color' }]),
-
-      selectors: {
-        '&:focus-visible': {
-          outline: `2px solid ${cssVariables.color.border.accent.hex}`,
-          outlineOffset: 3,
-        },
-
-        '&[aria-invalid="true"]': {
-          borderColor: cssVariables.color.border.error.hex,
-        },
-
+      ...getFormField({
         '&:disabled': {
           cursor: 'not-allowed',
         },
-      },
+      }),
+      color: cssVariables.color.font.white.hex,
+      appearance: 'none',
+      cursor: 'pointer',
     },
   },
 })

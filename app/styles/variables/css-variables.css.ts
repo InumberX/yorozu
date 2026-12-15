@@ -148,6 +148,11 @@ export const cssVariableColors = {
       hex: '#060b0e',
       rgb: changeColorHexToRgb('#060b0e'),
     },
+    // 入力中のテキスト入力・プルダウン
+    field: {
+      hex: '#0c1b17',
+      rgb: changeColorHexToRgb('#0c1b17'),
+    },
     // 最暗
     darkest: {
       hex: '#050809',
@@ -325,5 +330,7 @@ export const cssVariables = createGlobalTheme(':root', {
       wrapper: '10000',
       nav: '10100',
     },
+    // スキップリンクはヘッダー（メニュー含む）より手前に出す。
+    skipLink: '10200',
   },
 })

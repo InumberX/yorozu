@@ -1,0 +1,107 @@
+{
+  "heading": {
+    "breadcrumbLabel": "パンくずリスト",
+    "label": "IMAGE",
+    "title": "画像を切り抜く",
+    "lead": "比率や用途に合わせて画像を切り抜き、回転・反転して書き出します。"
+  },
+  "steps": {
+    "load": "読み込む",
+    "size": "サイズを決める",
+    "crop": "切り抜く",
+    "export": "書き出す"
+  },
+  "load": {
+    "helpWide": "右の枠に画像をドロップするか、ファイルを選択してください。",
+    "helpNarrow": "切り抜く画像を選択してください。",
+    "pick": "画像を選択",
+    "dropTitle": "ここに画像をドロップ",
+    "dropOr": "または",
+    "accept": "PNG / JPEG / WebP / AVIF / GIF",
+    "limit": "1ファイル {{size}} まで",
+    "remove": "画像を削除: {{name}}",
+    "errors": {
+      "type": "PNG・JPEG・WebP・AVIF・GIF の画像を読み込んでください。",
+      "size": "1ファイル {{size}} までです。",
+      "decode": "この画像は読み込めませんでした。壊れているか、大きすぎる可能性があります。"
+    }
+  },
+  "size": {
+    "preset": "用途から選ぶ",
+    "ratio": "比率で選ぶ",
+    "free": "自由",
+    "custom": "カスタム",
+    "customWidth": "比率の横",
+    "customHeight": "比率の縦",
+    "output": "出力サイズ",
+    "outputWidth": "出力の幅",
+    "outputHeight": "出力の高さ",
+    "source": {
+      "preset": "用途のサイズ",
+      "crop": "切り抜いたサイズ",
+      "manual": "指定したサイズ"
+    },
+    "help": "幅か高さを変えると、比率を保ったままもう一方が変わります。",
+    "helpFree": "幅と高さを両方入れると、枠がその比率に変わります。",
+    "upscale": "切り抜く範囲が出力サイズより小さいため、{{percent}}% に拡大して書き出します。",
+    "errors": {
+      "range": "幅と高さは 1〜{{max}}px で指定してください。",
+      "area": "出力サイズが大きすぎます。幅か高さを小さくしてください。"
+    }
+  },
+  "presets": {
+    "ogp": "OGP",
+    "xpost": "X 投稿",
+    "xhead": "X ヘッダー",
+    "igpost": "Instagram 投稿",
+    "igstory": "Instagram ストーリー",
+    "yt": "YouTube サムネイル",
+    "icon": "アイコン"
+  },
+  "presetsShort": {
+    "ogp": "OGP",
+    "xpost": "X 投稿",
+    "xhead": "X ヘッダー",
+    "igpost": "IG 投稿",
+    "igstory": "IG ストーリー",
+    "yt": "YouTube",
+    "icon": "アイコン"
+  },
+  "crop": {
+    "quick": "サイズの切り替え",
+    "emptyNarrow": "画像を読み込むと、ここで切り抜く範囲を調整できます。",
+    "imageAlt": "読み込んだ画像のプレビュー",
+    "frame": "切り抜き枠",
+    "frameSize": "枠の大きさ",
+    "rotateLeft": "左に90°回転",
+    "rotateRight": "右に90°回転",
+    "flipHorizontal": "左右反転",
+    "flipVertical": "上下反転",
+    "center": "中央に戻す",
+    "help": "枠をドラッグして位置を、四隅かスライダーで大きさを調整できます。枠を選んで矢印キーで移動、Alt（Mac は Option）と矢印キーで大きさを変えられます。",
+    "state": {
+      "rotated": "回転 {{degree}}°",
+      "flipped": "反転 {{direction}}",
+      "horizontal": "左右",
+      "vertical": "上下",
+      "directionSeparator": "・",
+      "separator": " / ",
+      "end": "。"
+    }
+  },
+  "export": {
+    "format": "出力形式",
+    "quality": "品質",
+    "qualityLow": "小さく",
+    "qualityHigh": "きれいに",
+    "summary": "{{width}} × {{height}} px / {{format}}",
+    "summaryQuality": "{{width}} × {{height}} px / {{format}} / 品質 {{quality}}",
+    "download": "ダウンロード",
+    "running": "書き出しています",
+    "failed": "書き出せませんでした。出力サイズを小さくするか、別の形式でお試しください。"
+  },
+  "notes": {
+    "limitTitle": "対応形式と上限",
+    "limit": "PNG・JPEG・WebP・AVIF・GIF を読み込めます。1ファイル {{size}} までで、1度に扱えるのは1枚です。GIF アニメーションは最初のコマを切り抜きます。"
+  }
+}

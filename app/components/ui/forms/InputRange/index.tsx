@@ -1,5 +1,5 @@
 import { type getInputProps } from '@conform-to/react'
-import { type ReactNode, useState } from 'react'
+import { type InputHTMLAttributes, type ReactNode, useState } from 'react'
 
 import * as styles from './style.css'
 
@@ -8,7 +8,8 @@ import { getDescriptionId, getErrorId, joinIds } from '~/utils/form'
 
 export type InputRangeProps = {
   // `getInputProps(fields.x, { type: 'range' })` の戻り値。min / max / step はスキーマから入る。
-  inputProps: ReturnType<typeof getInputProps>
+  // Conform を使わないときは id・min・max と value を渡す（制御された入力になり、表示もその値になる）。
+  inputProps: ReturnType<typeof getInputProps> | (InputHTMLAttributes<HTMLInputElement> & { key?: string; id: string })
   label: ReactNode
   // 目盛りの両端に添える言葉（例: 小さく / きれいに）
   minLabel?: ReactNode
@@ -58,6 +59,8 @@ export const InputRange = ({
     setValue(initialValue)
   }
 
+  // value を渡されたとき（制御された入力）は、その値を表示する
+  const displayValue = toNumber(props.value) ?? value
   const hasScale = !!minLabel || !!maxLabel
 
   return (
@@ -67,7 +70,7 @@ export const InputRange = ({
           {label}
         </label>
         <output htmlFor={id} className={styles.inputRange_value} aria-hidden="true">
-          {formatValue ? formatValue(value) : value}
+          {formatValue ? formatValue(displayValue) : displayValue}
         </output>
       </div>
 
@@ -77,7 +80,7 @@ export const InputRange = ({
         type="range"
         className={styles.inputRange_input}
         aria-invalid={hasErrors || undefined}
-        aria-valuetext={formatValue?.(value)}
+        aria-valuetext={formatValue?.(displayValue)}
         aria-describedby={joinIds(hasErrors && getErrorId(id), !!helperText && getDescriptionId(id))}
         disabled={isDisabled}
         onChange={(event) => {

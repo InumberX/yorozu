@@ -3,7 +3,7 @@ import { parseWithZod } from '@conform-to/zod/v4'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { z } from 'zod'
 
-import { InputRadioCard } from '~/components/ui/forms/InputRadioCard'
+import { InputRadio } from '~/components/ui/forms/InputRadio'
 
 const FORMATS = ['webp', 'avif'] as const
 
@@ -18,9 +18,9 @@ type Args = {
   defaultFormat?: (typeof FORMATS)[number]
 }
 
-const InputRadioCardStory = ({ legend, helperText, isDisabled, defaultFormat }: Args) => {
+const InputRadioStory = ({ legend, helperText, isDisabled, defaultFormat }: Args) => {
   const [form, fields] = useForm({
-    id: 'story-input-radio-card',
+    id: 'story-input-radio',
     defaultValue: { format: defaultFormat },
     shouldValidate: 'onBlur',
     shouldRevalidate: 'onInput',
@@ -30,7 +30,7 @@ const InputRadioCardStory = ({ legend, helperText, isDisabled, defaultFormat }: 
 
   return (
     <form {...getFormProps(form)} style={{ maxInlineSize: 400 }}>
-      <InputRadioCard
+      <InputRadio
         id={fields.format.id}
         inputProps={getCollectionProps(fields.format, { type: 'radio', options: [...FORMATS] })}
         options={[
@@ -47,9 +47,9 @@ const InputRadioCardStory = ({ legend, helperText, isDisabled, defaultFormat }: 
   )
 }
 
-const meta: Meta<typeof InputRadioCardStory> = {
-  title: 'components/ui/forms/InputRadioCard',
-  component: InputRadioCardStory,
+const meta: Meta<typeof InputRadioStory> = {
+  title: 'components/ui/forms/InputRadio',
+  component: InputRadioStory,
   args: {
     legend: '出力形式',
     defaultFormat: 'webp',
@@ -57,7 +57,7 @@ const meta: Meta<typeof InputRadioCardStory> = {
 }
 export default meta
 
-type Story = StoryObj<typeof InputRadioCardStory>
+type Story = StoryObj<typeof InputRadioStory>
 
 export const Default: Story = {}
 
@@ -71,4 +71,33 @@ export const Disabled: Story = {
   args: {
     isDisabled: true,
   },
+}
+
+// Conform を使わない、小さい選択肢の並べ方（画像切り抜きの比率と、スマホのサイズの切り替え）
+const RATIOS = ['自由', '1:1', '4:3', '3:2', '16:9', '9:16', '4:5']
+
+const SmallRadioStory = ({ layout }: { layout: 'wrap' | 'scroll' }) => (
+  <div style={{ maxInlineSize: 320 }}>
+    <InputRadio
+      id={`story-input-radio-${layout}`}
+      legend="比率で選ぶ"
+      layout={layout}
+      size="small"
+      inputProps={RATIOS.map((ratio, index) => ({
+        id: `story-input-radio-${layout}-${index}`,
+        name: `story-input-radio-${layout}`,
+        value: ratio,
+        defaultChecked: index === 0,
+      }))}
+      options={RATIOS.map((ratio) => ({ label: ratio }))}
+    />
+  </div>
+)
+
+export const SmallWrap: StoryObj<typeof SmallRadioStory> = {
+  render: () => <SmallRadioStory layout="wrap" />,
+}
+
+export const SmallScroll: StoryObj<typeof SmallRadioStory> = {
+  render: () => <SmallRadioStory layout="scroll" />,
 }

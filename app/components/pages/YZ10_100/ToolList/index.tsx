@@ -21,6 +21,7 @@ type Props = {
 const TOOL_ICONS: Record<ToolId, SvgIconVariant> = {
   image: SVG_ICON_VARIANT.TOOL_IMAGE,
   video: SVG_ICON_VARIANT.TOOL_VIDEO,
+  crop: SVG_ICON_VARIANT.TOOL_CROP,
 }
 
 export const ToolList = ({ lang, id }: Props) => {

@@ -21,6 +21,7 @@ export const LayoutFooter = ({ lang }: Props) => {
       items: [
         { key: 'image', url: PAGES.YZ20_100.getUrl({ lang }) },
         { key: 'video', url: PAGES.YZ30_100.getUrl({ lang }) },
+        { key: 'crop', url: PAGES.YZ40_100.getUrl({ lang }) },
       ],
     },
     {

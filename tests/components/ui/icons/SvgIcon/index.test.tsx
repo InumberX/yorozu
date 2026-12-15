@@ -124,6 +124,17 @@ describe('SvgIcon', () => {
       })
     })
 
+    describe('error バリアント', () => {
+      beforeEach(() => {
+        result = render(<SvgIcon variant={SVG_ICON_VARIANT.ERROR} />)
+      })
+
+      test('error バリアントスタイルが適用されている', () => {
+        const icon = result.container.querySelector('i')
+        expect(icon?.className).toContain('svgIcon__error')
+      })
+    })
+
     describe('filter バリアント', () => {
       beforeEach(() => {
         result = render(<SvgIcon variant={SVG_ICON_VARIANT.FILTER} />)
@@ -185,8 +196,10 @@ describe('SvgIcon', () => {
           ANIMATED_IMAGES: 'animatedImages',
           CHEVRON_FORWARD: 'chevronForward',
           CHECK: 'check',
+          ERROR: 'error',
           FILTER: 'filter',
           TOOL_ADD: 'toolAdd',
+          TOOL_CROP: 'toolCrop',
           TOOL_IMAGE: 'toolImage',
           TOOL_VIDEO: 'toolVideo',
         })
