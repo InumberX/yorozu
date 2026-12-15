@@ -22,6 +22,7 @@ import {
   cropReducer,
   getOutputSize,
   getOutputSizeError,
+  getUpscalePercent,
   INITIAL_CROP_STATE,
 } from '~/features/image-crop/utils/crop-state'
 import { downloadBlob } from '~/utils/download'
@@ -50,6 +51,7 @@ export const CropPanel = () => {
   const hasImage = !!image && !!state.frame
   const outputSize = getOutputSize(state)
   const outputError = outputSize ? getOutputSizeError(outputSize) : null
+  const upscalePercent = state.frame && outputSize ? getUpscalePercent(state.frame, outputSize) : null
   const fileName = image && outputSize ? toCropFileName(image.file.name, outputSize, state.format) : null
 
   const loadErrors = cropImage.error ? [t(`load.errors.${cropImage.error}`, { size: MAX_FILE_SIZE_LABEL })] : undefined
@@ -174,7 +176,13 @@ export const CropPanel = () => {
                 .join(' ')}
               inert={!hasImage}
             >
-              <CropSizeOptions state={state} dispatch={dispatch} outputSize={outputSize} outputError={outputError} />
+              <CropSizeOptions
+                state={state}
+                dispatch={dispatch}
+                outputSize={outputSize}
+                outputError={outputError}
+                upscalePercent={upscalePercent}
+              />
             </div>
           </section>
         </div>
@@ -185,6 +193,7 @@ export const CropPanel = () => {
             <CropStage
               state={state}
               dispatch={dispatch}
+              upscaleOutput={upscalePercent !== null ? outputSize : null}
               preview={image?.preview ?? null}
               isLoading={cropImage.isLoading}
               onPick={handlePick}
