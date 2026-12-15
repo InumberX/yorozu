@@ -27,7 +27,7 @@
       },
       "crop": {
         "name": "Crop images",
-        "description": "Crop to a ratio or common size, rotate and flip"
+        "description": "Crop to a ratio or preset size, then rotate or flip"
       }
     },
     "next": {

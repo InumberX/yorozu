@@ -3,7 +3,7 @@
     "breadcrumbLabel": "Breadcrumb",
     "label": "IMAGE",
     "title": "Crop images",
-    "lead": "Crop an image to a ratio or a common size, rotate or flip it, and export it."
+    "lead": "Crop an image to a ratio or a preset size, then rotate, flip, and export it."
   },
   "steps": {
     "load": "Load",
@@ -22,13 +22,13 @@
     "remove": "Remove image: {{name}}",
     "errors": {
       "type": "Load a PNG, JPEG, WebP, AVIF or GIF image.",
-      "size": "Files can be up to {{size}}.",
+      "size": "This file is too large. Files can be up to {{size}}.",
       "decode": "This image could not be loaded. It may be damaged or too large."
     }
   },
   "size": {
-    "preset": "Choose by use",
-    "ratio": "Choose by ratio",
+    "preset": "Choose a preset",
+    "ratio": "Choose a ratio",
     "free": "Free",
     "custom": "Custom",
     "customWidth": "Ratio width",
@@ -37,12 +37,12 @@
     "outputWidth": "Output width",
     "outputHeight": "Output height",
     "source": {
-      "preset": "Size for this use",
+      "preset": "Preset size",
       "crop": "Cropped size",
       "manual": "Custom size"
     },
-    "help": "Change the width or height and the other follows, keeping the ratio.",
-    "helpFree": "Enter both the width and the height to change the frame to that ratio.",
+    "help": "Change the width or height, and the other updates to keep the ratio.",
+    "helpFree": "Enter both a width and a height to set the frame to that ratio.",
     "errors": {
       "range": "Enter a width and height from 1 to {{max}} px.",
       "area": "The output size is too large. Reduce the width or height."
@@ -67,7 +67,7 @@
     "icon": "Icon"
   },
   "crop": {
-    "quick": "Switch size",
+    "quick": "Size shortcuts",
     "emptyNarrow": "Load an image to adjust the crop area here.",
     "imageAlt": "Preview of the loaded image",
     "frame": "Crop frame",
@@ -76,14 +76,14 @@
     "rotateRight": "Rotate 90° right",
     "flipHorizontal": "Flip horizontally",
     "flipVertical": "Flip vertically",
-    "center": "Re-center",
-    "help": "Drag the frame to move it, and use the corners or the slider to resize it. With the frame selected, the arrow keys move it and Alt with the arrow keys resizes it.",
+    "center": "Center frame",
+    "help": "Drag the frame to move it, and drag a corner or use the slider to resize it. When the frame is focused, the arrow keys move it, and Alt (Option on Mac) with the arrow keys resizes it.",
     "state": {
       "rotated": "Rotated {{degree}}°",
       "flipped": "Flipped {{direction}}",
-      "horizontal": "H",
-      "vertical": "V",
-      "directionSeparator": "+",
+      "horizontal": "horizontally",
+      "vertical": "vertically",
+      "directionSeparator": " and ",
       "separator": " / ",
       "end": ". "
     }
