@@ -4,9 +4,9 @@ export const CROP_PRESETS = [
   { id: 'ogp', width: 1200, height: 630 },
   { id: 'xpost', width: 1600, height: 900 },
   { id: 'xhead', width: 1500, height: 500 },
-  { id: 'igpost', width: 1080, height: 1350 },
+  { id: 'igpost', width: 1080, height: 1440 },
   { id: 'igstory', width: 1080, height: 1920 },
-  { id: 'yt', width: 1280, height: 720 },
+  { id: 'yt', width: 3840, height: 2160 },
   { id: 'icon', width: 512, height: 512 },
 ] as const
 

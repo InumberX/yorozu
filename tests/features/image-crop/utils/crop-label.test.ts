@@ -35,7 +35,7 @@ describe('crop-label', () => {
     expect(toTransformNote(ja, { ...none, flipHorizontal: true, flipVertical: true })).toBe('反転 左右・上下。')
     expect(toTransformNote(ja, { ...none, rotation: 180 })).toBe('回転 180°。')
     expect(toTransformNote(en, { rotation: 270, flipHorizontal: true, flipVertical: true })).toBe(
-      'Rotated 270° / Flipped H+V. '
+      'Rotated 270° / Flipped horizontally and vertically. '
     )
   })
 })
