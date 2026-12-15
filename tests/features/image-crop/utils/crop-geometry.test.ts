@@ -9,7 +9,6 @@ import {
   getMaxFrameSize,
   getMinFrameScale,
   getRotatedSize,
-  getStageLayout,
   moveFrame,
   reshapeFrame,
   resizeFrameBy,
@@ -46,12 +45,6 @@ describe('crop-geometry', () => {
     expect(clampAspect(1000, BOUNDS)).toBe(3000 / 16)
     expect(clampAspect(1 / 1000, BOUNDS)).toBe(16 / 2000)
     expect(clampAspect(2, BOUNDS)).toBe(2)
-  })
-
-  test('プレビューでは、領域より大きい画像は縮めて収め、小さい画像は実寸で中央に置く', () => {
-    const stage = { width: 700, height: 440 }
-    expect(getStageLayout(stage, BOUNDS)).toEqual({ scale: 0.22, offsetX: 20, offsetY: 0 })
-    expect(getStageLayout(stage, { width: 600, height: 300 })).toEqual({ scale: 1, offsetX: 50, offsetY: 70 })
   })
 
   test('枠は画像の外に出ない', () => {

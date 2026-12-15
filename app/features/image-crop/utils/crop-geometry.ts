@@ -15,18 +15,6 @@ export const getRotatedSize = (size: Size, rotation: Rotation): Size =>
 // 枠の辺の下限。画像そのものが小さいときは、画像の辺まで下げる
 const getMinSide = (bounds: Size) => Math.min(MIN_FRAME_SIDE, bounds.width, bounds.height)
 
-// プレビューの領域に画像を置くときの、画像のピクセルを画面の px にする倍率と、画像の左上の位置。
-// 領域より小さい画像は引き伸ばさず、実寸（1 ピクセル = 1px）で中央に置く。
-// 引き伸ばすと、出力サイズに足りない画像でも足りているように見えるため
-export const getStageLayout = (stage: Size, bounds: Size) => {
-  const scale = Math.min(1, stage.width / bounds.width, stage.height / bounds.height)
-  return {
-    scale,
-    offsetX: (stage.width - bounds.width * scale) / 2,
-    offsetY: (stage.height - bounds.height * scale) / 2,
-  }
-}
-
 // 画像に収まるいちばん大きい枠の大きさ
 export const getMaxFrameSize = (bounds: Size, aspect: number | null): Size => {
   if (aspect === null) {

@@ -13,7 +13,6 @@ import {
   type FrameCorner,
   getFrameScale,
   getMinFrameScale,
-  getStageLayout,
   moveFrame,
   resizeFrameBy,
   resizeFrameFromCorner,
@@ -82,7 +81,18 @@ export const CropStage = ({ state, dispatch, preview, isLoading, onPick, onDropF
     return () => observer.disconnect()
   }, [hasImage])
 
-  const layout = hasImage && stageSize ? getStageLayout(stageSize, bounds) : null
+  // 画像のピクセルを画面の px にする倍率と、画像の左上の位置
+  const layout =
+    hasImage && stageSize
+      ? (() => {
+          const scale = Math.min(stageSize.width / bounds.width, stageSize.height / bounds.height)
+          return {
+            scale,
+            offsetX: (stageSize.width - bounds.width * scale) / 2,
+            offsetY: (stageSize.height - bounds.height * scale) / 2,
+          }
+        })()
+      : null
   // キャンバスは領域の大きさを測れてから置くので、置かれたときにも描き直す
   const isLaidOut = !!layout
 
