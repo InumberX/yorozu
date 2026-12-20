@@ -3,12 +3,12 @@ import { useTranslation } from 'react-i18next'
 
 import * as styles from './style.css'
 
-import { BaseButton } from '~/components/ui/buttons/BaseButton'
+import { BASE_BUTTON_SIZE, BASE_BUTTON_VARIANT, BaseButton } from '~/components/ui/buttons/BaseButton'
 import { FormErrorMessage } from '~/components/ui/forms/FormErrorMessage'
 import { BasePanel } from '~/components/ui/panels/BasePanel'
 import { StepTitle } from '~/components/ui/typographies/StepTitle'
 import { ConvertFileList, ConvertFileListItem } from '~/features/file-convert/components/ConvertFileList'
-import { FileThumbnail } from '~/features/file-convert/components/FileThumbnail'
+import { FILE_THUMBNAIL_ICON, FileThumbnail } from '~/features/file-convert/components/FileThumbnail'
 import { toImageMetaLabel } from '~/features/image-convert/utils/image-label'
 import { CropExportOptions } from '~/features/image-crop/components/CropExportOptions'
 import { CropSizeOptions } from '~/features/image-crop/components/CropSizeOptions'
@@ -133,7 +133,7 @@ export const CropPanel = () => {
                       file={image.file}
                       // 見本は読み込み済みのプレビューから作る（元のファイルをもう一度展開しない）
                       load={(_, side) => createThumbnail(image.preview, side)}
-                      icon="image"
+                      icon={FILE_THUMBNAIL_ICON.IMAGE}
                     />
                   }
                   onRemove={handleRemove}
@@ -146,8 +146,8 @@ export const CropPanel = () => {
                   <span className={styles.cropPanel_helpNarrow}>{t('load.helpNarrow')}</span>
                 </p>
                 <BaseButton
-                  variant="outlined"
-                  size="medium"
+                  variant={BASE_BUTTON_VARIANT.OUTLINED}
+                  size={BASE_BUTTON_SIZE.MEDIUM}
                   className={styles.cropPanel_pick}
                   isDisabled={cropImage.isLoading}
                   aria-describedby={loadErrors ? loadErrorId : undefined}

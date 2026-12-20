@@ -4,6 +4,13 @@ import * as styles from './style.css'
 
 import { LayoutInner, type LayoutInnerProps } from '~/components/ui/layouts/LayoutInner'
 
+export const PAGE_TITLE_COLOR = {
+  DARK: 'dark',
+  PRIMARY: 'primary',
+} as const
+
+export type PageTitleColor = (typeof PAGE_TITLE_COLOR)[keyof typeof PAGE_TITLE_COLOR]
+
 type PageTitleContentsProps = {
   title: ReactNode
   titleTag?: keyof JSX.IntrinsicElements
@@ -11,7 +18,7 @@ type PageTitleContentsProps = {
 
 type PageTitleProps = {
   className?: string
-  color?: 'dark' | 'primary'
+  color?: PageTitleColor
   isWrap?: boolean
   innerProps?: LayoutInnerProps
 } & PageTitleContentsProps
@@ -28,7 +35,14 @@ const PageTitleContents = ({ title, titleTag = 'h1' }: PageTitleContentsProps) =
   )
 }
 
-export const PageTitle = ({ className, title, titleTag, color = 'dark', isWrap, innerProps }: PageTitleProps) => {
+export const PageTitle = ({
+  className,
+  title,
+  titleTag,
+  color = PAGE_TITLE_COLOR.DARK,
+  isWrap,
+  innerProps,
+}: PageTitleProps) => {
   return (
     <div className={[styles.pageTitle, styles[`pageTitle__${color}`], className].filter(Boolean).join(' ')}>
       {isWrap ? (

@@ -19,6 +19,13 @@ export type FileThumbnailLoadResult<M> = {
   meta: M
 }
 
+export const FILE_THUMBNAIL_ICON = {
+  IMAGE: 'image',
+  VIDEO: 'video',
+} as const
+
+export type FileThumbnailIcon = (typeof FILE_THUMBNAIL_ICON)[keyof typeof FILE_THUMBNAIL_ICON]
+
 export type FileThumbnailProps<M> = {
   // 見本にするファイル。同じ要素で別のファイルに差し替えないこと（変わるときは key を変えて作り直す）。
   file: Blob
@@ -26,7 +33,7 @@ export type FileThumbnailProps<M> = {
   // signal はアンマウントで中止される。止められる処理（動画の読み込みなど）は、中止されたら早く reject すること。
   load: (file: Blob, side: number, signal: AbortSignal) => Promise<FileThumbnailLoadResult<M>>
   // 描けるまで（描けないときも）出すアイコンの種類
-  icon: 'image' | 'video'
+  icon: FileThumbnailIcon
   onLoad?: (meta: M) => void
   className?: string
 }
@@ -91,7 +98,7 @@ export const FileThumbnail = <M,>({ file, load, icon, onLoad, className }: FileT
       {!isDrawn && (
         <svg aria-hidden="true" className={styles.fileThumbnail_icon} viewBox="0 0 44 44" fill="none">
           <rect x="3" y="7" width="38" height="30" stroke="currentColor" strokeWidth="1.5" />
-          {icon === 'image' ? (
+          {icon === FILE_THUMBNAIL_ICON.IMAGE ? (
             <>
               <path d="M3 31 L15 20 L23 27 L29 22 L41 32" stroke="currentColor" strokeWidth="1.5" />
               <rect x="29" y="13" width="5" height="5" fill="currentColor" />

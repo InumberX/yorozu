@@ -5,7 +5,11 @@ import * as styles from './style.css'
 import { SectionTitle } from '~/components/pages/YZ10_100/SectionTitle'
 import { PrimitiveButton } from '~/components/primitives/buttons/PrimitiveButton'
 import { LayoutInner } from '~/components/ui/layouts/LayoutInner'
-import { LayoutSection } from '~/components/ui/layouts/LayoutSection'
+import {
+  LAYOUT_SECTION_BOTTOM_SPACE,
+  LAYOUT_SECTION_TOP_SPACE,
+  LayoutSection,
+} from '~/components/ui/layouts/LayoutSection'
 import { BasePanel } from '~/components/ui/panels/BasePanel'
 import { EXTERNAL_LINKS } from '~/config/consts'
 
@@ -13,7 +17,7 @@ export const Concept = () => {
   const { t } = useTranslation('pages/YZ10_100')
 
   return (
-    <LayoutSection topSpace="topSpaceNone" bottomSpace="bottomSpaceNone">
+    <LayoutSection topSpace={LAYOUT_SECTION_TOP_SPACE.NONE} bottomSpace={LAYOUT_SECTION_BOTTOM_SPACE.NONE}>
       <LayoutInner>
         <BasePanel>
           <SectionTitle label="SEC.02" title={t('concept.heading')} />

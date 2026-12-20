@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { createRoutesStub } from 'react-router'
 
-import { BaseButton } from '~/components/ui/buttons/BaseButton'
+import { BASE_BUTTON_SIZE, BASE_BUTTON_VARIANT, BaseButton } from '~/components/ui/buttons/BaseButton'
 
 const meta: Meta<typeof BaseButton> = {
   title: 'components/ui/buttons/BaseButton',
@@ -28,7 +28,7 @@ type Story = StoryObj<typeof BaseButton>
 export const Large: Story = {
   args: {
     children: 'LARGE',
-    size: 'large',
+    size: BASE_BUTTON_SIZE.LARGE,
     onClick: () => {
       alert('onClick')
     },
@@ -38,7 +38,7 @@ export const Large: Story = {
 export const Medium: Story = {
   args: {
     children: 'MEDIUM',
-    size: 'medium',
+    size: BASE_BUTTON_SIZE.MEDIUM,
     url: 'https://www.google.com',
     target: '_blank',
   },
@@ -47,7 +47,7 @@ export const Medium: Story = {
 export const Small: Story = {
   args: {
     children: 'SMALL',
-    size: 'small',
+    size: BASE_BUTTON_SIZE.SMALL,
     url: '/',
   },
 }
@@ -55,7 +55,7 @@ export const Small: Story = {
 export const Disabled: Story = {
   args: {
     children: 'DISABLED',
-    size: 'large',
+    size: BASE_BUTTON_SIZE.LARGE,
     isDisabled: true,
     onClick: () => {
       alert('onClick')
@@ -66,8 +66,8 @@ export const Disabled: Story = {
 export const OutlinedLarge: Story = {
   args: {
     children: 'OUTLINED LARGE',
-    size: 'large',
-    variant: 'outlined',
+    size: BASE_BUTTON_SIZE.LARGE,
+    variant: BASE_BUTTON_VARIANT.OUTLINED,
     onClick: () => {
       alert('onClick')
     },
@@ -77,8 +77,8 @@ export const OutlinedLarge: Story = {
 export const OutlinedMedium: Story = {
   args: {
     children: 'OUTLINED MEDIUM',
-    size: 'medium',
-    variant: 'outlined',
+    size: BASE_BUTTON_SIZE.MEDIUM,
+    variant: BASE_BUTTON_VARIANT.OUTLINED,
     onClick: () => {
       alert('onClick')
     },
@@ -88,8 +88,8 @@ export const OutlinedMedium: Story = {
 export const OutlinedSmall: Story = {
   args: {
     children: 'OUTLINED SMALL',
-    size: 'small',
-    variant: 'outlined',
+    size: BASE_BUTTON_SIZE.SMALL,
+    variant: BASE_BUTTON_VARIANT.OUTLINED,
     onClick: () => {
       alert('onClick')
     },
@@ -99,8 +99,8 @@ export const OutlinedSmall: Story = {
 export const OutlinedDisabled: Story = {
   args: {
     children: 'OUTLINED DISABLED',
-    size: 'large',
-    variant: 'outlined',
+    size: BASE_BUTTON_SIZE.LARGE,
+    variant: BASE_BUTTON_VARIANT.OUTLINED,
     isDisabled: true,
     onClick: () => {
       alert('onClick')

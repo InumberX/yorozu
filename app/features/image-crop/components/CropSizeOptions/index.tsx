@@ -5,7 +5,7 @@ import * as styles from './style.css'
 
 import { FormErrorMessage } from '~/components/ui/forms/FormErrorMessage'
 import { InputNumber } from '~/components/ui/forms/InputNumber'
-import { InputRadio } from '~/components/ui/forms/InputRadio'
+import { INPUT_RADIO_FONT, INPUT_RADIO_LAYOUT, INPUT_RADIO_SIZE, InputRadio } from '~/components/ui/forms/InputRadio'
 import { MAX_OUTPUT_SIDE } from '~/features/image-crop/consts'
 import { CROP_PRESETS, CROP_RATIOS, getCropPreset } from '~/features/image-crop/presets'
 import {
@@ -53,8 +53,8 @@ export const CropSizeOptions = ({ state, dispatch, outputSize, outputError, upsc
       <InputRadio
         id={`${id}-preset`}
         legend={t('size.preset')}
-        size="small"
-        font="textBold"
+        size={INPUT_RADIO_SIZE.SMALL}
+        font={INPUT_RADIO_FONT.TEXT_BOLD}
         inputProps={CROP_PRESETS.map((item) => ({
           id: `${id}-preset-${item.id}`,
           name: `${id}-preset`,
@@ -77,8 +77,8 @@ export const CropSizeOptions = ({ state, dispatch, outputSize, outputError, upsc
         <InputRadio
           id={`${id}-ratio`}
           legend={t('size.ratio')}
-          layout="wrap"
-          size="small"
+          layout={INPUT_RADIO_LAYOUT.WRAP}
+          size={INPUT_RADIO_SIZE.SMALL}
           inputProps={CROP_RATIOS.map((item) => ({
             id: `${id}-ratio-${item.id.replaceAll(':', '-')}`,
             name: `${id}-ratio`,

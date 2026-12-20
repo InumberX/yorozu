@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { BasePanel } from '~/components/ui/panels/BasePanel'
+import { BASE_PANEL_COLOR, BasePanel } from '~/components/ui/panels/BasePanel'
 
 const meta: Meta<typeof BasePanel> = {
   title: 'components/ui/panels/BasePanel',
@@ -29,7 +29,7 @@ export const Default: Story = {
 
 export const Dense: Story = {
   args: {
-    color: 'dense',
+    color: BASE_PANEL_COLOR.DENSE,
     children,
   },
 }

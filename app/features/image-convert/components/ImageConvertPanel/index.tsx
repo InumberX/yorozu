@@ -9,7 +9,7 @@ import { InputRange } from '~/components/ui/forms/InputRange'
 import { ConvertFileList, ConvertFileListItem } from '~/features/file-convert/components/ConvertFileList'
 import { ConvertPanel } from '~/features/file-convert/components/ConvertPanel'
 import { ConvertResults } from '~/features/file-convert/components/ConvertResults'
-import { FileThumbnail } from '~/features/file-convert/components/FileThumbnail'
+import { FILE_THUMBNAIL_ICON, FileThumbnail } from '~/features/file-convert/components/FileThumbnail'
 import { useImageConvert } from '~/features/image-convert/hooks/use-image-convert'
 import { MAX_FILE_SIZE_LABEL, MAX_MEGAPIXELS, MAX_SIDE } from '~/features/image-convert/limits'
 import { createImageConvertSchema, DEFAULT_QUALITY, IMAGE_ACCEPT } from '~/features/image-convert/schema'
@@ -173,7 +173,9 @@ export const ImageConvertPanel = () => {
           groups={groups}
           onRemoveGroup={removeGroup}
           getSettingLabel={(options) => toSettingLabel(t, options)}
-          renderThumbnail={(item) => <FileThumbnail file={item.blob} load={loadImageThumbnail} icon="image" />}
+          renderThumbnail={(item) => (
+            <FileThumbnail file={item.blob} load={loadImageThumbnail} icon={FILE_THUMBNAIL_ICON.IMAGE} />
+          )}
           getFailureReason={(code, groupOptions) =>
             t(`results.errors.${code}`, {
               defaultValue: '',
@@ -211,7 +213,9 @@ const ImageFileListItem = ({ file, errors, isDisabled, onLoadMeta, onRemove }: I
     <ConvertFileListItem
       name={file.name}
       meta={toImageMetaLabel({ width: meta?.width, height: meta?.height, size: file.size, type: file.type })}
-      thumbnailElm={<FileThumbnail file={file} load={loadImageThumbnail} icon="image" onLoad={handleLoad} />}
+      thumbnailElm={
+        <FileThumbnail file={file} load={loadImageThumbnail} icon={FILE_THUMBNAIL_ICON.IMAGE} onLoad={handleLoad} />
+      }
       errors={errors}
       isDisabled={isDisabled}
       onRemove={onRemove}
