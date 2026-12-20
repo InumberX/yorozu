@@ -1,3 +1,4 @@
+import { isWithinImageSizeLimit } from '~/features/image-convert/limits'
 import type { ImageConvertRequest, ImageConvertResponse } from '~/features/image-convert/types'
 import { encodeWithJsquash, JSQUASH_MIME_TYPES } from '~/libs/jsquash/encode-image'
 
@@ -15,9 +16,16 @@ const post = (message: ImageConvertResponse) => {
 // 読み込み（デコード）はブラウザに任せる。PNG / JPEG はどのブラウザも読め、EXIF の向きも反映される。
 // 画像は bitmap・キャンバス・ImageData のそれぞれが「幅×高さ×4 バイト」を持つ。
 // 3 つが同時に残らないよう、描いたらすぐに bitmap を閉じ、取り出したらキャンバスを 0×0 にして手放す。
+// 上限を超える画像は、キャンバスを作る前に閉じて TooLargeError にする（キャンバスと ImageData の分のメモリを使わない）。
+class TooLargeError extends Error {}
+
 const decode = async (file: File): Promise<ImageData> => {
   const bitmap = await createImageBitmap(file)
   const { width, height } = bitmap
+  if (!isWithinImageSizeLimit({ width, height })) {
+    bitmap.close()
+    throw new TooLargeError(`${width}x${height} exceeds the limit`)
+  }
   const canvas = new OffscreenCanvas(width, height)
 
   try {
@@ -51,7 +59,12 @@ ctx.onmessage = async (event) => {
   try {
     imageData = await decode(file)
   } catch (error) {
-    post({ type: 'error', id, code: 'DECODE_FAILED', message: String(error) })
+    post({
+      type: 'error',
+      id,
+      code: error instanceof TooLargeError ? 'TOO_LARGE' : 'DECODE_FAILED',
+      message: String(error),
+    })
     return
   }
 
