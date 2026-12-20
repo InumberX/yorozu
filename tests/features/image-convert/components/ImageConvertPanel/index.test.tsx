@@ -291,7 +291,7 @@ describe('ImageConvertPanel', () => {
       result = renderWithProviders(<ImageConvertPanel />)
 
       expect(result.getByRole('button', { name: 'すべてダウンロード（ZIP）: 2026/11/19 12:34' })).not.toBe(null)
-      expect(result.getByText('変換できなかったファイル: c.png').getAttribute('role')).toBe('alert')
+      expect(result.getByRole('alert').textContent).toBe('変換できなかったファイル: c.png')
     })
 
     test('変換できなかったファイルを、わかる理由とともに知らせる', () => {
@@ -324,7 +324,9 @@ describe('ImageConvertPanel', () => {
       fireEvent.click(result.getByRole('button', { name: 'すべてダウンロード（ZIP）: 2026/11/19 12:34' }))
 
       await waitFor(() =>
-        expect(result.getByText('ZIP を作れませんでした。もう一度お試しください。').getAttribute('role')).toBe('alert')
+        expect(result.getAllByRole('alert').map((alert) => alert.textContent)).toContain(
+          'ZIP を作れませんでした。もう一度お試しください。'
+        )
       )
     })
 
