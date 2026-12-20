@@ -15,3 +15,7 @@ export const MAX_DURATION_MINUTES = MAX_DURATION_SECONDS / 60
 // Worker で長さを確かめるときの余裕（秒）。一覧は <video> の duration、Worker は Mediabunny の computeDuration
 // （いちばん遅いトラックの終わり）で測るため、音声が映像より少し長いと、一覧で通った動画が Worker で落ちることがある。
 export const DURATION_TOLERANCE_SECONDS = 0.5
+
+// 読み込みと場面の移動を待つ上限（ミリ秒）。壊れたファイルなどでは loadedmetadata も seeked も error も
+// 来ないことがあり、待ち続けると <video> と object URL を手放せず、見本を作る枠もふさいだままになる。
+export const VIDEO_THUMBNAIL_TIMEOUT = 10_000
