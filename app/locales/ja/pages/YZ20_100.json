@@ -29,7 +29,7 @@
       "high": "きれいに"
     },
     "lossless": "ロスレスで書き出す",
-    "unsupported": "このブラウザは画像の変換（OffscreenCanvas・WebAssembly）に対応していません。最新の Chrome・Edge・Safari・Firefox でお試しください。"
+    "unsupported": "このブラウザは画像の変換に必要な機能（Web Worker・OffscreenCanvas・createImageBitmap・WebAssembly）に対応していません。最新の Chrome・Edge・Safari・Firefox でお試しください。"
   },
   "convert": {
     "setting": "{{format}} / {{detail}}",

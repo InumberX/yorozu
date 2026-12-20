@@ -29,7 +29,7 @@
       "high": "Sharper"
     },
     "lossless": "Export lossless",
-    "unsupported": "This browser cannot convert images (OffscreenCanvas or WebAssembly is not available). Please try the latest Chrome, Edge, Safari or Firefox."
+    "unsupported": "This browser cannot convert images (Web Worker, OffscreenCanvas, createImageBitmap or WebAssembly is not available). Please try the latest Chrome, Edge, Safari or Firefox."
   },
   "convert": {
     "setting": "{{format}} / {{detail}}",

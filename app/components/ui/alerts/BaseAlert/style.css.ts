@@ -19,12 +19,6 @@ export const baseAlert = style({
   },
 })
 
-export const baseAlert__inline = style({
-  '@layer': {
-    [cssLayerComponentUiLow]: {},
-  },
-})
-
 export const baseAlert__box = style({
   '@layer': {
     [cssLayerComponentUiLow]: {

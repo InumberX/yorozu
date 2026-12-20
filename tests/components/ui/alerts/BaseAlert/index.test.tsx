@@ -1,7 +1,7 @@
 import { cleanup, render } from '@testing-library/react'
 import { afterEach, describe, expect, test } from 'vitest'
 
-import { BaseAlert } from '~/components/ui/alerts/BaseAlert'
+import { BASE_ALERT_VARIANT, BaseAlert } from '~/components/ui/alerts/BaseAlert'
 
 describe('BaseAlert', () => {
   afterEach(() => {
@@ -12,11 +12,11 @@ describe('BaseAlert', () => {
     const result = render(<BaseAlert>失敗しました</BaseAlert>)
     const alert = result.getByRole('alert')
     expect(alert.textContent).toBe('失敗しました')
-    expect(alert.className).toContain('baseAlert__inline')
+    expect(alert.className).not.toContain('baseAlert__box')
   })
 
   test('box は枠で囲む', () => {
-    const result = render(<BaseAlert variant="box">対応していません</BaseAlert>)
+    const result = render(<BaseAlert variant={BASE_ALERT_VARIANT.BOX}>対応していません</BaseAlert>)
     expect(result.getByRole('alert').className).toContain('baseAlert__box')
   })
 

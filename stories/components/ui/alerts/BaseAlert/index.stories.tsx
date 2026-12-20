@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { BaseAlert } from '~/components/ui/alerts/BaseAlert'
+import { BASE_ALERT_VARIANT, BaseAlert } from '~/components/ui/alerts/BaseAlert'
 
 const meta: Meta<typeof BaseAlert> = {
   title: 'components/ui/alerts/BaseAlert',
@@ -17,9 +17,9 @@ export const Inline: Story = {}
 
 export const Box: Story = {
   args: {
-    variant: 'box',
+    variant: BASE_ALERT_VARIANT.BOX,
     isLive: false,
     children:
-      'このブラウザは画像の変換（OffscreenCanvas・WebAssembly）に対応していません。最新の Chrome・Edge・Safari・Firefox でお試しください。',
+      'このブラウザは画像の変換に必要な機能（Web Worker・OffscreenCanvas・createImageBitmap・WebAssembly）に対応していません。最新の Chrome・Edge・Safari・Firefox でお試しください。',
   },
 }

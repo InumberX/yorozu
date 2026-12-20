@@ -248,9 +248,11 @@ describe('ImageConvertPanel', () => {
       result = renderWithProviders(<ImageConvertPanel />)
       pickFiles([createFile('a.png')])
 
-      expect(result.getByText(/このブラウザは画像の変換（OffscreenCanvas・WebAssembly）に対応していません。/)).not.toBe(
-        null
-      )
+      expect(
+        result.getByText(
+          /このブラウザは画像の変換に必要な機能（Web Worker・OffscreenCanvas・createImageBitmap・WebAssembly）に対応していません。/
+        )
+      ).not.toBe(null)
       expect(result.getByRole('button', { name: /変換する/ })).toBeDisabled()
     })
   })

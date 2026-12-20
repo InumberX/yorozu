@@ -33,7 +33,9 @@ export const BaseAlert = ({
   return (
     <div
       role={isLive ? 'alert' : undefined}
-      className={[styles.baseAlert, styles[`baseAlert__${variant}`], className].filter(Boolean).join(' ')}
+      className={[styles.baseAlert, variant === BASE_ALERT_VARIANT.BOX && styles.baseAlert__box, className]
+        .filter(Boolean)
+        .join(' ')}
     >
       <span className={styles.baseAlert_mark}>
         <SvgIcon variant={SVG_ICON_VARIANT.ERROR} className={styles.baseAlert_icon} />
