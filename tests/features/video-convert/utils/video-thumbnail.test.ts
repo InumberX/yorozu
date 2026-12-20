@@ -10,7 +10,8 @@ describe('loadVideoThumbnail', () => {
 
   beforeEach(() => {
     vi.useFakeTimers()
-    vi.stubGlobal('URL', Object.assign(URL, { createObjectURL, revokeObjectURL }))
+    // jsdom の URL には createObjectURL が無いので、テストの間だけ足す
+    Object.assign(URL, { createObjectURL, revokeObjectURL })
     const createElement = document.createElement.bind(document)
     vi.spyOn(document, 'createElement').mockImplementation((tagName: string) => {
       const element = createElement(tagName)
@@ -26,6 +27,8 @@ describe('loadVideoThumbnail', () => {
     vi.useRealTimers()
     vi.restoreAllMocks()
     vi.unstubAllGlobals()
+    Reflect.deleteProperty(URL, 'createObjectURL')
+    Reflect.deleteProperty(URL, 'revokeObjectURL')
     createObjectURL.mockClear()
     revokeObjectURL.mockClear()
   })

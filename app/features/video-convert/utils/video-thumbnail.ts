@@ -51,25 +51,25 @@ export const loadVideoThumbnail = async (
   side: number,
   signal: AbortSignal
 ): Promise<FileThumbnailLoadResult<VideoThumbnailMeta>> => {
-  // AbortSignal.timeout は使わない。テストの偽のタイマーで進められないため。
-  const controller = new AbortController()
-  const handleAbort = () => controller.abort(signal.reason)
-  signal.addEventListener('abort', handleAbort)
-  if (signal.aborted) {
-    handleAbort()
-  }
-  const timer = setTimeout(
-    () => controller.abort(new DOMException('video thumbnail timed out', 'TimeoutError')),
-    VIDEO_THUMBNAIL_TIMEOUT
-  )
-
   const url = URL.createObjectURL(file)
   const video = document.createElement('video')
   video.muted = true
   video.playsInline = true
   video.preload = 'auto'
 
+  // AbortSignal.timeout は使わない。テストの偽のタイマーで進められないため。
+  const controller = new AbortController()
+  const handleAbort = () => controller.abort(signal.reason)
+  const timer = setTimeout(
+    () => controller.abort(new DOMException('video thumbnail timed out', 'TimeoutError')),
+    VIDEO_THUMBNAIL_TIMEOUT
+  )
+
   try {
+    signal.addEventListener('abort', handleAbort)
+    if (signal.aborted) {
+      handleAbort()
+    }
     const loaded = waitFor(video, 'loadedmetadata', controller.signal)
     video.src = url
     await loaded
