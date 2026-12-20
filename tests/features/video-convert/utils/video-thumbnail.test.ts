@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { loadVideoThumbnail, VIDEO_THUMBNAIL_TIMEOUT } from '~/features/video-convert/utils/video-thumbnail'
+import { VIDEO_THUMBNAIL_TIMEOUT } from '~/features/video-convert/limits'
+import { loadVideoThumbnail } from '~/features/video-convert/utils/video-thumbnail'
 
 // jsdom の <video> は読み込まないので、イベントはテストから送る
 describe('loadVideoThumbnail', () => {

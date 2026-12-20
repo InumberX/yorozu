@@ -1,11 +1,8 @@
 import { act, cleanup, render } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import {
-  FileThumbnail,
-  type FileThumbnailLoadResult,
-  MAX_CONCURRENT_THUMBNAILS,
-} from '~/features/file-convert/components/FileThumbnail'
+import { FileThumbnail, type FileThumbnailLoadResult } from '~/features/file-convert/components/FileThumbnail'
+import { MAX_CONCURRENT_THUMBNAILS } from '~/features/file-convert/consts'
 
 type Load = (file: Blob, side: number, signal: AbortSignal) => Promise<FileThumbnailLoadResult<string>>
 

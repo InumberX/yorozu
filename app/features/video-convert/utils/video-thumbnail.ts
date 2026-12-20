@@ -1,4 +1,5 @@
 import type { FileThumbnailLoadResult } from '~/features/file-convert/components/FileThumbnail'
+import { VIDEO_THUMBNAIL_TIMEOUT } from '~/features/video-convert/limits'
 
 export type VideoThumbnailMeta = {
   width: number
@@ -9,10 +10,6 @@ export type VideoThumbnailMeta = {
 
 // 見本にする場面（秒）。最初のコマは黒いことが多いため、少し進めたところを使う。
 const FRAME_TIME = 1
-
-// 読み込みと場面の移動を待つ上限（ミリ秒）。壊れたファイルなどでは loadedmetadata も seeked も error も
-// 来ないことがあり、待ち続けると <video> と object URL を手放せず、見本を作る枠もふさいだままになる。
-export const VIDEO_THUMBNAIL_TIMEOUT = 10_000
 
 const waitFor = (video: HTMLVideoElement, eventName: 'loadedmetadata' | 'seeked', signal: AbortSignal) =>
   new Promise<void>((resolve, reject) => {

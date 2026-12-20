@@ -2,15 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 
 import * as styles from './style.css'
 
+import { MAX_CONCURRENT_THUMBNAILS } from '~/features/file-convert/consts'
 import { createConcurrencyLimit } from '~/features/file-convert/utils/concurrency-limit'
 
 // 描く大きさ（px）。表示は置いた場所いっぱいに広がり、いちばん大きいところで 56px。
 // 高精細な画面でもぼやけないよう、その 2 倍で描く。
 const SIDE = 56 * 2
 
-// 同時に作る見本の数。画像は元の大きさで一度展開し、動画は <video> を 1 本ずつ作るので、
-// 何十個も一度に入れられたときにメモリやデコーダーを使い切らないよう、ページ全体で数を絞る。
-export const MAX_CONCURRENT_THUMBNAILS = 3
+// 見本作りの枠はページ全体で 1 つ
 const limitThumbnail = createConcurrencyLimit(MAX_CONCURRENT_THUMBNAILS)
 
 // 見本の絵と、元のファイルについてわかったこと（大きさ・長さなど）
