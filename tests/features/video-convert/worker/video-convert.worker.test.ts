@@ -17,6 +17,7 @@ const audioTrack: FakeTrack = { isVideoTrack: () => false, isAudioTrack: () => t
 const mocks = vi.hoisted(() => ({
   primaryVideoTrack: null as unknown,
   conversion: null as unknown,
+  init: vi.fn(async (_options: unknown) => mocks.conversion),
 }))
 
 vi.mock('mediabunny', () => {
@@ -39,16 +40,32 @@ vi.mock('mediabunny', () => {
     Input,
     Output,
     canEncodeVideo: async () => true,
-    Conversion: { init: async () => mocks.conversion },
+    Conversion: { init: mocks.init },
   }
 })
 
-const decodableVideoTrack = {
-  codec: 'avc',
-  displayWidth: 1920,
-  displayHeight: 1080,
-  canDecode: async () => true,
+// 非推奨の同期 getter は、同期で読めないトラックでは例外を投げる（Mediabunny の requireSync）。
+// Worker が非同期の getter だけを使うことを、ここで例外にして確かめる。
+const throwSyncGetter = (): never => {
+  throw new Error('sync getter is not available')
 }
+
+const toVideoTrack = (overrides: { canDecode?: () => Promise<boolean> } = {}) => ({
+  getCodec: async () => 'avc',
+  getDisplayWidth: async () => 1920,
+  getDisplayHeight: async () => 1080,
+  canDecode: async () => true,
+  ...overrides,
+  get codec() {
+    return throwSyncGetter()
+  },
+  get displayWidth() {
+    return throwSyncGetter()
+  },
+  get displayHeight() {
+    return throwSyncGetter()
+  },
+})
 
 const toConversion = (overrides: Partial<FakeConversion> = {}): FakeConversion => ({
   isValid: true,
@@ -87,8 +104,9 @@ describe('video-convert.worker', () => {
   })
 
   beforeEach(() => {
-    mocks.primaryVideoTrack = decodableVideoTrack
+    mocks.primaryVideoTrack = toVideoTrack()
     mocks.conversion = toConversion()
+    mocks.init.mockClear()
   })
 
   afterEach(() => {
@@ -101,8 +119,21 @@ describe('video-convert.worker', () => {
   })
 
   test('映像を読み出せなければ UNDECODABLE_VIDEO', async () => {
-    mocks.primaryVideoTrack = { ...decodableVideoTrack, canDecode: async () => false }
-    expect(await convert()).toMatchObject({ type: 'error', code: 'UNDECODABLE_VIDEO' })
+    mocks.primaryVideoTrack = toVideoTrack({ canDecode: async () => false })
+    expect(await convert()).toMatchObject({
+      type: 'error',
+      code: 'UNDECODABLE_VIDEO',
+      message: expect.stringContaining('cannot decode avc'),
+    })
+  })
+
+  test('出力の大きさは、トラックの表示サイズを非同期で読んで決める', async () => {
+    expect(await convert()).toMatchObject({ type: 'done' })
+    expect(mocks.init).toHaveBeenCalledWith(
+      expect.objectContaining({
+        video: expect.objectContaining({ width: 1920, height: 1080 }),
+      })
+    )
   })
 
   test.each([
