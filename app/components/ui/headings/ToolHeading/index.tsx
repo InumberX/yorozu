@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 
 import * as styles from './style.css'
 
-import { BASE_PANEL_COLOR, BasePanel } from '~/components/ui/panels/BasePanel'
+import { BasePanel } from '~/components/ui/panels/BasePanel'
 
 export type ToolHeadingBreadcrumb = {
   name: string
@@ -25,7 +25,7 @@ export type ToolHeadingProps = {
 // 出典: yorozu アーティファクト「yorozu-cyber-net-image(-sp)」の冒頭のパネル。
 export const ToolHeading = ({ breadcrumbs, breadcrumbLabel, label, title, lead, className }: ToolHeadingProps) => {
   return (
-    <BasePanel color={BASE_PANEL_COLOR.DENSE} className={[styles.toolHeading, className].filter(Boolean).join(' ')}>
+    <BasePanel color="dense" className={[styles.toolHeading, className].filter(Boolean).join(' ')}>
       <div className={styles.toolHeading_bar}>
         <nav aria-label={breadcrumbLabel}>
           <ol className={styles.toolHeading_breadcrumbs}>

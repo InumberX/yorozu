@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { LAYOUT_INNER_SIZE, LayoutInner } from '~/components/ui/layouts/LayoutInner'
+import { LayoutInner } from '~/components/ui/layouts/LayoutInner'
 
 const meta: Meta<typeof LayoutInner> = {
   title: 'components/ui/layouts/LayoutInner',
@@ -12,7 +12,7 @@ type Story = StoryObj<typeof LayoutInner>
 
 export const Large: Story = {
   args: {
-    size: LAYOUT_INNER_SIZE.LARGE,
+    size: 'large',
     children: (
       <p>
         コンテンツが入ります。コンテンツが入ります。コンテンツが入ります。コンテンツが入ります。コンテンツが入ります。コンテンツが入ります。コンテンツが入ります。コンテンツが入ります。
@@ -23,7 +23,7 @@ export const Large: Story = {
 
 export const Full: Story = {
   args: {
-    size: LAYOUT_INNER_SIZE.FULL,
+    size: 'full',
     children: (
       <p>
         コンテンツが入ります。コンテンツが入ります。コンテンツが入ります。コンテンツが入ります。コンテンツが入ります。コンテンツが入ります。コンテンツが入ります。コンテンツが入ります。

@@ -1,7 +1,7 @@
 import { cleanup, render } from '@testing-library/react'
 import { afterEach, describe, expect, test } from 'vitest'
 
-import { BASE_PANEL_COLOR, BasePanel } from '~/components/ui/panels/BasePanel'
+import { BasePanel } from '~/components/ui/panels/BasePanel'
 
 describe('BasePanel', () => {
   afterEach(() => {
@@ -18,7 +18,7 @@ describe('BasePanel', () => {
 
   test('tag・color・className を指定できる', () => {
     const { container } = render(
-      <BasePanel tag="section" color={BASE_PANEL_COLOR.DENSE} className="custom">
+      <BasePanel tag="section" color="dense" className="custom">
         中身
       </BasePanel>
     )

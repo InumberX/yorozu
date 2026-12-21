@@ -2,12 +2,7 @@ import { render, type RenderResult, cleanup, fireEvent } from '@testing-library/
 import { MemoryRouter } from 'react-router'
 import { describe, vi, beforeEach, afterEach, test, expect } from 'vitest'
 
-import {
-  BASE_BUTTON_COLOR,
-  BASE_BUTTON_SIZE,
-  BASE_BUTTON_VARIANT,
-  BaseButton,
-} from '~/components/ui/buttons/BaseButton'
+import { BaseButton } from '~/components/ui/buttons/BaseButton'
 
 describe('BaseButton', () => {
   let result: RenderResult
@@ -176,7 +171,7 @@ describe('BaseButton', () => {
     describe('large サイズ', () => {
       beforeEach(() => {
         result = render(
-          <BaseButton onClick={() => handleClick()} size={BASE_BUTTON_SIZE.LARGE}>
+          <BaseButton onClick={() => handleClick()} size="large">
             test
           </BaseButton>
         )
@@ -191,7 +186,7 @@ describe('BaseButton', () => {
     describe('small サイズ', () => {
       beforeEach(() => {
         result = render(
-          <BaseButton onClick={() => handleClick()} size={BASE_BUTTON_SIZE.SMALL}>
+          <BaseButton onClick={() => handleClick()} size="small">
             test
           </BaseButton>
         )
@@ -263,12 +258,7 @@ describe('BaseButton', () => {
     describe('複数のスタイルプロパティ', () => {
       beforeEach(() => {
         result = render(
-          <BaseButton
-            onClick={() => handleClick()}
-            size={BASE_BUTTON_SIZE.LARGE}
-            variant={BASE_BUTTON_VARIANT.CONTAINED}
-            color={BASE_BUTTON_COLOR.PRIMARY}
-          >
+          <BaseButton onClick={() => handleClick()} size="large" variant="contained" color="primary">
             test
           </BaseButton>
         )
@@ -308,7 +298,7 @@ describe('BaseButton', () => {
       beforeEach(() => {
         result = render(
           <MemoryRouter>
-            <BaseButton url="/internal/path" size={BASE_BUTTON_SIZE.LARGE} color={BASE_BUTTON_COLOR.PRIMARY}>
+            <BaseButton url="/internal/path" size="large" color="primary">
               test
             </BaseButton>
           </MemoryRouter>

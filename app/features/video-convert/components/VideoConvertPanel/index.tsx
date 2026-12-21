@@ -9,7 +9,7 @@ import { InputSelect } from '~/components/ui/forms/InputSelect'
 import { ConvertFileList, ConvertFileListItem } from '~/features/file-convert/components/ConvertFileList'
 import { ConvertPanel } from '~/features/file-convert/components/ConvertPanel'
 import { ConvertResults } from '~/features/file-convert/components/ConvertResults'
-import { FILE_THUMBNAIL_ICON, FileThumbnail } from '~/features/file-convert/components/FileThumbnail'
+import { FileThumbnail } from '~/features/file-convert/components/FileThumbnail'
 import { useVideoConvert } from '~/features/video-convert/hooks/use-video-convert'
 import { MAX_DURATION_MINUTES, MAX_FILE_SIZE_LABEL } from '~/features/video-convert/limits'
 import { createVideoConvertSchema, DEFAULT_QUALITY, VIDEO_ACCEPT } from '~/features/video-convert/schema'
@@ -196,9 +196,7 @@ export const VideoConvertPanel = () => {
           groups={groups}
           onRemoveGroup={removeGroup}
           getSettingLabel={(groupOptions) => toSettingLabel(t, groupOptions)}
-          renderThumbnail={(item) => (
-            <FileThumbnail file={item.blob} load={loadVideoThumbnail} icon={FILE_THUMBNAIL_ICON.VIDEO} />
-          )}
+          renderThumbnail={(item) => <FileThumbnail file={item.blob} load={loadVideoThumbnail} icon="video" />}
           getFailureReason={(code, groupOptions) =>
             t(`results.errors.${code}`, {
               defaultValue: '',
@@ -236,9 +234,7 @@ const VideoFileListItem = ({ file, errors, isDisabled, onLoadMeta, onRemove }: V
     <ConvertFileListItem
       name={file.name}
       meta={toVideoMetaLabel({ width: meta?.width, height: meta?.height, duration: meta?.duration, size: file.size })}
-      thumbnailElm={
-        <FileThumbnail file={file} load={loadVideoThumbnail} icon={FILE_THUMBNAIL_ICON.VIDEO} onLoad={handleLoad} />
-      }
+      thumbnailElm={<FileThumbnail file={file} load={loadVideoThumbnail} icon="video" onLoad={handleLoad} />}
       errors={errors}
       isDisabled={isDisabled}
       onRemove={onRemove}

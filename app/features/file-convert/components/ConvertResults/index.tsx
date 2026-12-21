@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import * as styles from './style.css'
 
 import { BaseAlert } from '~/components/ui/alerts/BaseAlert'
-import { BASE_BUTTON_SIZE, BaseButton } from '~/components/ui/buttons/BaseButton'
+import { BaseButton } from '~/components/ui/buttons/BaseButton'
 import { BasePanel } from '~/components/ui/panels/BasePanel'
 import type { ConvertFailure, ConvertResultGroup, ConvertResultItem } from '~/features/file-convert/types'
 import { toReductionLabel } from '~/features/file-convert/utils/convert-label'
@@ -172,7 +172,7 @@ const ConvertResultsGroup = <O,>({
       {group.items.length > 1 && (
         <div className={styles.resultGroup_footer}>
           <BaseButton
-            size={BASE_BUTTON_SIZE.LARGE}
+            size="large"
             className={styles.resultGroup_downloadAll}
             ariaLabel={t('convert.results.downloadAllLabel', { at })}
             isDisabled={isZipping}

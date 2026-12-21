@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { PAGE_TITLE_COLOR, PageTitle } from '~/components/ui/typographies/PageTitle'
+import { PageTitle } from '~/components/ui/typographies/PageTitle'
 
 const meta: Meta<typeof PageTitle> = {
   title: 'components/ui/typographies/PageTitle',
@@ -20,7 +20,7 @@ export const Default: Story = {
 export const Primary: Story = {
   args: {
     title: 'タイトルが入ります。',
-    color: PAGE_TITLE_COLOR.PRIMARY,
+    color: 'primary',
   },
 }
 
@@ -28,7 +28,7 @@ export const Wrap: Story = {
   args: {
     title:
       'タイトルが入ります。タイトルが入ります。タイトルが入ります。タイトルが入ります。タイトルが入ります。タイトルが入ります。タイトルが入ります。タイトルが入ります。',
-    color: PAGE_TITLE_COLOR.PRIMARY,
+    color: 'primary',
     isWrap: true,
   },
 }

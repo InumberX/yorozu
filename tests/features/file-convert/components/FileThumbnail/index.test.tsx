@@ -1,11 +1,7 @@
 import { act, cleanup, render } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import {
-  FILE_THUMBNAIL_ICON,
-  FileThumbnail,
-  type FileThumbnailLoadResult,
-} from '~/features/file-convert/components/FileThumbnail'
+import { FileThumbnail, type FileThumbnailLoadResult } from '~/features/file-convert/components/FileThumbnail'
 import { MAX_CONCURRENT_THUMBNAILS } from '~/features/file-convert/consts'
 
 type Load = (file: Blob, side: number, signal: AbortSignal) => Promise<FileThumbnailLoadResult<string>>
@@ -51,9 +47,7 @@ describe('FileThumbnail', () => {
   it('描いたら bitmap を閉じ、アイコンを消して onLoad を呼ぶ', async () => {
     const { calls, load } = createControlledLoad()
     const onLoad = vi.fn()
-    const { container } = render(
-      <FileThumbnail file={new Blob(['x'])} load={load} icon={FILE_THUMBNAIL_ICON.IMAGE} onLoad={onLoad} />
-    )
+    const { container } = render(<FileThumbnail file={new Blob(['x'])} load={load} icon="image" onLoad={onLoad} />)
     await flush()
 
     const bitmap = createBitmap()
@@ -68,7 +62,7 @@ describe('FileThumbnail', () => {
 
   it('読めないファイルはアイコンのままにする', async () => {
     const { calls, load } = createControlledLoad()
-    const { container } = render(<FileThumbnail file={new Blob(['x'])} load={load} icon={FILE_THUMBNAIL_ICON.VIDEO} />)
+    const { container } = render(<FileThumbnail file={new Blob(['x'])} load={load} icon="video" />)
     await flush()
 
     calls[0].reject(new Error('cannot play'))
@@ -81,9 +75,7 @@ describe('FileThumbnail', () => {
   it('アンマウントしたら load を中止し、あとから来た bitmap は描かずに閉じる', async () => {
     const { calls, load } = createControlledLoad()
     const onLoad = vi.fn()
-    const { unmount } = render(
-      <FileThumbnail file={new Blob(['x'])} load={load} icon={FILE_THUMBNAIL_ICON.IMAGE} onLoad={onLoad} />
-    )
+    const { unmount } = render(<FileThumbnail file={new Blob(['x'])} load={load} icon="image" onLoad={onLoad} />)
     await flush()
 
     unmount()
@@ -104,7 +96,7 @@ describe('FileThumbnail', () => {
     const { unmount } = render(
       <>
         {Array.from({ length: count }, (_, index) => (
-          <FileThumbnail key={index} file={new Blob([String(index)])} load={load} icon={FILE_THUMBNAIL_ICON.IMAGE} />
+          <FileThumbnail key={index} file={new Blob([String(index)])} load={load} icon="image" />
         ))}
       </>
     )
@@ -125,9 +117,9 @@ describe('FileThumbnail', () => {
   it('アンマウントした見本は、待ち行列から外して作らない', async () => {
     const { calls, load } = createControlledLoad()
     const running = Array.from({ length: MAX_CONCURRENT_THUMBNAILS }, (_, index) =>
-      render(<FileThumbnail file={new Blob([String(index)])} load={load} icon={FILE_THUMBNAIL_ICON.IMAGE} />)
+      render(<FileThumbnail file={new Blob([String(index)])} load={load} icon="image" />)
     )
-    const waiting = render(<FileThumbnail file={new Blob(['waiting'])} load={load} icon={FILE_THUMBNAIL_ICON.IMAGE} />)
+    const waiting = render(<FileThumbnail file={new Blob(['waiting'])} load={load} icon="image" />)
     await flush()
     expect(calls).toHaveLength(MAX_CONCURRENT_THUMBNAILS)
 

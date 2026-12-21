@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next'
 
 import * as styles from './style.css'
 
-import { BASE_BUTTON_SIZE, BASE_BUTTON_VARIANT, BaseButton } from '~/components/ui/buttons/BaseButton'
-import { INPUT_RADIO_FONT, INPUT_RADIO_LAYOUT, INPUT_RADIO_SIZE, InputRadio } from '~/components/ui/forms/InputRadio'
+import { BaseButton } from '~/components/ui/buttons/BaseButton'
+import { InputRadio } from '~/components/ui/forms/InputRadio'
 import { InputRange } from '~/components/ui/forms/InputRange'
 import { KEYBOARD_STEP, KEYBOARD_STEP_LARGE } from '~/features/image-crop/consts'
 import { CROP_PRESETS, CROP_RATIOS } from '~/features/image-crop/presets'
@@ -246,12 +246,7 @@ export const CropStage = ({ state, dispatch, upscaleOutput, preview, isLoading, 
           </svg>
           <span className={styles.cropStage_dropTitle}>{t('load.dropTitle')}</span>
           <span className={styles.cropStage_dropOr}>{t('load.dropOr')}</span>
-          <BaseButton
-            variant={BASE_BUTTON_VARIANT.OUTLINED}
-            size={BASE_BUTTON_SIZE.MEDIUM}
-            isDisabled={isLoading}
-            onClick={onPick}
-          >
+          <BaseButton variant="outlined" size="medium" isDisabled={isLoading} onClick={onPick}>
             {t('load.pick')}
           </BaseButton>
         </div>
@@ -280,9 +275,9 @@ export const CropStage = ({ state, dispatch, upscaleOutput, preview, isLoading, 
         id={`${id}-quick`}
         legend={t('crop.quick')}
         isLegendHidden
-        layout={INPUT_RADIO_LAYOUT.SCROLL}
-        size={INPUT_RADIO_SIZE.SMALL}
-        font={INPUT_RADIO_FONT.TEXT}
+        layout="scroll"
+        size="small"
+        font="text"
         className={styles.cropStage_quick}
         inputProps={QUICK_ITEMS.map((item) => ({
           id: `${id}-quick-${item.value.replaceAll(':', '-')}`,

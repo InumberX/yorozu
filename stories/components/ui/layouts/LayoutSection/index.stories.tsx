@@ -1,10 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import {
-  LAYOUT_SECTION_BOTTOM_SPACE,
-  LAYOUT_SECTION_TOP_SPACE,
-  LayoutSection,
-} from '~/components/ui/layouts/LayoutSection'
+import { LayoutSection } from '~/components/ui/layouts/LayoutSection'
 
 const meta: Meta<typeof LayoutSection> = {
   title: 'components/ui/layouts/LayoutSection',
@@ -16,8 +12,8 @@ type Story = StoryObj<typeof LayoutSection>
 
 export const SpaceMedium: Story = {
   args: {
-    topSpace: LAYOUT_SECTION_TOP_SPACE.MEDIUM,
-    bottomSpace: LAYOUT_SECTION_BOTTOM_SPACE.MEDIUM,
+    topSpace: 'topSpaceMedium',
+    bottomSpace: 'bottomSpaceMedium',
     children: (
       <p>
         コンテンツが入ります。コンテンツが入ります。コンテンツが入ります。コンテンツが入ります。コンテンツが入ります。コンテンツが入ります。コンテンツが入ります。コンテンツが入ります。
@@ -29,8 +25,8 @@ export const SpaceMedium: Story = {
 export const SpaceSmall: Story = {
   args: {
     tag: 'div',
-    topSpace: LAYOUT_SECTION_TOP_SPACE.SMALL,
-    bottomSpace: LAYOUT_SECTION_BOTTOM_SPACE.SMALL,
+    topSpace: 'topSpaceSmall',
+    bottomSpace: 'bottomSpaceSmall',
     children: (
       <p>
         コンテンツが入ります。コンテンツが入ります。コンテンツが入ります。コンテンツが入ります。コンテンツが入ります。コンテンツが入ります。コンテンツが入ります。コンテンツが入ります。
@@ -41,8 +37,8 @@ export const SpaceSmall: Story = {
 
 export const SpaceNone: Story = {
   args: {
-    topSpace: LAYOUT_SECTION_TOP_SPACE.NONE,
-    bottomSpace: LAYOUT_SECTION_BOTTOM_SPACE.NONE,
+    topSpace: 'topSpaceNone',
+    bottomSpace: 'bottomSpaceNone',
     children: (
       <p>
         コンテンツが入ります。コンテンツが入ります。コンテンツが入ります。コンテンツが入ります。コンテンツが入ります。コンテンツが入ります。コンテンツが入ります。コンテンツが入ります。

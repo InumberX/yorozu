@@ -2,7 +2,7 @@ import { render, type RenderResult, cleanup } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { describe, vi, beforeEach, afterEach, test, expect } from 'vitest'
 
-import { PAGE_TITLE_COLOR, PageTitle } from '~/components/ui/typographies/PageTitle'
+import { PageTitle } from '~/components/ui/typographies/PageTitle'
 
 describe('PageTitle', () => {
   let result: RenderResult
@@ -113,7 +113,7 @@ describe('PageTitle', () => {
       beforeEach(() => {
         result = render(
           <MemoryRouter>
-            <PageTitle title="テストタイトル" color={PAGE_TITLE_COLOR.PRIMARY} />
+            <PageTitle title="テストタイトル" color="primary" />
           </MemoryRouter>
         )
       })

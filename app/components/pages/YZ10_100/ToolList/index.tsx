@@ -6,11 +6,7 @@ import { SectionTitle } from '~/components/pages/YZ10_100/SectionTitle'
 import { PrimitiveButton } from '~/components/primitives/buttons/PrimitiveButton'
 import { SVG_ICON_VARIANT, SvgIcon, type SvgIconVariant } from '~/components/ui/icons/SvgIcon'
 import { LayoutInner } from '~/components/ui/layouts/LayoutInner'
-import {
-  LAYOUT_SECTION_BOTTOM_SPACE,
-  LAYOUT_SECTION_TOP_SPACE,
-  LayoutSection,
-} from '~/components/ui/layouts/LayoutSection'
+import { LayoutSection } from '~/components/ui/layouts/LayoutSection'
 import { BasePanel } from '~/components/ui/panels/BasePanel'
 import { EXTERNAL_LINKS } from '~/config/consts'
 import { type ToolId, TOOLS } from '~/config/tools'
@@ -32,12 +28,7 @@ export const ToolList = ({ lang, id }: Props) => {
   const { t } = useTranslation('pages/YZ10_100')
 
   return (
-    <LayoutSection
-      id={id}
-      topSpace={LAYOUT_SECTION_TOP_SPACE.NONE}
-      bottomSpace={LAYOUT_SECTION_BOTTOM_SPACE.NONE}
-      className={styles.toolList}
-    >
+    <LayoutSection id={id} topSpace="topSpaceNone" bottomSpace="bottomSpaceNone" className={styles.toolList}>
       <LayoutInner>
         <BasePanel>
           <SectionTitle label="SEC.01" title={t('tools.heading')} />

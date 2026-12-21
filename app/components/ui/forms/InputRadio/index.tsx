@@ -13,30 +13,6 @@ export type InputRadioOption = {
 
 // 1 つの選択肢の input に渡すもの。Conform の `getCollectionProps` の戻り値の 1 件をそのまま渡せる。
 // Conform を使わないときは、id・name・value と checked を渡す（変更は onChange で受ける）。
-export const INPUT_RADIO_LAYOUT = {
-  GRID: 'grid',
-  GRID4: 'grid4',
-  WRAP: 'wrap',
-  SCROLL: 'scroll',
-} as const
-
-export type InputRadioLayout = (typeof INPUT_RADIO_LAYOUT)[keyof typeof INPUT_RADIO_LAYOUT]
-
-export const INPUT_RADIO_SIZE = {
-  LARGE: 'large',
-  SMALL: 'small',
-} as const
-
-export type InputRadioSize = (typeof INPUT_RADIO_SIZE)[keyof typeof INPUT_RADIO_SIZE]
-
-export const INPUT_RADIO_FONT = {
-  MONO: 'mono',
-  TEXT: 'text',
-  TEXT_BOLD: 'textBold',
-} as const
-
-export type InputRadioFont = (typeof INPUT_RADIO_FONT)[keyof typeof INPUT_RADIO_FONT]
-
 export type InputRadioInputProps = InputHTMLAttributes<HTMLInputElement> & {
   key?: string
   id: string
@@ -55,11 +31,11 @@ export type InputRadioProps = {
   // legend を見せずに、読み上げだけに使う（見出しが別にあるときなど）
   isLegendHidden?: boolean
   // 並べ方。grid: 2 列 / grid4: 2 列、コンテナが md 以上で 4 列 / wrap: 折り返して横に並べる / scroll: 1 行で横にスクロール
-  layout?: InputRadioLayout
+  layout?: 'grid' | 'grid4' | 'wrap' | 'scroll'
   // large: 余白が広く、ラベルが大きい / small: 高さ 40px を基準にした小さめの選択肢
-  size?: InputRadioSize
+  size?: 'large' | 'small'
   // ラベルの書体。mono: 等幅（形式や比率） / text: 本文の書体 / textBold: 本文の書体の太字
-  font?: InputRadioFont
+  font?: 'mono' | 'text' | 'textBold'
   // 選択肢の中身を中央にそろえる
   isCentered?: boolean
   errors?: string[]
@@ -78,9 +54,9 @@ export const InputRadio = ({
   options,
   legend,
   isLegendHidden,
-  layout = INPUT_RADIO_LAYOUT.GRID,
-  size = INPUT_RADIO_SIZE.LARGE,
-  font = INPUT_RADIO_FONT.MONO,
+  layout = 'grid',
+  size = 'large',
+  font = 'mono',
   isCentered,
   errors,
   helperText,
@@ -99,9 +75,9 @@ export const InputRadio = ({
       role="radiogroup"
       className={[
         styles.inputRadio,
-        layout !== INPUT_RADIO_LAYOUT.GRID && styles[`inputRadio__${layout}`],
-        size !== INPUT_RADIO_SIZE.LARGE && styles[`inputRadio__${size}`],
-        font !== INPUT_RADIO_FONT.MONO && styles[`inputRadio__${font}`],
+        layout !== 'grid' && styles[`inputRadio__${layout}`],
+        size !== 'large' && styles[`inputRadio__${size}`],
+        font !== 'mono' && styles[`inputRadio__${font}`],
         isCentered && styles.inputRadio__centered,
         className,
       ]

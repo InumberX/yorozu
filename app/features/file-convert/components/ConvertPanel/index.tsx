@@ -4,8 +4,8 @@ import { useTranslation } from 'react-i18next'
 
 import * as styles from './style.css'
 
-import { BASE_ALERT_VARIANT, BaseAlert } from '~/components/ui/alerts/BaseAlert'
-import { BASE_BUTTON_SIZE, BASE_BUTTON_VARIANT, BaseButton } from '~/components/ui/buttons/BaseButton'
+import { BaseAlert } from '~/components/ui/alerts/BaseAlert'
+import { BaseButton } from '~/components/ui/buttons/BaseButton'
 import { InputFileDrop } from '~/components/ui/forms/InputFileDrop'
 import { BasePanel } from '~/components/ui/panels/BasePanel'
 import { StepTitle } from '~/components/ui/typographies/StepTitle'
@@ -139,12 +139,7 @@ export const ConvertPanel = ({
                   value={progress}
                 />
                 <p className={styles.convertPanel_note}>{runNote}</p>
-                <BaseButton
-                  variant={BASE_BUTTON_VARIANT.OUTLINED}
-                  size={BASE_BUTTON_SIZE.MEDIUM}
-                  className={styles.convertPanel_cancel}
-                  onClick={onCancel}
-                >
+                <BaseButton variant="outlined" size="medium" className={styles.convertPanel_cancel} onClick={onCancel}>
                   {t('convert.cancel')}
                 </BaseButton>
               </div>
@@ -152,11 +147,7 @@ export const ConvertPanel = ({
               <div className={styles.convertPanel_ready}>
                 {status === 'done' && <p className={styles.convertPanel_done}>{t('convert.done')}</p>}
                 {unavailableMessage && (
-                  <BaseAlert
-                    variant={BASE_ALERT_VARIANT.BOX}
-                    isLive={false}
-                    className={styles.convertPanel_unavailable}
-                  >
+                  <BaseAlert variant="box" isLive={false} className={styles.convertPanel_unavailable}>
                     {unavailableMessage}
                   </BaseAlert>
                 )}
@@ -171,7 +162,7 @@ export const ConvertPanel = ({
                 )}
                 <BaseButton
                   buttonType="submit"
-                  size={BASE_BUTTON_SIZE.LARGE}
+                  size="large"
                   className={styles.convertPanel_run}
                   isDisabled={!hasFiles || !!unavailableMessage}
                   rightElm={<span aria-hidden="true">→</span>}

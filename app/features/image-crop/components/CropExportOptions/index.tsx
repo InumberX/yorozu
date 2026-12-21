@@ -4,8 +4,8 @@ import { useTranslation } from 'react-i18next'
 import * as styles from './style.css'
 
 import { BaseAlert } from '~/components/ui/alerts/BaseAlert'
-import { BASE_BUTTON_SIZE, BaseButton } from '~/components/ui/buttons/BaseButton'
-import { INPUT_RADIO_LAYOUT, INPUT_RADIO_SIZE, InputRadio } from '~/components/ui/forms/InputRadio'
+import { BaseButton } from '~/components/ui/buttons/BaseButton'
+import { InputRadio } from '~/components/ui/forms/InputRadio'
 import { InputRange } from '~/components/ui/forms/InputRange'
 import { type CropExportStatus } from '~/features/image-crop/hooks/use-crop-export'
 import { CROP_OUTPUT_FORMATS } from '~/features/image-crop/types'
@@ -47,8 +47,8 @@ export const CropExportOptions = ({
         <InputRadio
           id={`${id}-format`}
           legend={t('export.format')}
-          layout={INPUT_RADIO_LAYOUT.GRID4}
-          size={INPUT_RADIO_SIZE.SMALL}
+          layout="grid4"
+          size="small"
           isCentered
           inputProps={CROP_OUTPUT_FORMATS.map((format) => ({
             id: `${id}-format-${format}`,
@@ -90,7 +90,7 @@ export const CropExportOptions = ({
           </p>
         )}
         <BaseButton
-          size={BASE_BUTTON_SIZE.LARGE}
+          size="large"
           className={styles.cropExportOptions_download}
           isDisabled={!isExportable || isExporting}
           onClick={onDownload}

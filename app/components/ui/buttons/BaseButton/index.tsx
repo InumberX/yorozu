@@ -4,31 +4,10 @@ import * as styles from './style.css'
 
 import { PrimitiveButton, type PrimitiveButtonProps } from '~/components/primitives/buttons/PrimitiveButton'
 
-export const BASE_BUTTON_SIZE = {
-  LARGE: 'large',
-  MEDIUM: 'medium',
-  SMALL: 'small',
-} as const
-
-export type BaseButtonSize = (typeof BASE_BUTTON_SIZE)[keyof typeof BASE_BUTTON_SIZE]
-
-export const BASE_BUTTON_VARIANT = {
-  CONTAINED: 'contained',
-  OUTLINED: 'outlined',
-} as const
-
-export type BaseButtonVariant = (typeof BASE_BUTTON_VARIANT)[keyof typeof BASE_BUTTON_VARIANT]
-
-export const BASE_BUTTON_COLOR = {
-  PRIMARY: 'primary',
-} as const
-
-export type BaseButtonColor = (typeof BASE_BUTTON_COLOR)[keyof typeof BASE_BUTTON_COLOR]
-
 export type BaseButtonProps = PrimitiveButtonProps & {
-  size?: BaseButtonSize
-  variant?: BaseButtonVariant
-  color?: BaseButtonColor
+  size?: 'large' | 'medium' | 'small'
+  variant?: 'contained' | 'outlined'
+  color?: 'primary'
   leftElm?: ReactNode
   rightElm?: ReactNode
   children?: ReactNode
@@ -40,9 +19,9 @@ export const BaseButton = ({
   children,
   leftElm,
   rightElm,
-  size = BASE_BUTTON_SIZE.MEDIUM,
-  variant = BASE_BUTTON_VARIANT.CONTAINED,
-  color = BASE_BUTTON_COLOR.PRIMARY,
+  size = 'medium',
+  variant = 'contained',
+  color = 'primary',
   ...props
 }: BaseButtonProps) => {
   const baseButtonClassName = useMemo(() => {

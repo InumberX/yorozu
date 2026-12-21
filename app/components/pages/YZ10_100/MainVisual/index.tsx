@@ -4,7 +4,7 @@ import * as styles from './style.css'
 
 import { PrimitiveButton } from '~/components/primitives/buttons/PrimitiveButton'
 import { LayoutInner } from '~/components/ui/layouts/LayoutInner'
-import { BASE_PANEL_COLOR, BasePanel } from '~/components/ui/panels/BasePanel'
+import { BasePanel } from '~/components/ui/panels/BasePanel'
 import { LANG } from '~/config/consts'
 import { TOOLS } from '~/config/tools'
 import { useDecodeText } from '~/hooks/use-decode-text'
@@ -32,7 +32,7 @@ export const MainVisual = ({ lang, toolsId }: Props) => {
   return (
     <div className={styles.mainVisual}>
       <LayoutInner>
-        <BasePanel color={BASE_PANEL_COLOR.DENSE}>
+        <BasePanel color="dense">
           <div aria-hidden="true" className={styles.mainVisualGeometry}>
             <div className={styles.mainVisualGeometry_stage}>
               {styles.mainVisualGeometrySquares.map((className) => (

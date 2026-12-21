@@ -5,7 +5,7 @@ import { useLocation } from 'react-router'
 import * as styles from './style.css'
 
 import { PrimitiveButton } from '~/components/primitives/buttons/PrimitiveButton'
-import { LAYOUT_INNER_SIZE, LayoutInner } from '~/components/ui/layouts/LayoutInner'
+import { LayoutInner } from '~/components/ui/layouts/LayoutInner'
 import { LANG } from '~/config/consts'
 import { CACHE_BUSTER } from '~/config/env'
 import { PAGES } from '~/config/paths'
@@ -103,7 +103,7 @@ export const LayoutHeader = ({ lang }: Props) => {
 
   return (
     <header className={styles.layoutHeader}>
-      <LayoutInner size={LAYOUT_INNER_SIZE.FULL}>
+      <LayoutInner size="full">
         <div className={styles.layoutHeader_container}>
           <PrimitiveButton url={PAGES.YZ10_100.getUrl({ lang })} className={styles.layoutHeaderBrand}>
             <img
