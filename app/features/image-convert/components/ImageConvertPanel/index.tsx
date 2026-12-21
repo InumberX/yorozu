@@ -16,6 +16,7 @@ import { createImageConvertSchema, DEFAULT_QUALITY, IMAGE_ACCEPT } from '~/featu
 import { IMAGE_OUTPUT_FORMATS, type ImageOutputFormat } from '~/features/image-convert/types'
 import { FORMAT_LABELS, toImageMetaLabel, toSettingLabel } from '~/features/image-convert/utils/image-label'
 import { type ImageThumbnailMeta, loadImageThumbnail } from '~/features/image-convert/utils/image-thumbnail'
+import { getFileType } from '~/utils/file'
 
 const FORM_ID = 'image-convert-form'
 
@@ -210,7 +211,7 @@ const ImageFileListItem = ({ file, errors, isDisabled, onLoadMeta, onRemove }: I
   return (
     <ConvertFileListItem
       name={file.name}
-      meta={toImageMetaLabel({ width: meta?.width, height: meta?.height, size: file.size, type: file.type })}
+      meta={toImageMetaLabel({ width: meta?.width, height: meta?.height, size: file.size, type: getFileType(file) })}
       thumbnailElm={<FileThumbnail file={file} load={loadImageThumbnail} icon="image" onLoad={handleLoad} />}
       errors={errors}
       isDisabled={isDisabled}
