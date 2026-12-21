@@ -1,6 +1,14 @@
 import { describe, expect, test } from 'vitest'
 
-import { formatFileSize, getFileType, isAcceptedFile, isSameFile, mergeFiles, toAcceptAttribute } from '~/utils/file'
+import {
+  formatFileSize,
+  getFileType,
+  isAcceptedFile,
+  isFileTypeOf,
+  isSameFile,
+  mergeFiles,
+  toAcceptAttribute,
+} from '~/utils/file'
 
 const createFile = (name: string, type: string, lastModified = 1) => new File(['x'], name, { type, lastModified })
 
@@ -16,6 +24,14 @@ describe('getFileType', () => {
     expect(getFileType(createFile('a.txt', ''))).toBe('')
     expect(getFileType(createFile('mov', ''))).toBe('')
     expect(getFileType(createFile('a.constructor', ''))).toBe('')
+  })
+})
+
+describe('isFileTypeOf', () => {
+  test('種類が一覧のどれかに当たるかを、拡張子も使って判定する', () => {
+    expect(isFileTypeOf(createFile('a.mov', 'video/quicktime'), ['video/mp4', 'video/quicktime'])).toBe(true)
+    expect(isFileTypeOf(createFile('a.mov', ''), ['video/mp4', 'video/quicktime'])).toBe(true)
+    expect(isFileTypeOf(createFile('a.webm', 'video/webm'), ['video/mp4', 'video/quicktime'])).toBe(false)
   })
 })
 

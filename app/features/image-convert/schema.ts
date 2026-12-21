@@ -9,7 +9,7 @@ import {
   MAX_SIDE,
 } from '~/features/image-convert/limits'
 import { IMAGE_OUTPUT_FORMATS } from '~/features/image-convert/types'
-import { getFileType, toAcceptAttribute } from '~/utils/file'
+import { isFileTypeOf, toAcceptAttribute } from '~/utils/file'
 
 // 読み込める画像の種類。GIF / BMP は今は読み込まない。
 export const IMAGE_ACCEPT_TYPES = ['image/png', 'image/jpeg'] as const
@@ -29,10 +29,7 @@ export const createImageConvertSchema = (
       .array(
         z
           .file()
-          // 種類が空のファイル（OS によっては正しい .mov でもそうなる）は、拡張子で判断する
-          .refine((file) => (IMAGE_ACCEPT_TYPES as readonly string[]).includes(getFileType(file)), {
-            error: t('form.files.errors.type'),
-          })
+          .refine((file) => isFileTypeOf(file, IMAGE_ACCEPT_TYPES), { error: t('form.files.errors.type') })
           .max(MAX_FILE_SIZE, { error: t('form.files.errors.size', { size: MAX_FILE_SIZE_LABEL }) })
           .refine(
             (file) => {

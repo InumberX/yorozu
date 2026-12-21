@@ -30,6 +30,9 @@ export const getFileType = (file: File): string => {
   return Object.hasOwn(FILE_EXTENSION_TYPES, extension) ? FILE_EXTENSION_TYPES[extension] : ''
 }
 
+// ファイルの種類が、一覧のどれかに当たるかを判定する。種類が空のファイルは拡張子で判断する。
+export const isFileTypeOf = (file: File, types: readonly string[]): boolean => types.includes(getFileType(file))
+
 // 種類の一覧から、input の accept の値を作る。種類に対応する拡張子も並べる。
 // 種類を判断できないファイルでも「ファイルを選択」のダイアログで選べるようにするため。
 export const toAcceptAttribute = (types: readonly string[]): string => {
