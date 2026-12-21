@@ -42,6 +42,11 @@ describe('createImageConvertSchema', () => {
     expect(parse([]).error?.issues[0]?.message).toBe('ファイルを読み込んでください。')
   })
 
+  test('種類がわからないファイルは、拡張子で判断する', () => {
+    expect(parse([createFile(10, '', 'a.jpeg')]).success).toBe(true)
+    expect(parse([createFile(10, '', 'a.gif')]).success).toBe(false)
+  })
+
   test('1 辺 16383px・100 メガピクセルまでの画像と、大きさがまだわからない画像は通す', () => {
     expect(parse([createFile(10, 'image/png', 'side.png')]).success).toBe(true)
     expect(parse([createFile(10, 'image/png', 'pixels.png')]).success).toBe(true)

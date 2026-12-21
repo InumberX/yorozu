@@ -1,7 +1,7 @@
-import { formatFileSize } from '~/utils/file'
+import { formatFileSize, toAcceptAttribute } from '~/utils/file'
 
 // 読み込める画像。input の accept と、ドロップされたファイルの判定に使う
-export const CROP_ACCEPT = 'image/png,image/jpeg,image/webp,image/avif,image/gif'
+export const CROP_ACCEPT = toAcceptAttribute(['image/png', 'image/jpeg', 'image/webp', 'image/avif', 'image/gif'])
 
 export const MAX_FILE_SIZE = 50 * 1024 * 1024
 export const MAX_FILE_SIZE_LABEL = formatFileSize(MAX_FILE_SIZE)

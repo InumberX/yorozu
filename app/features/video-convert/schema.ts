@@ -8,10 +8,11 @@ import {
   MAX_FILE_SIZE_LABEL,
 } from '~/features/video-convert/limits'
 import { VIDEO_CODECS, VIDEO_QUALITY_LEVELS, VIDEO_RESOLUTIONS } from '~/features/video-convert/types'
+import { getFileType, toAcceptAttribute } from '~/utils/file'
 
 // 読み込める動画の種類（MP4 / MOV）
 export const VIDEO_ACCEPT_TYPES = ['video/mp4', 'video/quicktime'] as const
-export const VIDEO_ACCEPT = VIDEO_ACCEPT_TYPES.join(',')
+export const VIDEO_ACCEPT = toAcceptAttribute(VIDEO_ACCEPT_TYPES)
 
 export const DEFAULT_QUALITY = 3
 
@@ -27,7 +28,10 @@ export const createVideoConvertSchema = (
       .array(
         z
           .file()
-          .mime([...VIDEO_ACCEPT_TYPES], { error: t('form.files.errors.type') })
+          // 種類が空のファイル（OS によっては正しい .mov でもそうなる）は、拡張子で判断する
+          .refine((file) => (VIDEO_ACCEPT_TYPES as readonly string[]).includes(getFileType(file)), {
+            error: t('form.files.errors.type'),
+          })
           .max(MAX_FILE_SIZE, { error: t('form.files.errors.size', { size: MAX_FILE_SIZE_LABEL }) })
           .refine((file) => (getDuration(file) ?? 0) <= MAX_DURATION_SECONDS, {
             error: t('form.files.errors.duration', { minutes: MAX_DURATION_MINUTES }),

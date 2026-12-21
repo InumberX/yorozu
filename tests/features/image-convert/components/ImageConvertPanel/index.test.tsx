@@ -143,7 +143,7 @@ describe('ImageConvertPanel', () => {
 
     test('読み込める形式を input の accept に渡す', () => {
       result = renderWithProviders(<ImageConvertPanel />)
-      expect(getInput().getAttribute('accept')).toBe('image/png,image/jpeg')
+      expect(getInput().getAttribute('accept')).toBe('image/png,image/jpeg,.jpeg,.jpg,.png')
     })
   })
 

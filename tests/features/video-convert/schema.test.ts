@@ -9,8 +9,8 @@ import { createVideoConvertSchema } from '~/features/video-convert/schema'
 const schema = createVideoConvertSchema(testI18n.getFixedT(LANG.JA, 'pages/YZ30_100'))
 
 // 200MB の中身を作らずに、大きさだけを決める
-const createFile = (size: number, type = 'video/mp4') => {
-  const file = new File(['x'], 'a.mp4', { type, lastModified: 1 })
+const createFile = (size: number, type = 'video/mp4', name = 'a.mp4') => {
+  const file = new File(['x'], name, { type, lastModified: 1 })
   Object.defineProperty(file, 'size', { value: size })
   return file
 }
@@ -37,6 +37,13 @@ describe('createVideoConvertSchema', () => {
       'MP4 か MOV のファイルを読み込んでください。'
     )
     expect(parse([]).error?.issues[0]?.message).toBe('ファイルを読み込んでください。')
+  })
+
+  test('種類がわからないファイルは、拡張子で判断する', () => {
+    expect(parse([createFile(10, '', 'a.mov')]).success).toBe(true)
+    expect(parse([createFile(10, 'application/octet-stream', 'A.MP4')]).success).toBe(true)
+    expect(parse([createFile(10, '', 'a.webm')]).success).toBe(false)
+    expect(parse([createFile(10, '', 'a')]).success).toBe(false)
   })
 
   test('画質は 1〜5、解像度とコーデックは決まったものだけ', () => {

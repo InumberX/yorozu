@@ -26,6 +26,7 @@ import {
   INITIAL_CROP_STATE,
 } from '~/features/image-crop/utils/crop-state'
 import { downloadBlob } from '~/utils/download'
+import { getFileType } from '~/utils/file'
 
 // 画像切り抜きの操作。読み込む → サイズを決める → 切り抜く → 書き出す の 4 つの手順。
 // lg 以上は 2 列（左に STEP 01・02、右に STEP 03・04）、lg 未満は 01〜04 を縦に積む。
@@ -126,7 +127,7 @@ export const CropPanel = () => {
               <ConvertFileList>
                 <ConvertFileListItem
                   name={image.file.name}
-                  meta={toImageMetaLabel({ ...image.size, size: image.file.size, type: image.file.type })}
+                  meta={toImageMetaLabel({ ...image.size, size: image.file.size, type: getFileType(image.file) })}
                   thumbnailElm={
                     <FileThumbnail
                       key={image.file.name + image.file.lastModified}

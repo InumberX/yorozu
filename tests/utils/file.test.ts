@@ -1,8 +1,30 @@
 import { describe, expect, test } from 'vitest'
 
-import { formatFileSize, isAcceptedFile, isSameFile, mergeFiles } from '~/utils/file'
+import { formatFileSize, getFileType, isAcceptedFile, isSameFile, mergeFiles, toAcceptAttribute } from '~/utils/file'
 
 const createFile = (name: string, type: string, lastModified = 1) => new File(['x'], name, { type, lastModified })
+
+describe('getFileType', () => {
+  test('ブラウザが判断した種類を返す', () => {
+    expect(getFileType(createFile('a.png', 'image/png'))).toBe('image/png')
+    expect(getFileType(createFile('a.png', 'IMAGE/PNG'))).toBe('image/png')
+  })
+
+  test('種類がわからないときは、拡張子から求める', () => {
+    expect(getFileType(createFile('a.MOV', ''))).toBe('video/quicktime')
+    expect(getFileType(createFile('a.jpg', 'application/octet-stream'))).toBe('image/jpeg')
+    expect(getFileType(createFile('a.txt', ''))).toBe('')
+    expect(getFileType(createFile('mov', ''))).toBe('')
+    expect(getFileType(createFile('a.constructor', ''))).toBe('')
+  })
+})
+
+describe('toAcceptAttribute', () => {
+  test('種類に、対応する拡張子を足す', () => {
+    expect(toAcceptAttribute(['video/mp4', 'video/quicktime'])).toBe('video/mp4,video/quicktime,.mov,.mp4')
+    expect(toAcceptAttribute(['image/png', 'image/jpeg'])).toBe('image/png,image/jpeg,.jpeg,.jpg,.png')
+  })
+})
 
 describe('isAcceptedFile', () => {
   test('MIME タイプで判定する', () => {
@@ -14,6 +36,11 @@ describe('isAcceptedFile', () => {
     expect(isAcceptedFile(createFile('a.gif', 'image/gif'), 'image/*')).toBe(true)
     expect(isAcceptedFile(createFile('A.JPG', ''), '.jpg')).toBe(true)
     expect(isAcceptedFile(createFile('a.txt', ''), 'image/*')).toBe(false)
+  })
+
+  test('種類がわからないファイルは、拡張子から求めた種類で判定する', () => {
+    expect(isAcceptedFile(createFile('a.mov', ''), 'video/mp4,video/quicktime')).toBe(true)
+    expect(isAcceptedFile(createFile('a.webm', ''), 'video/mp4,video/quicktime')).toBe(false)
   })
 
   test('accept が空なら、どのファイルも通す', () => {
