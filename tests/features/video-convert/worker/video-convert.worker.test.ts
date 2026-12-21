@@ -106,6 +106,7 @@ describe('video-convert.worker', () => {
   beforeEach(() => {
     mocks.primaryVideoTrack = toVideoTrack()
     mocks.conversion = toConversion()
+    mocks.init.mockClear()
   })
 
   afterEach(() => {
@@ -127,7 +128,6 @@ describe('video-convert.worker', () => {
   })
 
   test('出力の大きさは、トラックの表示サイズを非同期で読んで決める', async () => {
-    mocks.init.mockClear()
     expect(await convert()).toMatchObject({ type: 'done' })
     expect(mocks.init).toHaveBeenCalledWith(
       expect.objectContaining({
