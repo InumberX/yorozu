@@ -12,7 +12,8 @@
       "errors": {
         "required": "ファイルを読み込んでください。",
         "type": "PNG か JPEG のファイルを読み込んでください。",
-        "size": "1ファイル {{size}} までです。"
+        "size": "1ファイル {{size}} までです。",
+        "dimension": "1辺 {{side}}px・{{megapixels}}メガピクセル までです。"
       }
     },
     "format": {
@@ -27,15 +28,23 @@
       "low": "小さく",
       "high": "きれいに"
     },
-    "lossless": "ロスレスで書き出す"
+    "lossless": "ロスレスで書き出す",
+    "unsupported": "このブラウザは画像の変換に必要な機能（Web Worker・OffscreenCanvas・createImageBitmap・WebAssembly）に対応していません。最新の Chrome・Edge・Safari・Firefox でお試しください。"
   },
   "convert": {
     "setting": "{{format}} / {{detail}}",
     "qualityDetail": "品質 {{quality}}",
     "runNote": "変換中もページの操作を続けられます。"
   },
+  "results": {
+    "errors": {
+      "DECODE_FAILED": "画像を読み出せません",
+      "TOO_LARGE": "1辺 {{side}}px・{{megapixels}}メガピクセル を超えています",
+      "ENCODE_FAILED": "{{format}} で書き出せませんでした"
+    }
+  },
   "notes": {
     "limitTitle": "対応形式と上限",
-    "limit": "PNG・JPEG を読み込めます。1ファイル {{size}} までです。"
+    "limit": "PNG・JPEG を読み込めます。端末内で処理するため、1ファイル {{size}}・1辺 {{side}}px・{{megapixels}}メガピクセル までです。"
   }
 }

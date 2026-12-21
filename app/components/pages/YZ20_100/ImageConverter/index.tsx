@@ -7,7 +7,7 @@ import { LayoutInner } from '~/components/ui/layouts/LayoutInner'
 import { NotePanel } from '~/components/ui/panels/NotePanel'
 import { PAGES } from '~/config/paths'
 import { ImageConvertPanel } from '~/features/image-convert/components/ImageConvertPanel'
-import { MAX_FILE_SIZE_LABEL } from '~/features/image-convert/schema'
+import { MAX_FILE_SIZE_LABEL, MAX_MEGAPIXELS, MAX_SIDE } from '~/features/image-convert/limits'
 
 type Props = {
   lang: string
@@ -32,7 +32,10 @@ export const ImageConverter = ({ lang }: Props) => {
         <ImageConvertPanel />
         <NotePanel
           items={[
-            { title: t('notes.limitTitle'), text: t('notes.limit', { size: MAX_FILE_SIZE_LABEL }) },
+            {
+              title: t('notes.limitTitle'),
+              text: t('notes.limit', { size: MAX_FILE_SIZE_LABEL, side: MAX_SIDE, megapixels: MAX_MEGAPIXELS }),
+            },
             { title: tCommon('convert.notes.privacyTitle'), text: tCommon('convert.notes.privacy') },
           ]}
         />

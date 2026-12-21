@@ -1,5 +1,5 @@
 import { cleanup, fireEvent, type RenderResult, waitFor } from '@testing-library/react'
-import { afterEach, describe, expect, test, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
 import { renderWithProviders } from '../../../../test-utils'
 
@@ -26,6 +26,23 @@ vi.mock('~/features/image-convert/hooks/use-image-convert', () => ({
 
 const { createZipMock } = vi.hoisted(() => ({ createZipMock: vi.fn() }))
 vi.mock('~/utils/download', () => ({ createZip: createZipMock, downloadBlob: vi.fn() }))
+
+// 見本を作る処理は置き換え、大きさをテストごとに決める（jsdom は画像を展開できないため）
+const { thumbnailSizes, thumbnailGate } = vi.hoisted(() => ({
+  thumbnailSizes: new Map<string, { width: number; height: number }>(),
+  // 見本ができるのを待たせたいテストだけ、ここに Promise を入れる
+  thumbnailGate: { current: Promise.resolve() as Promise<void> },
+}))
+vi.mock('~/features/image-convert/utils/image-thumbnail', () => ({
+  loadImageThumbnail: async (file: File) => {
+    await thumbnailGate.current
+    const size = thumbnailSizes.get(file.name)
+    if (size === undefined) {
+      throw new Error('cannot decode')
+    }
+    return { bitmap: { width: 112, height: 112, close: () => undefined }, meta: size }
+  },
+}))
 
 import { ImageConvertPanel } from '~/features/image-convert/components/ImageConvertPanel'
 
@@ -60,15 +77,51 @@ const createGroup = (): ImageConvertResultGroup => ({
   failures: [{ name: 'c.png', code: null }],
 })
 
+// jsdom の FormData は、テストで差し替えた input.files を読まない。
+// ブラウザと同じく、ファイルの入力の中身を FormData に入れる（disabled の入力は入れない）。
+const stubFormData = () => {
+  const OriginalFormData = globalThis.FormData
+  class FormDataWithFiles extends OriginalFormData {
+    constructor(form?: HTMLFormElement, submitter?: HTMLElement | null) {
+      super(form, submitter)
+      form?.querySelectorAll<HTMLInputElement>('input[type="file"]').forEach((input) => {
+        this.delete(input.name)
+        if (input.disabled) {
+          return
+        }
+        for (const file of Array.from(input.files ?? [])) {
+          this.append(input.name, file)
+        }
+      })
+    }
+  }
+  vi.stubGlobal('FormData', FormDataWithFiles)
+}
+
 describe('ImageConvertPanel', () => {
   let result: RenderResult
 
   const getInput = () => result.container.querySelector('input[type="file"]') as HTMLInputElement
   const pickFiles = (files: File[]) => fireEvent.change(getInput(), { target: { files } })
 
+  beforeEach(() => {
+    // jsdom に OffscreenCanvas・createImageBitmap・Worker はないため、対応しているブラウザとして扱う
+    vi.stubGlobal('OffscreenCanvas', class {})
+    vi.stubGlobal('createImageBitmap', vi.fn())
+    vi.stubGlobal('Worker', class {})
+    // 見本をキャンバスに描けるようにする（jsdom のキャンバスは描けない）
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
+      drawImage: () => undefined,
+    } as unknown as CanvasRenderingContext2D)
+  })
+
   afterEach(() => {
     cleanup()
     vi.clearAllMocks()
+    vi.unstubAllGlobals()
+    vi.restoreAllMocks()
+    thumbnailSizes.clear()
+    thumbnailGate.current = Promise.resolve()
     hookState.status = 'idle'
     hookState.progress = 0
     hookState.groups = []
@@ -130,21 +183,7 @@ describe('ImageConvertPanel', () => {
     })
 
     test('変換すると、読み込んだファイルと設定で convert を呼ぶ', async () => {
-      // jsdom の FormData は、テストで差し替えた input.files を読まない。
-      // ブラウザと同じく、ファイルの入力の中身を FormData に入れる。
-      const OriginalFormData = globalThis.FormData
-      class FormDataWithFiles extends OriginalFormData {
-        constructor(form?: HTMLFormElement, submitter?: HTMLElement | null) {
-          super(form, submitter)
-          form?.querySelectorAll<HTMLInputElement>('input[type="file"]').forEach((input) => {
-            this.delete(input.name)
-            for (const file of Array.from(input.files ?? [])) {
-              this.append(input.name, file)
-            }
-          })
-        }
-      }
-      vi.stubGlobal('FormData', FormDataWithFiles)
+      stubFormData()
 
       result = renderWithProviders(<ImageConvertPanel />)
       const file = createFile('a.png')
@@ -157,7 +196,64 @@ describe('ImageConvertPanel', () => {
       await waitFor(() =>
         expect(hookState.convert).toHaveBeenCalledWith([file], { format: 'avif', quality: 60, lossless: false })
       )
+    })
+
+    test('見本から大きさがわかったら、一覧に出す', async () => {
+      thumbnailSizes.set('a.png', { width: 3024, height: 2016 })
+      result = renderWithProviders(<ImageConvertPanel />)
+      pickFiles([createFile('a.png')])
+
+      await waitFor(() => expect(result.getByText('3024×2016 · 1B · PNG')).not.toBe(null))
+    })
+
+    test('1 辺か画素数が上限を超えるとわかった画像はエラーにし、変換させない', async () => {
+      stubFormData()
+      thumbnailSizes.set('wide.png', { width: 20000, height: 100 })
+      result = renderWithProviders(<ImageConvertPanel />)
+      pickFiles([createFile('wide.png')])
+
+      await waitFor(() => expect(result.getByText('1辺 16383px・100メガピクセル までです。')).not.toBe(null))
+      fireEvent.click(result.getByRole('button', { name: /変換する/ }))
+      await waitFor(() => expect(result.getByText('1辺 16383px・100メガピクセル までです。')).not.toBe(null))
+      expect(hookState.convert).not.toHaveBeenCalled()
+    })
+
+    test('変換中に大きさがわかったときは、変換が終わってから検証する', async () => {
+      stubFormData()
+      let openGate: () => void = () => undefined
+      thumbnailGate.current = new Promise((resolve) => {
+        openGate = resolve
+      })
+      thumbnailSizes.set('wide.png', { width: 20000, height: 100 })
+      result = renderWithProviders(<ImageConvertPanel />)
+      pickFiles([createFile('wide.png')])
+
+      hookState.status = 'converting'
+      result.rerender(<ImageConvertPanel />)
+      openGate()
+      await waitFor(() => expect(result.getByText('20000×100 · 1B · PNG')).not.toBe(null))
+      expect(result.queryByText('ファイルを読み込んでください。')).toBe(null)
+      expect(result.queryByText('1辺 16383px・100メガピクセル までです。')).toBe(null)
+
+      hookState.status = 'done'
+      result.rerender(<ImageConvertPanel />)
+      await waitFor(() => expect(result.getByText('1辺 16383px・100メガピクセル までです。')).not.toBe(null))
+      expect(result.queryByText('ファイルを読み込んでください。')).toBe(null)
+    })
+  })
+
+  describe('画像の変換に対応していないブラウザ', () => {
+    test('そのことを知らせ、ファイルがあっても変換するボタンを押せなくする', () => {
       vi.unstubAllGlobals()
+      result = renderWithProviders(<ImageConvertPanel />)
+      pickFiles([createFile('a.png')])
+
+      expect(
+        result.getByText(
+          /このブラウザは画像の変換に必要な機能（Web Worker・OffscreenCanvas・createImageBitmap・WebAssembly）に対応していません。/
+        )
+      ).not.toBe(null)
+      expect(result.getByRole('button', { name: /変換する/ })).toBeDisabled()
     })
   })
 
@@ -197,7 +293,28 @@ describe('ImageConvertPanel', () => {
       result = renderWithProviders(<ImageConvertPanel />)
 
       expect(result.getByRole('button', { name: 'すべてダウンロード（ZIP）: 2026/11/19 12:34' })).not.toBe(null)
-      expect(result.getByText('変換できなかったファイル: c.png').getAttribute('role')).toBe('alert')
+      expect(result.getByRole('alert').textContent).toBe('変換できなかったファイル: c.png')
+    })
+
+    test('変換できなかったファイルを、わかる理由とともに知らせる', () => {
+      hookState.groups = [
+        {
+          ...createGroup(),
+          failures: [
+            { name: 'huge.png', code: 'TOO_LARGE' },
+            { name: 'broken.png', code: 'DECODE_FAILED' },
+            { name: 'odd.png', code: 'ENCODE_FAILED' },
+            { name: 'crashed.png', code: null },
+          ],
+        },
+      ]
+      result = renderWithProviders(<ImageConvertPanel />)
+
+      expect(
+        result.getByText(
+          '変換できなかったファイル: huge.png（1辺 16383px・100メガピクセル を超えています）, broken.png（画像を読み出せません）, odd.png（AVIF で書き出せませんでした）, crashed.png'
+        )
+      ).not.toBe(null)
     })
 
     test('ZIP を作れなかったら、そのことを知らせる', async () => {
@@ -209,7 +326,9 @@ describe('ImageConvertPanel', () => {
       fireEvent.click(result.getByRole('button', { name: 'すべてダウンロード（ZIP）: 2026/11/19 12:34' }))
 
       await waitFor(() =>
-        expect(result.getByText('ZIP を作れませんでした。もう一度お試しください。').getAttribute('role')).toBe('alert')
+        expect(result.getAllByRole('alert').map((alert) => alert.textContent)).toContain(
+          'ZIP を作れませんでした。もう一度お試しください。'
+        )
       )
     })
 

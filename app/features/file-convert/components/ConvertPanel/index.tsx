@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 
 import * as styles from './style.css'
 
+import { BaseAlert } from '~/components/ui/alerts/BaseAlert'
 import { BaseButton } from '~/components/ui/buttons/BaseButton'
 import { InputFileDrop } from '~/components/ui/forms/InputFileDrop'
 import { BasePanel } from '~/components/ui/panels/BasePanel'
@@ -145,7 +146,11 @@ export const ConvertPanel = ({
             ) : (
               <div className={styles.convertPanel_ready}>
                 {status === 'done' && <p className={styles.convertPanel_done}>{t('convert.done')}</p>}
-                {unavailableMessage && <p className={styles.convertPanel_unavailable}>{unavailableMessage}</p>}
+                {unavailableMessage && (
+                  <BaseAlert variant="box" isLive={false} className={styles.convertPanel_unavailable}>
+                    {unavailableMessage}
+                  </BaseAlert>
+                )}
                 {hasFiles ? (
                   <p className={styles.convertPanel_summary}>
                     {t('convert.count', { count: files.length })}

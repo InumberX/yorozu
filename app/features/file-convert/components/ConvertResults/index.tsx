@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 
 import * as styles from './style.css'
 
+import { BaseAlert } from '~/components/ui/alerts/BaseAlert'
 import { BaseButton } from '~/components/ui/buttons/BaseButton'
 import { BasePanel } from '~/components/ui/panels/BasePanel'
 import type { ConvertFailure, ConvertResultGroup, ConvertResultItem } from '~/features/file-convert/types'
@@ -115,9 +116,9 @@ const ConvertResultsGroup = <O,>({
       </div>
 
       {group.failures.length > 0 && (
-        <p role="alert" className={styles.resultGroup_failed}>
+        <BaseAlert className={styles.resultGroup_failed}>
           {t('convert.results.failed', { names: group.failures.map(toFailureLabel).join(', ') })}
-        </p>
+        </BaseAlert>
       )}
 
       <ul className={styles.resultGroup_items}>
@@ -182,11 +183,7 @@ const ConvertResultsGroup = <O,>({
           >
             {t('convert.results.downloadAll')}
           </BaseButton>
-          {isZipFailed && (
-            <p role="alert" className={styles.resultGroup_zipFailed}>
-              {t('convert.results.zipFailed')}
-            </p>
-          )}
+          {isZipFailed && <BaseAlert>{t('convert.results.zipFailed')}</BaseAlert>}
         </div>
       )}
     </div>
