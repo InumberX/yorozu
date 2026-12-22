@@ -132,12 +132,14 @@ export const ConvertPanel = ({
                     {progress}%
                   </span>
                 </div>
-                <progress
-                  className={styles.convertPanel_progress}
-                  aria-labelledby={progressLabelId}
-                  max={100}
-                  value={progress}
-                />
+                <div className={styles.convertPanel_progressTrack}>
+                  <progress
+                    className={styles.convertPanel_progress}
+                    aria-labelledby={progressLabelId}
+                    max={100}
+                    value={progress}
+                  />
+                </div>
                 <p className={styles.convertPanel_note}>{runNote}</p>
                 <BaseButton variant="outlined" size="medium" className={styles.convertPanel_cancel} onClick={onCancel}>
                   {t('convert.cancel')}
