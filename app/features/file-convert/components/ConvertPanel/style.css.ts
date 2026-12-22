@@ -277,7 +277,7 @@ export const convertPanel_progressTrack = style({
           insetBlock: 0,
           insetInlineStart: 0,
           inlineSize: '40%',
-          backgroundImage: `linear-gradient(90deg, transparent, ${cssVariables.color.font.primaryLight.hex}, transparent)`,
+          backgroundImage: `linear-gradient(90deg, transparent, ${cssVariables.color.background.primaryLight.hex}, transparent)`,
           animation: `${progressSweep} 1.6s linear infinite`,
         },
       },
