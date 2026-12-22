@@ -166,6 +166,11 @@ export const cssVariableColors = {
       hex: '#c8ffe6',
       rgb: changeColorHexToRgb('#c8ffe6'),
     },
+    // 差し色（アンバー）
+    accent: {
+      hex: '#ffb454',
+      rgb: changeColorHexToRgb('#ffb454'),
+    },
     sub: {
       hex: '#050809',
       rgb: changeColorHexToRgb('#050809'),

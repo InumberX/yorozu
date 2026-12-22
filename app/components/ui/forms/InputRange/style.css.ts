@@ -54,7 +54,7 @@ export const inputRange_input = style({
       inlineSize: '100%',
       blockSize: 24,
       margin: 0,
-      accentColor: cssVariables.color.font.primary.hex,
+      accentColor: cssVariables.color.background.primary.hex,
 
       selectors: {
         '&:disabled': {
