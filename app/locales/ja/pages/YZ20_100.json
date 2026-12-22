@@ -34,7 +34,7 @@
   "convert": {
     "setting": "{{format}} / {{detail}}",
     "qualityDetail": "品質 {{quality}}",
-    "runNote": "大きい画像や AVIF は 1 枚に時間がかかり、そのあいだ % が動かないことがあります。変換中もページの操作を続けられます。"
+    "runNote": "大きい画像は変換に時間がかかる場合があります。"
   },
   "results": {
     "errors": {

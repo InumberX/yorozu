@@ -34,7 +34,7 @@
   "convert": {
     "setting": "{{format}} / {{detail}}",
     "qualityDetail": "Quality {{quality}}",
-    "runNote": "Large images and AVIF take longer, and the percentage may not move during each one. You can keep using the page while it converts."
+    "runNote": "Large images may take a while to convert."
   },
   "results": {
     "errors": {

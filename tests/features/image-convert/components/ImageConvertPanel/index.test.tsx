@@ -265,7 +265,7 @@ describe('ImageConvertPanel', () => {
 
       expect(result.getByRole('progressbar', { name: '変換しています' }).getAttribute('value')).toBe('42')
       expect(result.getByText('42%')).not.toBe(null)
-      expect(result.getByText(/% が動かないことがあります/)).not.toBe(null)
+      expect(result.getByText('大きい画像は変換に時間がかかる場合があります。')).not.toBe(null)
       expect(result.getByRole('radio', { name: 'WebP' })).toBeDisabled()
 
       fireEvent.click(result.getByRole('button', { name: '中止する' }))
