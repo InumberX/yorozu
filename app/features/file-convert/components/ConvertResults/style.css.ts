@@ -141,11 +141,9 @@ export const resultGroup_remove = style({
 export const resultGroup_failed = style({
   '@layer': {
     [cssLayerComponentPage]: {
-      ...fontSmall,
       paddingBlock: 10,
       paddingInline: getClampPx(20, 28),
       borderBlockStart: LINE,
-      color: cssVariables.color.font.error.hex,
     },
   },
 })
@@ -353,15 +351,6 @@ export const resultGroup_downloadAll = style({
           inlineSize: 'auto',
         },
       },
-    },
-  },
-})
-
-export const resultGroup_zipFailed = style({
-  '@layer': {
-    [cssLayerComponentPage]: {
-      ...fontSmall,
-      color: cssVariables.color.font.error.hex,
     },
   },
 })

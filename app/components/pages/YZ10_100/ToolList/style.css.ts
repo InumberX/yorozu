@@ -125,10 +125,10 @@ export const toolListItem = style({
         [getMediaQuery('hover')]: {
           selectors: {
             '&:hover': {
-              backgroundColor: getRgba(cssVariables.color.border.primary.rgb, 0.07),
+              backgroundColor: getRgba(cssVariables.color.background.primary.rgb, 0.07),
             },
             [`&${toolListItem__request}:hover`]: {
-              backgroundColor: getRgba(cssVariables.color.border.accent.rgb, 0.07),
+              backgroundColor: getRgba(cssVariables.color.background.accent.rgb, 0.07),
             },
           },
         },

@@ -65,7 +65,8 @@ const convert = async (request: VideoConvertRequest): Promise<{ blob: Blob; warn
       throw new ConvertError('NO_VIDEO_TRACK', 'no video track')
     }
     if (!(await videoTrack.canDecode())) {
-      throw new ConvertError('UNDECODABLE_VIDEO', `cannot decode ${videoTrack.codec ?? 'unknown codec'}`)
+      const codec = await videoTrack.getCodec()
+      throw new ConvertError('UNDECODABLE_VIDEO', `cannot decode ${codec ?? 'unknown codec'}`)
     }
 
     const duration = await input.computeDuration()
@@ -73,7 +74,11 @@ const convert = async (request: VideoConvertRequest): Promise<{ blob: Blob; warn
       throw new ConvertError('TOO_LONG', `duration ${duration}s`)
     }
 
-    const size = toOutputSize(videoTrack.displayWidth, videoTrack.displayHeight, options.resolution)
+    const [displayWidth, displayHeight] = await Promise.all([
+      videoTrack.getDisplayWidth(),
+      videoTrack.getDisplayHeight(),
+    ])
+    const size = toOutputSize(displayWidth, displayHeight, options.resolution)
     if (!(await canEncodeVideo(options.codec, size))) {
       throw new ConvertError('UNSUPPORTED_ENCODER', `cannot encode ${options.codec}`)
     }

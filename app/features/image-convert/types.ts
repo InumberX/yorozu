@@ -12,7 +12,8 @@ export type ImageConvertOptions = {
   lossless: boolean
 }
 
-export type ImageConvertErrorCode = 'DECODE_FAILED' | 'ENCODE_FAILED'
+// TOO_LARGE: 展開した画像が上限（limits.ts）を超えた。見本を作れず、一覧で確かめられなかったもの
+export type ImageConvertErrorCode = 'DECODE_FAILED' | 'TOO_LARGE' | 'ENCODE_FAILED'
 
 // Web Worker とのやりとり（形は画像・動画で共通）
 export type ImageConvertRequest = ConvertRequest<ImageConvertOptions>

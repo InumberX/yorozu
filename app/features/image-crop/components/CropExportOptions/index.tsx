@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 
 import * as styles from './style.css'
 
+import { BaseAlert } from '~/components/ui/alerts/BaseAlert'
 import { BaseButton } from '~/components/ui/buttons/BaseButton'
 import { InputRadio } from '~/components/ui/forms/InputRadio'
 import { InputRange } from '~/components/ui/forms/InputRange'
@@ -109,11 +110,7 @@ export const CropExportOptions = ({
         >
           {isExporting ? t('export.running') : t('export.download')}
         </BaseButton>
-        {status === 'failed' && (
-          <p role="alert" className={styles.cropExportOptions_failed}>
-            {t('export.failed')}
-          </p>
-        )}
+        {status === 'failed' && <BaseAlert className={styles.cropExportOptions_failed}>{t('export.failed')}</BaseAlert>}
       </div>
     </div>
   )

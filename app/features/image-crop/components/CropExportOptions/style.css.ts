@@ -90,10 +90,7 @@ export const cropExportOptions_download = style({
 export const cropExportOptions_failed = style({
   '@layer': {
     [cssLayerComponentPage]: {
-      ...fontSmall,
       marginBlockStart: 12,
-      color: cssVariables.color.font.error.hex,
-      textAlign: 'start',
     },
   },
 })

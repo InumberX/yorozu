@@ -2,9 +2,15 @@ import { useEffect, useRef, useState } from 'react'
 
 import * as styles from './style.css'
 
+import { MAX_CONCURRENT_THUMBNAILS } from '~/features/file-convert/consts'
+import { createConcurrencyLimit } from '~/features/file-convert/utils/concurrency-limit'
+
 // 描く大きさ（px）。表示は置いた場所いっぱいに広がり、いちばん大きいところで 56px。
 // 高精細な画面でもぼやけないよう、その 2 倍で描く。
 const SIDE = 56 * 2
+
+// 見本作りの枠はページ全体で 1 つ
+const limitThumbnail = createConcurrencyLimit(MAX_CONCURRENT_THUMBNAILS)
 
 // 見本の絵と、元のファイルについてわかったこと（大きさ・長さなど）
 export type FileThumbnailLoadResult<M> = {
@@ -17,7 +23,8 @@ export type FileThumbnailProps<M> = {
   // 見本にするファイル。同じ要素で別のファイルに差し替えないこと（変わるときは key を変えて作り直す）。
   file: Blob
   // ファイルを読み、短い辺が side（px）の bitmap にする。読めないときは reject する。
-  load: (file: Blob, side: number) => Promise<FileThumbnailLoadResult<M>>
+  // signal はアンマウントで中止される。止められる処理（動画の読み込みなど）は、中止されたら早く reject すること。
+  load: (file: Blob, side: number, signal: AbortSignal) => Promise<FileThumbnailLoadResult<M>>
   // 描けるまで（描けないときも）出すアイコンの種類
   icon: 'image' | 'video'
   onLoad?: (meta: M) => void
@@ -44,14 +51,17 @@ export const FileThumbnail = <M,>({ file, load, icon, onLoad, className }: FileT
       return
     }
 
-    let isCancelled = false
+    const controller = new AbortController()
     const side = SIDE
 
     const draw = async () => {
-      const { bitmap, meta } = await callbacksRef.current.load(file, side)
+      const { bitmap, meta } = await limitThumbnail(
+        (signal) => callbacksRef.current.load(file, side, signal),
+        controller.signal
+      )
 
       try {
-        if (isCancelled) {
+        if (controller.signal.aborted) {
           return
         }
         const context = canvas.getContext('2d')
@@ -72,7 +82,7 @@ export const FileThumbnail = <M,>({ file, load, icon, onLoad, className }: FileT
     draw().catch(() => undefined)
 
     return () => {
-      isCancelled = true
+      controller.abort()
     }
   }, [file])
 

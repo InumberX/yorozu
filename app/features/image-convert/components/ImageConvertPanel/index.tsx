@@ -1,6 +1,6 @@
 import { getCollectionProps, getFormProps, getInputProps, useForm } from '@conform-to/react'
 import { getZodConstraint, parseWithZod } from '@conform-to/zod/v4'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { InputCheckbox } from '~/components/ui/forms/InputCheckbox'
@@ -11,26 +11,39 @@ import { ConvertPanel } from '~/features/file-convert/components/ConvertPanel'
 import { ConvertResults } from '~/features/file-convert/components/ConvertResults'
 import { FileThumbnail } from '~/features/file-convert/components/FileThumbnail'
 import { useImageConvert } from '~/features/image-convert/hooks/use-image-convert'
-import {
-  createImageConvertSchema,
-  DEFAULT_QUALITY,
-  IMAGE_ACCEPT,
-  MAX_FILE_SIZE_LABEL,
-} from '~/features/image-convert/schema'
+import { MAX_FILE_SIZE_LABEL, MAX_MEGAPIXELS, MAX_SIDE } from '~/features/image-convert/limits'
+import { createImageConvertSchema, DEFAULT_QUALITY, IMAGE_ACCEPT } from '~/features/image-convert/schema'
 import { IMAGE_OUTPUT_FORMATS, type ImageOutputFormat } from '~/features/image-convert/types'
-import { toImageMetaLabel, toSettingLabel } from '~/features/image-convert/utils/image-label'
+import { FORMAT_LABELS, toImageMetaLabel, toSettingLabel } from '~/features/image-convert/utils/image-label'
 import { type ImageThumbnailMeta, loadImageThumbnail } from '~/features/image-convert/utils/image-thumbnail'
+import { getFileType } from '~/utils/file'
 
 const FORM_ID = 'image-convert-form'
+
+// 変換は、モジュールの Web Worker の中で createImageBitmap で展開し、OffscreenCanvas で画素を取り出し、
+// jSquash（WebAssembly）で書き出す。どれかが無いブラウザでは変換できない。
+// prerender の描画中は、対応しているものとして描く。
+const subscribeNothing = () => () => undefined
+const getIsSupported = () =>
+  typeof Worker !== 'undefined' &&
+  typeof OffscreenCanvas !== 'undefined' &&
+  typeof createImageBitmap !== 'undefined' &&
+  typeof WebAssembly !== 'undefined'
+const getIsSupportedOnServer = () => true
 
 // 画像変換の操作。読み込む → 指定する → 変換する の 3 つの手順と、変換結果。
 export const ImageConvertPanel = () => {
   const { t } = useTranslation('pages/YZ20_100')
   const { status, progress, groups, convert, cancel, clearDone, removeGroup } = useImageConvert()
   const [files, setFiles] = useState<File[]>([])
+  const isSupported = useSyncExternalStore(subscribeNothing, getIsSupported, getIsSupportedOnServer)
+
+  // 読み込んだ画像の大きさ（px）。見本を作ったときにわかる。
+  // 検証のときにだけ読み、描画には使わないので、変えても描き直さない入れ物（同じ WeakMap）に入れておく
+  const [sizes] = useState(() => new WeakMap<File, ImageThumbnailMeta>())
 
   // 言語が変わったら、エラーの文言もその言語で作り直す
-  const schema = useMemo(() => createImageConvertSchema(t), [t])
+  const schema = useMemo(() => createImageConvertSchema(t, (file) => sizes.get(file)), [t, sizes])
 
   const [form, fields] = useForm({
     id: FORM_ID,
@@ -66,6 +79,27 @@ export const ImageConvertPanel = () => {
     clearDone()
   }
 
+  // 大きさがわかったら、ファイルをもう一度検証する（上限を超えていれば、一覧にエラーが出て変換できなくなる）。
+  // 変換中は検証しない。変換中は入力が disabled になり FormData にファイルが入らないため、
+  // 検証すると「ファイルを読み込んでください。」になってしまう。変換が終わってから検証する（動画変換と同じ）。
+  const isRevalidatePendingRef = useRef(false)
+  const handleLoadMeta = (file: File, meta: ImageThumbnailMeta) => {
+    sizes.set(file, meta)
+    if (isConverting) {
+      isRevalidatePendingRef.current = true
+      return
+    }
+    form.validate({ name: fields.files.name })
+  }
+
+  useEffect(() => {
+    if (isConverting || !isRevalidatePendingRef.current) {
+      return
+    }
+    isRevalidatePendingRef.current = false
+    form.validate({ name: fields.files.name })
+  }, [isConverting, form, fields.files.name])
+
   return (
     <>
       <ConvertPanel
@@ -88,6 +122,7 @@ export const ImageConvertPanel = () => {
                 // ファイルごとのエラー（files[0] など）
                 errors={fields.files.allErrors[`${fields.files.name}[${index}]`]}
                 isDisabled={isConverting}
+                onLoadMeta={(meta) => handleLoadMeta(file, meta)}
                 onRemove={() => handleChangeFiles(files.filter((_, i) => i !== index))}
               />
             ))}
@@ -130,6 +165,7 @@ export const ImageConvertPanel = () => {
         }
         settingLabel={toSettingLabel(t, { format, quality, lossless: isLossless })}
         runNote={t('convert.runNote')}
+        unavailableMessage={isSupported ? undefined : t('form.unsupported')}
         onCancel={cancel}
       />
 
@@ -139,6 +175,14 @@ export const ImageConvertPanel = () => {
           onRemoveGroup={removeGroup}
           getSettingLabel={(options) => toSettingLabel(t, options)}
           renderThumbnail={(item) => <FileThumbnail file={item.blob} load={loadImageThumbnail} icon="image" />}
+          getFailureReason={(code, groupOptions) =>
+            t(`results.errors.${code}`, {
+              defaultValue: '',
+              side: MAX_SIDE,
+              megapixels: MAX_MEGAPIXELS,
+              format: FORMAT_LABELS[groupOptions.format],
+            }) || undefined
+          }
           zipNamePrefix="yorozu-images"
           logLabel="image-convert"
         />
@@ -151,18 +195,24 @@ type ImageFileListItemProps = {
   file: File
   errors?: string[]
   isDisabled?: boolean
+  onLoadMeta: (meta: ImageThumbnailMeta) => void
   onRemove: () => void
 }
 
 // 読み込んだ画像の 1 件。見本を描けたら、大きさ（px）も出す。
-const ImageFileListItem = ({ file, errors, isDisabled, onRemove }: ImageFileListItemProps) => {
+const ImageFileListItem = ({ file, errors, isDisabled, onLoadMeta, onRemove }: ImageFileListItemProps) => {
   const [meta, setMeta] = useState<ImageThumbnailMeta | undefined>(undefined)
+
+  const handleLoad = (loaded: ImageThumbnailMeta) => {
+    setMeta(loaded)
+    onLoadMeta(loaded)
+  }
 
   return (
     <ConvertFileListItem
       name={file.name}
-      meta={toImageMetaLabel({ width: meta?.width, height: meta?.height, size: file.size, type: file.type })}
-      thumbnailElm={<FileThumbnail file={file} load={loadImageThumbnail} icon="image" onLoad={setMeta} />}
+      meta={toImageMetaLabel({ width: meta?.width, height: meta?.height, size: file.size, type: getFileType(file) })}
+      thumbnailElm={<FileThumbnail file={file} load={loadImageThumbnail} icon="image" onLoad={handleLoad} />}
       errors={errors}
       isDisabled={isDisabled}
       onRemove={onRemove}

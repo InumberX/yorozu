@@ -20,7 +20,7 @@ export const toImageMetaLabel = ({
     .filter(Boolean)
     .join(' · ')
 
-const FORMAT_LABELS: Record<ImageOutputFormat, string> = {
+export const FORMAT_LABELS: Record<ImageOutputFormat, string> = {
   webp: 'WebP',
   avif: 'AVIF',
 }

@@ -12,7 +12,8 @@
       "errors": {
         "required": "Load a file.",
         "type": "Load a PNG or JPEG file.",
-        "size": "Each file can be up to {{size}}."
+        "size": "Each file can be up to {{size}}.",
+        "dimension": "Each image can be up to {{side}} px per side and {{megapixels}} megapixels."
       }
     },
     "format": {
@@ -27,15 +28,23 @@
       "low": "Smaller",
       "high": "Sharper"
     },
-    "lossless": "Export lossless"
+    "lossless": "Export lossless",
+    "unsupported": "This browser cannot convert images (Web Worker, OffscreenCanvas, createImageBitmap or WebAssembly is not available). Please try the latest Chrome, Edge, Safari or Firefox."
   },
   "convert": {
     "setting": "{{format}} / {{detail}}",
     "qualityDetail": "Quality {{quality}}",
-    "runNote": "You can keep using the page while it converts."
+    "runNote": "Large images may take a while to convert."
+  },
+  "results": {
+    "errors": {
+      "DECODE_FAILED": "the image could not be read",
+      "TOO_LARGE": "larger than {{side}} px per side or {{megapixels}} megapixels",
+      "ENCODE_FAILED": "could not export as {{format}}"
+    }
   },
   "notes": {
     "limitTitle": "Formats and limits",
-    "limit": "PNG and JPEG files can be loaded, up to {{size}} each."
+    "limit": "PNG and JPEG files can be loaded. Because it runs on your device, each file can be up to {{size}}, {{side}} px per side and {{megapixels}} megapixels."
   }
 }

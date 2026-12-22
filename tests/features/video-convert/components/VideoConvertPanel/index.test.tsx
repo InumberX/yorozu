@@ -134,7 +134,7 @@ describe('VideoConvertPanel', () => {
 
     test('読み込める形式を input の accept に渡し、上限を出す', () => {
       result = renderWithProviders(<VideoConvertPanel />)
-      expect(getInput().getAttribute('accept')).toBe('video/mp4,video/quicktime')
+      expect(getInput().getAttribute('accept')).toBe('video/mp4,video/quicktime,.mov,.mp4')
       expect(result.getByText('長さ 2分・200MB まで')).not.toBe(null)
     })
   })
