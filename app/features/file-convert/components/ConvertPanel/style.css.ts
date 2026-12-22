@@ -1,4 +1,4 @@
-import { style } from '@vanilla-extract/css'
+import { keyframes, style } from '@vanilla-extract/css'
 
 import { buttonReset } from '~/styles/mixins/button-reset.css'
 import { getLineColor, getRgba } from '~/styles/mixins/color.css'
@@ -253,6 +253,44 @@ export const convertPanel_progressValue = style({
       fontSize: getFontSize(28),
       lineHeight: 1,
       color: cssVariables.color.font.white.hex,
+    },
+  },
+})
+
+const progressSweep = keyframes({
+  from: { transform: 'translateX(-100%)' },
+  to: { transform: 'translateX(250%)' },
+})
+
+// 変換しているあいだ、バーの上に光の帯を流し続ける。
+// 画像の書き出し（WASM）は途中の進み具合を返さず、% が何十秒も変わらないことがあるため、動いていることを帯で示す。
+export const convertPanel_progressTrack = style({
+  '@layer': {
+    [cssLayerComponentPage]: {
+      position: 'relative',
+      overflow: 'hidden',
+
+      selectors: {
+        '&::after': {
+          content: '""',
+          position: 'absolute',
+          insetBlock: 0,
+          insetInlineStart: 0,
+          inlineSize: '40%',
+          backgroundImage: `linear-gradient(90deg, transparent, ${cssVariables.color.background.primaryLight.hex}, transparent)`,
+          animation: `${progressSweep} 1.6s linear infinite`,
+        },
+      },
+
+      '@media': {
+        [getMediaQuery('reduced-motion')]: {
+          selectors: {
+            '&::after': {
+              content: 'none',
+            },
+          },
+        },
+      },
     },
   },
 })
