@@ -13,6 +13,8 @@ import jaPagesYZ40_100 from '~/locales/ja/pages/YZ40_100.json'
 export const i18n = {
   supportedLngs: [LANG.EN, LANG.JA],
   fallbackLng: LANG.JA,
+  // 空の文言は「出さない」の意味で使う（英語版のタグライン）。false だと日本語の文言が代わりに出る
+  returnEmptyString: true,
   defaultNS: 'common',
   // React が描画するときにエスケープするため、i18next ではエスケープしない。
   // エスケープすると、差し込んだ値の「/」などが「&#x2F;」のまま画面や aria-label に出る。
