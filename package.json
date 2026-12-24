@@ -32,7 +32,7 @@
     "@inumberx/cloudflare-workers-basic-auth": "^1.0.1",
     "@jsquash/avif": "2.1.1",
     "@jsquash/webp": "1.5.0",
-    "fflate": "0.8.3",
+    "fflate": "0.8.4",
     "i18next": "^27.2.16",
     "i18next-browser-languagedetector": "^8.3.2",
     "isbot": "^5.2.6",
