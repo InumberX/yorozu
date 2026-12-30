@@ -10,14 +10,10 @@ import { LANG } from '~/config/consts'
 import { CACHE_BUSTER } from '~/config/env'
 import { PAGES } from '~/config/paths'
 import { BREAKPOINTS } from '~/styles/variables/breakpoints.css'
+import { getLocalePath, normalizePath } from '~/utils/locale'
 
 type Props = {
   lang: string
-}
-
-// 末尾スラッシュの有無で現在地判定がずれないようにそろえる。
-const normalizePath = (path: string) => {
-  return path.length > 1 ? path.replace(/\/+$/, '') : path
 }
 
 export const LayoutHeader = ({ lang }: Props) => {
@@ -85,16 +81,9 @@ export const LayoutHeader = ({ lang }: Props) => {
   }
 
   // 言語切り替えは現在のページを保ったまま、対象ロケールの URL へ遷移する。
-  // JA=接頭辞なし / EN=/en。現在パスから /en を剥がして基準（JA）パスを求める。
-  // 本番の静的アセット配信は /video を /video/ へリダイレクトする。末尾スラッシュを残すと遷移先が
-  // /en/video/ になり、React Router が prerender されていない /en/video/_.data を取りに行って失敗するため落とす。
-  const buildLocaleUrl = (target: string) => {
-    const basePath = currentPath.replace(/^\/en(?=\/|$)/, '') || '/'
-    if (target === LANG.EN) {
-      return basePath === '/' ? '/en' : `/en${basePath}`
-    }
-    return basePath
-  }
+  // 末尾スラッシュを残すと遷移先が /en/video/ になり、React Router が prerender されていない
+  // /en/video/_.data を取りに行って失敗するため、getLocalePath で落とす。
+  const buildLocaleUrl = (target: string) => getLocalePath({ pathname: location.pathname, lang: target })
 
   const languages = [
     { code: LANG.JA, label: t('header.language.ja') },

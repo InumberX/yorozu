@@ -2,9 +2,9 @@ import type { MetaDescriptor } from 'react-router'
 import type { MetaArgs } from 'react-router'
 
 import type { Route } from '~/+types/root'
-import { LANG } from '~/config/consts'
+import { LANG, OG_IMAGE, OG_LOCALE } from '~/config/consts'
 import { NO_INDEX, NODE_ENV, SITE_URL } from '~/config/env'
-import { getSiteInfo } from '~/utils/locale'
+import { getLocalePath, getSiteInfo, normalizePath } from '~/utils/locale'
 
 type Props = {
   args: MetaArgs
@@ -37,12 +37,31 @@ export const getMetadata = ({
   })?.loaderData as Route.ComponentProps['loaderData'] | undefined
   const lang = matchData?.lang ?? LANG.JA
   const siteInfo = getSiteInfo({ lang })
-  const { SITE_NAME, BASE_TITLE_NOTE, BASE_DESCRIPTION } = siteInfo
+  const { SITE_NAME, BASE_TITLE_NOTE, BASE_DESCRIPTION, OG_IMAGE_ALT } = siteInfo
   const baseTitle = `${SITE_NAME} | ${BASE_TITLE_NOTE}`
   const titleText = title ? `${title} | ${SITE_NAME}` : baseTitle
   const description = props.description ?? BASE_DESCRIPTION
-  const canonicalUrl = canonical ?? `${SITE_URL}${location.pathname}`
-  const ogImageUrl = ogImage ?? `${SITE_URL}/assets/img/img-ogp.jpg`
+  const canonicalUrl = canonical ?? `${SITE_URL}${normalizePath(location.pathname)}`
+  const ogImageUrl = ogImage ?? `${SITE_URL}${OG_IMAGE.PATH}`
+  // 大きさと代替テキストが分かるのは、サイト共通の画像だけ。
+  const ogImageMetadata: MetaDescriptor[] = ogImage
+    ? []
+    : [
+        { property: 'og:image:width', content: String(OG_IMAGE.WIDTH) },
+        { property: 'og:image:height', content: String(OG_IMAGE.HEIGHT) },
+        { property: 'og:image:alt', content: OG_IMAGE_ALT },
+      ]
+  // どのページも日英の両方があるので、常に両方を名乗る。x-default は日本語。
+  const alternates: MetaDescriptor[] = [
+    { hrefLang: LANG.JA, lang: LANG.JA },
+    { hrefLang: LANG.EN, lang: LANG.EN },
+    { hrefLang: 'x-default', lang: LANG.JA },
+  ].map(({ hrefLang, lang: alternateLang }) => ({
+    tagName: 'link',
+    rel: 'alternate',
+    hrefLang,
+    href: `${SITE_URL}${getLocalePath({ pathname: location.pathname, lang: alternateLang })}`,
+  }))
 
   const metadata: MetaDescriptor[] = [
     {
@@ -57,6 +76,7 @@ export const getMetadata = ({
       rel: 'canonical',
       href: canonicalUrl,
     },
+    ...alternates,
     {
       property: 'og:title',
       content: titleText,
@@ -74,9 +94,18 @@ export const getMetadata = ({
       content: SITE_NAME,
     },
     {
+      property: 'og:locale',
+      content: OG_LOCALE[lang],
+    },
+    {
+      property: 'og:locale:alternate',
+      content: OG_LOCALE[lang === LANG.EN ? LANG.JA : LANG.EN],
+    },
+    {
       property: 'og:image',
       content: ogImageUrl,
     },
+    ...ogImageMetadata,
     {
       property: 'og:type',
       content: ogType,

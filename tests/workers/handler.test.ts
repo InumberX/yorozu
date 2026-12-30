@@ -21,7 +21,7 @@ const createEnv = (env: Partial<WorkerEnv> = {}) => {
         headers: { 'Content-Type': 'text/html; charset=utf-8', ETag: FALLBACK_ETAG },
       })
     }
-    if (pathname === '/image/') {
+    if (pathname === '/image') {
       return new Response('image page', { headers: { 'Content-Type': 'text/html; charset=utf-8' } })
     }
     return new Response('Not Found', { status: 404 })
@@ -34,7 +34,7 @@ const handle = createHandleWorkerRequest()
 describe('workers/handler', () => {
   test('ASSETS にあるページはそのまま返す', async () => {
     const { env } = createEnv()
-    const response = await handle(new Request('https://yorozu.test/image/', { headers: { Accept: HTML_ACCEPT } }), env)
+    const response = await handle(new Request('https://yorozu.test/image', { headers: { Accept: HTML_ACCEPT } }), env)
     expect(response.status).toBe(200)
     expect(await response.text()).toBe('image page')
   })
@@ -115,5 +115,11 @@ describe('wrangler.jsonc', () => {
   test('ASSETS は未列挙パスに 404 を返す（not_found_handling: "none"）', () => {
     const config = readFileSync(new URL('../../wrangler.jsonc', import.meta.url), 'utf8')
     expect(config).toMatch(/^\s*"not_found_handling":\s*"none",?\s*$/m)
+  })
+
+  // 既定値に戻すと /image が /image/ へリダイレクトし、canonical・サイト内リンクと食い違う。
+  test('ASSETS は末尾スラッシュなしの URL で返す（html_handling: "drop-trailing-slash"）', () => {
+    const config = readFileSync(new URL('../../wrangler.jsonc', import.meta.url), 'utf8')
+    expect(config).toMatch(/^\s*"html_handling":\s*"drop-trailing-slash",?\s*$/m)
   })
 })
