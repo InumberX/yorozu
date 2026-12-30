@@ -43,7 +43,7 @@ vi.mock('~/features/video-convert/utils/video-thumbnail', () => ({
 }))
 
 const { sendToolDownloadMock } = vi.hoisted(() => ({ sendToolDownloadMock: vi.fn() }))
-vi.mock('~/utils/tool-event.client', () => ({ sendToolDownload: sendToolDownloadMock }))
+vi.mock('~/features/analytics/utils/tool-event.client', () => ({ sendToolDownload: sendToolDownloadMock }))
 
 import { VideoConvertPanel } from '~/features/video-convert/components/VideoConvertPanel'
 

@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 const load = async (gaId: string) => {
   vi.resetModules()
   vi.stubEnv('VITE_GOOGLE_ANALYTICS_ID', gaId)
-  return import('~/utils/tool-event.client')
+  return import('~/features/analytics/utils/tool-event.client')
 }
 
 describe('tool-event', () => {
@@ -38,6 +38,14 @@ describe('tool-event', () => {
     const { sendToolResult } = await load('G-TEST')
     sendToolResult({ tool: 'video', outputFormat: 'webm_vp9' }, { hasOutput: false, errorCodes: ['CONVERT_FAILED'] })
     expect(gtag.mock.calls.map(([, name]) => name)).toEqual(['tool_fail'])
+  })
+
+  test('エラーの種類には、決まった値しか渡せない（型チェックで確かめる）', async () => {
+    const { sendToolResult } = await load('')
+    const message = 'failed to decode secret.png' as string
+    // @ts-expect-error エラーメッセージのような、ただの文字列は渡せない
+    sendToolResult({ tool: 'image', outputFormat: 'webp' }, { hasOutput: false, errorCodes: [message] })
+    expect(gtag).not.toHaveBeenCalled()
   })
 
   test('保存したことを、保存のしかたと一緒に送る', async () => {

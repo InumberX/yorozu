@@ -25,7 +25,7 @@ vi.mock('~/features/image-crop/hooks/use-crop-image', () => ({ useCropImage: () 
 vi.mock('~/features/image-crop/hooks/use-crop-export', () => ({ useCropExport: () => exportState }))
 vi.mock('~/utils/download', () => ({ downloadBlob: downloadBlobMock }))
 const { sendToolDownloadMock } = vi.hoisted(() => ({ sendToolDownloadMock: vi.fn() }))
-vi.mock('~/utils/tool-event.client', () => ({ sendToolDownload: sendToolDownloadMock }))
+vi.mock('~/features/analytics/utils/tool-event.client', () => ({ sendToolDownload: sendToolDownloadMock }))
 
 import { CropPanel } from '~/features/image-crop/components/CropPanel'
 

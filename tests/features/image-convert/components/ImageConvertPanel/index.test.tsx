@@ -45,7 +45,7 @@ vi.mock('~/features/image-convert/utils/image-thumbnail', () => ({
 }))
 
 const { sendToolDownloadMock } = vi.hoisted(() => ({ sendToolDownloadMock: vi.fn() }))
-vi.mock('~/utils/tool-event.client', () => ({ sendToolDownload: sendToolDownloadMock }))
+vi.mock('~/features/analytics/utils/tool-event.client', () => ({ sendToolDownload: sendToolDownloadMock }))
 
 import { ImageConvertPanel } from '~/features/image-convert/components/ImageConvertPanel'
 

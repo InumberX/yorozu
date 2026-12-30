@@ -11,13 +11,13 @@ import type {
 import { toOutputFileName } from '~/features/file-convert/utils/convert-label'
 
 // 1 ファイルの変換の結果。Worker ごと落ちたとき（読み込めない・メモリが足りないなど）は isCrashed。
-type ConvertFileResult =
+type ConvertFileResult<C extends string> =
   | { blob: Blob; warnings: string[]; isCrashed: false }
-  | { blob: null; code: string | null; isCrashed: boolean }
+  | { blob: null; code: C | null; isCrashed: boolean }
 
-type PendingRequest = {
+type PendingRequest<C extends string> = {
   id: string
-  resolve: (result: ConvertFileResult) => void
+  resolve: (result: ConvertFileResult<C>) => void
   onProgress: (progress: number) => void
 }
 
@@ -26,7 +26,7 @@ type PendingRequest = {
 // 重いファイルが続いただけのときとは区別できないため、2 回続いたら打ち切る。1 回だけなら、そのファイルだけ失敗にして次へ進む。
 const MAX_CONSECUTIVE_CRASHES = 2
 
-export type UseBatchConvertParams<O> = {
+export type UseBatchConvertParams<O, C extends string = string> = {
   // Worker を作る。Vite が Worker を解決できるよう、各ツールの中で
   // `new Worker(new URL('../worker/x.worker.ts', import.meta.url), { type: 'module' })` と書く。
   createWorker: () => Worker
@@ -35,22 +35,28 @@ export type UseBatchConvertParams<O> = {
   // console に出すときの見出し（例: image-convert）
   logLabel: string
   // 変換が最後まで終わったとき（中止したときと、画面を離れたときは呼ばない）
-  onFinish?: (group: ConvertResultGroup<O>) => void
+  onFinish?: (group: ConvertResultGroup<O, C>) => void
 }
 
 // 複数のファイルを 1 つずつ Worker で変換する。
 // Worker は変換を始めるときに作り、終わったら止める（prerender の描画中には作らない）。
-export const useBatchConvert = <O>({ createWorker, getExtension, logLabel, onFinish }: UseBatchConvertParams<O>) => {
+// C は Worker が返すエラーの種類。
+export const useBatchConvert = <O, C extends string = string>({
+  createWorker,
+  getExtension,
+  logLabel,
+  onFinish,
+}: UseBatchConvertParams<O, C>) => {
   const workerRef = useRef<Worker | null>(null)
-  const pendingRef = useRef<PendingRequest | null>(null)
+  const pendingRef = useRef<PendingRequest<C> | null>(null)
   // 単調増加の番号。Date.now() は同じミリ秒でぶつかりうるため ID に使わない。
   const sequenceRef = useRef(0)
   // 何回目の変換か。中止や画面を離れたときに番号を進め、前の変換の結果を捨てる目印にする。
   const runRef = useRef(0)
-  const groupsRef = useRef<ConvertResultGroup<O>[]>([])
+  const groupsRef = useRef<ConvertResultGroup<O, C>[]>([])
   const [status, setStatus] = useState<ConvertStatus>('idle')
   const [progress, setProgress] = useState(0)
-  const [groups, setGroups] = useState<ConvertResultGroup<O>[]>([])
+  const [groups, setGroups] = useState<ConvertResultGroup<O, C>[]>([])
 
   // 呼び出し元が毎回新しい関数を渡しても、作り直さずに最新のものを使う
   const paramsRef = useRef({ createWorker, getExtension, logLabel, onFinish })
@@ -79,7 +85,7 @@ export const useBatchConvert = <O>({ createWorker, getExtension, logLabel, onFin
 
     const worker = paramsRef.current.createWorker()
 
-    worker.onmessage = (event: MessageEvent<ConvertResponse>) => {
+    worker.onmessage = (event: MessageEvent<ConvertResponse<C>>) => {
       const pending = pendingRef.current
       const data = event.data
 
@@ -135,14 +141,14 @@ export const useBatchConvert = <O>({ createWorker, getExtension, logLabel, onFin
     }
   }, [stopWorker])
 
-  const updateGroups = useCallback((update: (current: ConvertResultGroup<O>[]) => ConvertResultGroup<O>[]) => {
+  const updateGroups = useCallback((update: (current: ConvertResultGroup<O, C>[]) => ConvertResultGroup<O, C>[]) => {
     groupsRef.current = update(groupsRef.current)
     setGroups(groupsRef.current)
   }, [])
 
   const convertFile = useCallback(
     (file: File, options: O, onProgress: (progress: number) => void) =>
-      new Promise<ConvertFileResult>((resolve) => {
+      new Promise<ConvertFileResult<C>>((resolve) => {
         const id = nextId()
         pendingRef.current = { id, resolve, onProgress }
         const request: ConvertRequest<O> = { type: 'convert', id, file, options }
@@ -167,7 +173,7 @@ export const useBatchConvert = <O>({ createWorker, getExtension, logLabel, onFin
       runRef.current = runRef.current + 1
       const run = runRef.current
       const items: ConvertResultItem[] = []
-      const failures: ConvertFailure[] = []
+      const failures: ConvertFailure<C>[] = []
       const usedNames = new Set<string>()
       const extension = paramsRef.current.getExtension(options)
       let consecutiveCrashes = 0

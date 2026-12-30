@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next'
 import { InputCheckbox } from '~/components/ui/forms/InputCheckbox'
 import { InputRadio } from '~/components/ui/forms/InputRadio'
 import { InputRange } from '~/components/ui/forms/InputRange'
+import { sendToolDownload } from '~/features/analytics/utils/tool-event.client'
 import { ConvertFileList, ConvertFileListItem } from '~/features/file-convert/components/ConvertFileList'
 import { ConvertPanel } from '~/features/file-convert/components/ConvertPanel'
 import { ConvertResults } from '~/features/file-convert/components/ConvertResults'
@@ -17,7 +18,6 @@ import { IMAGE_OUTPUT_FORMATS, type ImageOutputFormat } from '~/features/image-c
 import { FORMAT_LABELS, toImageMetaLabel, toSettingLabel } from '~/features/image-convert/utils/image-label'
 import { type ImageThumbnailMeta, loadImageThumbnail } from '~/features/image-convert/utils/image-thumbnail'
 import { getFileType } from '~/utils/file'
-import { sendToolDownload } from '~/utils/tool-event.client'
 
 const FORM_ID = 'image-convert-form'
 

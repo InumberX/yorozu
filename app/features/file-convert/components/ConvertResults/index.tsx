@@ -6,12 +6,12 @@ import * as styles from './style.css'
 import { BaseAlert } from '~/components/ui/alerts/BaseAlert'
 import { BaseButton } from '~/components/ui/buttons/BaseButton'
 import { BasePanel } from '~/components/ui/panels/BasePanel'
+import type { DownloadMethod } from '~/features/analytics/utils/tool-event.client'
 import type { ConvertFailure, ConvertResultGroup, ConvertResultItem } from '~/features/file-convert/types'
 import { toReductionLabel } from '~/features/file-convert/utils/convert-label'
 import { formatDateTime, formatDateTimeForFileName } from '~/utils/date'
 import { createZip, downloadBlob } from '~/utils/download'
 import { formatFileSize } from '~/utils/file'
-import type { DownloadMethod } from '~/utils/tool-event.client'
 
 export type ConvertResultsProps<O> = {
   groups: ConvertResultGroup<O>[]

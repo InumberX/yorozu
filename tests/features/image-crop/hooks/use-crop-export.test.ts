@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import type { CropExportRequest, CropExportResponse } from '~/features/image-crop/types'
 
 const { sendToolResultMock } = vi.hoisted(() => ({ sendToolResultMock: vi.fn() }))
-vi.mock('~/utils/tool-event.client', () => ({ sendToolResult: sendToolResultMock }))
+vi.mock('~/features/analytics/utils/tool-event.client', () => ({ sendToolResult: sendToolResultMock }))
 
 import { useCropExport } from '~/features/image-crop/hooks/use-crop-export'
 

@@ -7,6 +7,7 @@ import { BaseButton } from '~/components/ui/buttons/BaseButton'
 import { FormErrorMessage } from '~/components/ui/forms/FormErrorMessage'
 import { BasePanel } from '~/components/ui/panels/BasePanel'
 import { StepTitle } from '~/components/ui/typographies/StepTitle'
+import { sendToolDownload } from '~/features/analytics/utils/tool-event.client'
 import { ConvertFileList, ConvertFileListItem } from '~/features/file-convert/components/ConvertFileList'
 import { FileThumbnail } from '~/features/file-convert/components/FileThumbnail'
 import { toImageMetaLabel } from '~/features/image-convert/utils/image-label'
@@ -27,7 +28,6 @@ import {
 } from '~/features/image-crop/utils/crop-state'
 import { downloadBlob } from '~/utils/download'
 import { getFileType } from '~/utils/file'
-import { sendToolDownload } from '~/utils/tool-event.client'
 
 // 画像切り抜きの操作。読み込む → サイズを決める → 切り抜く → 書き出す の 4 つの手順。
 // lg 以上は 2 列（左に STEP 01・02、右に STEP 03・04）、lg 未満は 01〜04 を縦に積む。

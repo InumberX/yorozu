@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
+import { sendToolResult } from '~/features/analytics/utils/tool-event.client'
 import type { CropExportErrorCode, CropExportRequest, CropExportResponse } from '~/features/image-crop/types'
-import { sendToolResult } from '~/utils/tool-event.client'
 
 export type CropExportStatus = 'idle' | 'exporting' | 'failed'
 
