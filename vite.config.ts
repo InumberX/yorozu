@@ -21,19 +21,8 @@ const nowDatetime =
   ('0' + now.getMinutes()).slice(-2) +
   ('0' + now.getSeconds()).slice(-2)
 const CACHE_BUSTER = `ver=${nowDatetime}`
-const LASTMOD =
-  now.getFullYear() +
-  '-' +
-  ('0' + (now.getMonth() + 1)).slice(-2) +
-  '-' +
-  ('0' + now.getDate()).slice(-2) +
-  'T' +
-  ('0' + now.getHours()).slice(-2) +
-  ':' +
-  ('0' + now.getMinutes()).slice(-2) +
-  ':' +
-  ('0' + now.getSeconds()).slice(-2) +
-  '+09:00'
+// サイトマップの <lastmod>。ビルドする環境の時差によらないよう、UTC で書く。
+const LASTMOD = now.toISOString()
 
 const warmupConfig = () => {
   if (process.env.GIT_WORKTREE) {

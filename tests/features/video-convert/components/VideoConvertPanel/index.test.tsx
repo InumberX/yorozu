@@ -42,6 +42,9 @@ vi.mock('~/features/video-convert/utils/video-thumbnail', () => ({
   },
 }))
 
+const { sendToolDownloadMock } = vi.hoisted(() => ({ sendToolDownloadMock: vi.fn() }))
+vi.mock('~/features/analytics/utils/tool-event.client', () => ({ sendToolDownload: sendToolDownloadMock }))
+
 import { VideoConvertPanel } from '~/features/video-convert/components/VideoConvertPanel'
 
 const createFile = (name: string, type = 'video/mp4') => new File(['x'], name, { type, lastModified: 1 })
@@ -283,6 +286,15 @@ describe('VideoConvertPanel', () => {
       const download = result.getByRole('link', { name: 'ダウンロード: a.webm' })
       expect(download.getAttribute('download')).toBe('a.webm')
       expect(result.getByText('このブラウザでは音声を書き出せないため、映像だけにしました')).not.toBe(null)
+    })
+
+    test('保存したら、コーデックと保存のしかただけを計測に送る', () => {
+      sendToolDownloadMock.mockClear()
+      hookState.groups = [createGroup()]
+      result = renderWithProviders(<VideoConvertPanel />)
+
+      fireEvent.click(result.getByRole('link', { name: 'ダウンロード: a.webm' }))
+      expect(sendToolDownloadMock.mock.calls).toEqual([[{ tool: 'video', outputFormat: 'webm_vp8' }, 'single']])
     })
 
     test('変換できなかったファイルを、わかる理由とともに知らせる', () => {

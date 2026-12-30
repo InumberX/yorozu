@@ -7,6 +7,7 @@ import { BaseButton } from '~/components/ui/buttons/BaseButton'
 import { FormErrorMessage } from '~/components/ui/forms/FormErrorMessage'
 import { BasePanel } from '~/components/ui/panels/BasePanel'
 import { StepTitle } from '~/components/ui/typographies/StepTitle'
+import { sendToolDownload } from '~/features/analytics/utils/tool-event.client'
 import { ConvertFileList, ConvertFileListItem } from '~/features/file-convert/components/ConvertFileList'
 import { FileThumbnail } from '~/features/file-convert/components/FileThumbnail'
 import { toImageMetaLabel } from '~/features/image-convert/utils/image-label'
@@ -95,6 +96,7 @@ export const CropPanel = () => {
     })
     if (blob) {
       downloadBlob(blob, fileName)
+      sendToolDownload({ tool: 'crop', outputFormat: state.format }, 'single')
     }
   }
 

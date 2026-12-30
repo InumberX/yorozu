@@ -17,6 +17,10 @@
     // ErrorBoundary に 404 を表示させる。"single-page-application" にすると未列挙パスへ
     // JA ホームが 200 で返り、/fr がホームとして表示されてしまう。
     "not_found_handling": "none",
+    // /image/index.html を /image で返し、/image/ は /image へ寄せる。canonical・サイト内リンク・
+    // サイトマップの URL（末尾スラッシュなし）とそろえるため。既定の "auto-trailing-slash" は
+    // 逆に /image を /image/ へ寄せる。
+    "html_handling": "drop-trailing-slash",
   },
   "observability": {
     "enabled": true,

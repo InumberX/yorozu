@@ -44,6 +44,9 @@ vi.mock('~/features/image-convert/utils/image-thumbnail', () => ({
   },
 }))
 
+const { sendToolDownloadMock } = vi.hoisted(() => ({ sendToolDownloadMock: vi.fn() }))
+vi.mock('~/features/analytics/utils/tool-event.client', () => ({ sendToolDownload: sendToolDownloadMock }))
+
 import { ImageConvertPanel } from '~/features/image-convert/components/ImageConvertPanel'
 
 const createFile = (name: string, type = 'image/png') => new File(['x'], name, { type, lastModified: 1 })
@@ -316,6 +319,22 @@ describe('ImageConvertPanel', () => {
           '変換できなかったファイル: huge.png（1辺 16383px・100メガピクセル を超えています）, broken.png（画像を読み出せません）, odd.png（AVIF で書き出せませんでした）, crashed.png'
         )
       ).not.toBe(null)
+    })
+
+    test('保存したら、出力形式と保存のしかただけを計測に送る', async () => {
+      sendToolDownloadMock.mockClear()
+      createZipMock.mockResolvedValueOnce(new Blob(['zip']))
+      hookState.groups = [createGroup()]
+      result = renderWithProviders(<ImageConvertPanel />)
+
+      fireEvent.click(result.getByRole('link', { name: 'ダウンロード: a.avif' }))
+      fireEvent.click(result.getByRole('button', { name: 'すべてダウンロード（ZIP）: 2026/11/19 12:34' }))
+      await waitFor(() => expect(sendToolDownloadMock).toHaveBeenCalledTimes(2))
+      const target = { tool: 'image', outputFormat: 'avif' }
+      expect(sendToolDownloadMock.mock.calls).toEqual([
+        [target, 'single'],
+        [target, 'zip'],
+      ])
     })
 
     test('ZIP を作れなかったら、そのことを知らせる', async () => {

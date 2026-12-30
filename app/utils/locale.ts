@@ -36,6 +36,21 @@ export const getLangFromPathname = (pathname: string) => {
   return /^\/en(?:\/|$)/.test(pathname) ? LANG.EN : LANG.JA
 }
 
+// 末尾のスラッシュを落とす。prerender 中の location は `/image/` のようにスラッシュが付くが、
+// 公開 URL はスラッシュなしにそろえる（wrangler.jsonc の html_handling）。
+export const normalizePath = (path: string) => {
+  return path.length > 1 ? path.replace(/\/+$/, '') : path
+}
+
+// 同じページの、指定した言語のパス（JA=接頭辞なし / EN=/en）。
+export const getLocalePath = ({ pathname, lang }: { pathname: string; lang: string }) => {
+  const basePath = normalizePath(pathname).replace(/^\/en(?=\/|$)/, '') || '/'
+  if (lang === LANG.EN) {
+    return basePath === '/' ? '/en' : `/en${basePath}`
+  }
+  return basePath
+}
+
 export const getLangRoute = ({ lang }: { lang?: string }) => {
   const effectiveLang = lang ?? LANG.JA
   return effectiveLang === LANG.JA ? '' : `/${effectiveLang}`
