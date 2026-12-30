@@ -31,7 +31,7 @@
 - `ssr: false` では、loader を持つルートは**自分の path に含まれるパラメータ**が変わったときしか再検証されない。`:lang?` を path に持つのは `layout-public` だけなので、root と各ページは `/image` ⇄ `/en/image` の遷移で loaderData の `lang` が古いまま残る。**loader で `getLang` を呼ぶルートは `export const shouldRevalidate = shouldRevalidateOnLangChange`（`app/utils/locale.ts`）を必ず書く。** 漏れは `tests/routes/lang-revalidation.test.ts` が検出する。
 - **公開 URL は末尾スラッシュなしにそろえる**（`/image`、`/en/image`）。ASSETS は `html_handling: "drop-trailing-slash"` で `/image/index.html` を `/image` で返し、`/image/` を `/image` へ寄せる。prerender 中の `location.pathname` にはスラッシュが付くので、パスを URL として出すときは `normalizePath` か `getLocalePath`（`app/utils/locale.ts`）を通す。
 - メタ情報は `app/utils/meta.ts` の `getMetadata` が作る。hreflang（ja / en / x-default）と og:locale は全ページに付く。ページごとの title と description は `app/config/consts.ts` の `PAGE_INFO` に書き、ルートの `meta` から渡す。
-- `/robots.txt` と `/sitemap.xml` は画面を持たないルート（`app/routes/robots-txt/`・`sitemap-xml/`、中身は `app/utils/crawler-files.ts`）で、prerender で静的ファイルになる。サイトマップは `PAGES`（`app/config/paths.ts`）から作るので、ページを足せば載る。staging など index させないビルドの robots.txt は全体を `Disallow` にする。
+- `/robots.txt` と `/sitemap.xml` は画面を持たないルート（`app/routes/robots-txt/`・`sitemap-xml/`、中身は `app/utils/crawler-files.ts`）で、prerender で静的ファイルになる。サイトマップは `PAGES`（`app/config/paths.ts`）から作るので、ページを足せば載る。staging など index させないビルドの robots.txt は全体を `Disallow` にする。index させるかどうかは `app/config/env.ts` の `IS_INDEXABLE` だけで決め、ページの noindex もこれを見る。
 - prerender していないパスは 404 にする。ASSETS は `not_found_handling: "none"` で 404 を返し、Worker（`workers/handler.ts`）がページ遷移には SPA フォールバックを 404 で、`.data` やファイルにはプレーンな 404 を返す。`"single-page-application"` に戻すと未列挙パスに JA ホームが 200 で返り、`/fr` がホームとして表示される。404 ページの表示言語と `<html lang>` は URL から求める（`getLangFromPathname`）。
 
 ## ドキュメント

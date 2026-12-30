@@ -25,6 +25,7 @@
 | `YZ30_100` | `/video` / `/en/video` | 動画変換 | 動画を WebM に変換 | ○ |
 | `YZ40_100` | `/crop` / `/en/crop` | 画像切り抜き | 画像を比率や用途に合わせて切り抜き、回転・反転して書き出す | ○ |
 
+- **画面を持たないルート**: `/robots.txt` と `/sitemap.xml`。画面 ID は振らず、`prerender` で静的ファイルにする（`app/routes/robots-txt/`・`app/routes/sitemap-xml/`）。サイトマップには上の表の全ページが、日英とも載る。
 - **Not Found（404）**: 専用の `*`（キャッチオール）ルートは設けない。sugidama と同様に **React Router のエラーページ（root の `ErrorBoundary`）** で処理する。
 
 ## 各画面メモ

@@ -3,7 +3,7 @@ import type { MetaArgs } from 'react-router'
 
 import type { Route } from '~/+types/root'
 import { LANG, OG_IMAGE, OG_LOCALE } from '~/config/consts'
-import { NO_INDEX, NODE_ENV, SITE_URL } from '~/config/env'
+import { IS_INDEXABLE, SITE_URL } from '~/config/env'
 import { getLocalePath, getSiteInfo, normalizePath } from '~/utils/locale'
 
 type Props = {
@@ -128,7 +128,7 @@ export const getMetadata = ({
     },
   ]
 
-  if (NODE_ENV !== 'production' || NO_INDEX === 'true') {
+  if (!IS_INDEXABLE) {
     metadata.push({
       name: 'robots',
       content: 'noindex, nofollow',
