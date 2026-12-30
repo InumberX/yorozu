@@ -64,17 +64,20 @@ const createFile = (name: string) => new File(['x'], name, { type: 'image/png' }
 const OPTIONS: Options = { format: 'webp' }
 
 // 呼び出し元と同じく、Worker を作る関数と拡張子を渡す
+const onFinish = vi.fn()
 const useTarget = () =>
   useBatchConvert<Options>({
     createWorker: () => new Worker('worker.js'),
     getExtension: (options) => options.format,
     logLabel: 'test',
+    onFinish,
   })
 
 describe('useBatchConvert', () => {
   beforeEach(() => {
     workers.length = 0
     behaviors = []
+    onFinish.mockReset()
     vi.stubGlobal('Worker', FakeWorker)
     // jsdom の URL には createObjectURL / revokeObjectURL がないため、このテストの間だけ足す
     Object.defineProperty(URL, 'createObjectURL', { configurable: true, value: vi.fn(() => 'blob:x') })
@@ -114,6 +117,30 @@ describe('useBatchConvert', () => {
 
     expect(result.current.groups[0].failures).toEqual([{ name: 'a.png', code: 'ENCODE_FAILED' }])
     expect(result.current.groups[0].items.map((item) => item.sourceName)).toEqual(['b.png'])
+  })
+
+  test('最後まで終わったら、その回の結果を onFinish に 1 回だけ渡す', async () => {
+    behaviors = ['error', 'done']
+    const { result } = renderHook(() => useTarget())
+
+    await act(() => result.current.convert([createFile('a.png'), createFile('b.png')], OPTIONS))
+
+    expect(onFinish).toHaveBeenCalledTimes(1)
+    expect(onFinish).toHaveBeenCalledWith(result.current.groups[0])
+  })
+
+  test.each(['cancel', 'unmount'] as const)('途中でやめたら（%s）、onFinish を呼ばない', async (how) => {
+    behaviors = ['hang']
+    const { result, unmount } = renderHook(() => useTarget())
+
+    let converting: Promise<void> | undefined
+    act(() => {
+      converting = result.current.convert([createFile('a.png')], OPTIONS)
+    })
+    act(() => (how === 'cancel' ? result.current.cancel() : unmount()))
+    await act(() => converting as Promise<void>)
+
+    expect(onFinish).not.toHaveBeenCalled()
   })
 
   test('変換はできたが知らせることがあれば、結果に残す', async () => {

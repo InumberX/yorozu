@@ -17,6 +17,7 @@ import { IMAGE_OUTPUT_FORMATS, type ImageOutputFormat } from '~/features/image-c
 import { FORMAT_LABELS, toImageMetaLabel, toSettingLabel } from '~/features/image-convert/utils/image-label'
 import { type ImageThumbnailMeta, loadImageThumbnail } from '~/features/image-convert/utils/image-thumbnail'
 import { getFileType } from '~/utils/file'
+import { sendToolDownload } from '~/utils/tool-event.client'
 
 const FORM_ID = 'image-convert-form'
 
@@ -182,6 +183,9 @@ export const ImageConvertPanel = () => {
               megapixels: MAX_MEGAPIXELS,
               format: FORMAT_LABELS[groupOptions.format],
             }) || undefined
+          }
+          onDownload={(groupOptions, method) =>
+            sendToolDownload({ tool: 'image', outputFormat: groupOptions.format }, method)
           }
           zipNamePrefix="yorozu-images"
           logLabel="image-convert"

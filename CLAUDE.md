@@ -32,6 +32,7 @@
 - **公開 URL は末尾スラッシュなしにそろえる**（`/image`、`/en/image`）。ASSETS は `html_handling: "drop-trailing-slash"` で `/image/index.html` を `/image` で返し、`/image/` を `/image` へ寄せる。prerender 中の `location.pathname` にはスラッシュが付くので、パスを URL として出すときは `normalizePath` か `getLocalePath`（`app/utils/locale.ts`）を通す。
 - メタ情報は `app/utils/meta.ts` の `getMetadata` が作る。hreflang（ja / en / x-default）と og:locale は全ページに付く。ページごとの title と description は `app/config/consts.ts` の `PAGE_INFO` に書き、ルートの `meta` から渡す。
 - `/robots.txt` と `/sitemap.xml` は画面を持たないルート（`app/routes/robots-txt/`・`sitemap-xml/`、中身は `app/utils/crawler-files.ts`）で、prerender で静的ファイルになる。サイトマップは `PAGES`（`app/config/paths.ts`）から作るので、ページを足せば載る。staging など index させないビルドの robots.txt は全体を `Disallow` にする。index させるかどうかは `app/config/env.ts` の `IS_INDEXABLE` だけで決め、ページの noindex もこれを見る。
+- ツールの利用は GA4 のイベントで計測する（`app/utils/tool-event.client.ts`）。`tool_complete`（変換・書き出しができた）、`tool_fail`（できなかった。`error_code` ごと）、`tool_download`（保存した。`download_method` は `single` / `zip`）の 3 つで、どれも `tool_name` と `output_format` を持つ。**送るのは決まった値だけ。ファイル名・大きさ・件数・中身・エラーメッセージは送らない。** ツールを足すときは、変換の終わりで `sendToolResult`、保存したときに `sendToolDownload` を呼ぶ。
 - prerender していないパスは 404 にする。ASSETS は `not_found_handling: "none"` で 404 を返し、Worker（`workers/handler.ts`）がページ遷移には SPA フォールバックを 404 で、`.data` やファイルにはプレーンな 404 を返す。`"single-page-application"` に戻すと未列挙パスに JA ホームが 200 で返り、`/fr` がホームとして表示される。404 ページの表示言語と `<html lang>` は URL から求める（`getLangFromPathname`）。
 
 ## ドキュメント

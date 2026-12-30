@@ -11,6 +11,7 @@ import { toReductionLabel } from '~/features/file-convert/utils/convert-label'
 import { formatDateTime, formatDateTimeForFileName } from '~/utils/date'
 import { createZip, downloadBlob } from '~/utils/download'
 import { formatFileSize } from '~/utils/file'
+import type { DownloadMethod } from '~/utils/tool-event.client'
 
 export type ConvertResultsProps<O> = {
   groups: ConvertResultGroup<O>[]
@@ -23,6 +24,8 @@ export type ConvertResultsProps<O> = {
   getFailureReason?: (code: string, options: O) => string | undefined
   // 変換はできたが知らせておきたいこと（例: 音声を書き出せなかった）
   getWarningLabel?: (code: string) => string | undefined
+  // ファイルを保存したとき（single: 1 件ずつ / zip: まとめて）
+  onDownload?: (options: O, method: DownloadMethod) => void
   // まとめて保存する ZIP の名前の頭（例: yorozu-images）
   zipNamePrefix: string
   // console に出すときの見出し（例: image-convert）
@@ -56,6 +59,7 @@ const ConvertResultsGroup = <O,>({
   renderThumbnail,
   getFailureReason,
   getWarningLabel,
+  onDownload,
   zipNamePrefix,
   logLabel,
 }: ConvertResultsGroupProps<O>) => {
@@ -70,6 +74,7 @@ const ConvertResultsGroup = <O,>({
     try {
       const zip = await createZip(group.items.map((item) => ({ name: item.fileName, blob: item.blob })))
       downloadBlob(zip, `${zipNamePrefix}-${formatDateTimeForFileName(group.convertedAt)}.zip`)
+      onDownload?.(group.options, 'zip')
     } catch (error) {
       console.error(`[${logLabel}] failed to create zip`, error)
       setIsZipFailed(true)
@@ -149,6 +154,7 @@ const ConvertResultsGroup = <O,>({
                 href={item.url}
                 download={item.fileName}
                 className={styles.resultItem_download}
+                onClick={() => onDownload?.(group.options, 'single')}
                 aria-label={t('convert.results.downloadLabel', { name: item.fileName })}
               >
                 <span className={styles.resultItem_downloadText}>{t('convert.results.download')}</span>

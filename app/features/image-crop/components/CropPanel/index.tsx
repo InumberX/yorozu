@@ -27,6 +27,7 @@ import {
 } from '~/features/image-crop/utils/crop-state'
 import { downloadBlob } from '~/utils/download'
 import { getFileType } from '~/utils/file'
+import { sendToolDownload } from '~/utils/tool-event.client'
 
 // 画像切り抜きの操作。読み込む → サイズを決める → 切り抜く → 書き出す の 4 つの手順。
 // lg 以上は 2 列（左に STEP 01・02、右に STEP 03・04）、lg 未満は 01〜04 を縦に積む。
@@ -95,6 +96,7 @@ export const CropPanel = () => {
     })
     if (blob) {
       downloadBlob(blob, fileName)
+      sendToolDownload({ tool: 'crop', outputFormat: state.format }, 'single')
     }
   }
 

@@ -34,11 +34,13 @@ export type UseBatchConvertParams<O> = {
   getExtension: (options: O) => string
   // console に出すときの見出し（例: image-convert）
   logLabel: string
+  // 変換が最後まで終わったとき（中止したときと、画面を離れたときは呼ばない）
+  onFinish?: (group: ConvertResultGroup<O>) => void
 }
 
 // 複数のファイルを 1 つずつ Worker で変換する。
 // Worker は変換を始めるときに作り、終わったら止める（prerender の描画中には作らない）。
-export const useBatchConvert = <O>({ createWorker, getExtension, logLabel }: UseBatchConvertParams<O>) => {
+export const useBatchConvert = <O>({ createWorker, getExtension, logLabel, onFinish }: UseBatchConvertParams<O>) => {
   const workerRef = useRef<Worker | null>(null)
   const pendingRef = useRef<PendingRequest | null>(null)
   // 単調増加の番号。Date.now() は同じミリ秒でぶつかりうるため ID に使わない。
@@ -51,10 +53,10 @@ export const useBatchConvert = <O>({ createWorker, getExtension, logLabel }: Use
   const [groups, setGroups] = useState<ConvertResultGroup<O>[]>([])
 
   // 呼び出し元が毎回新しい関数を渡しても、作り直さずに最新のものを使う
-  const paramsRef = useRef({ createWorker, getExtension, logLabel })
+  const paramsRef = useRef({ createWorker, getExtension, logLabel, onFinish })
   useEffect(() => {
-    paramsRef.current = { createWorker, getExtension, logLabel }
-  }, [createWorker, getExtension, logLabel])
+    paramsRef.current = { createWorker, getExtension, logLabel, onFinish }
+  }, [createWorker, getExtension, logLabel, onFinish])
 
   const nextId = useCallback(() => {
     sequenceRef.current = sequenceRef.current + 1
@@ -216,8 +218,10 @@ export const useBatchConvert = <O>({ createWorker, getExtension, logLabel }: Use
       // 変換が終わるたびに Worker を止めて、そのメモリを手放す（次の変換で作り直す）。
       stopWorker(false)
 
-      updateGroups((current) => [{ id: nextId(), convertedAt: new Date(), options, items, failures }, ...current])
+      const group = { id: nextId(), convertedAt: new Date(), options, items, failures }
+      updateGroups((current) => [group, ...current])
       setStatus('done')
+      paramsRef.current.onFinish?.(group)
     },
     [convertFile, nextId, stopWorker, updateGroups]
   )

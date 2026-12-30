@@ -1,5 +1,7 @@
 import { useBatchConvert } from '~/features/file-convert/hooks/use-batch-convert'
+import type { ConvertResultGroup } from '~/features/file-convert/types'
 import type { VideoConvertOptions } from '~/features/video-convert/types'
+import { sendToolResult } from '~/utils/tool-event.client'
 
 const createWorker = () =>
   // Vite が Worker を解決できるよう、new URL には相対パスを渡す（エイリアスは使えない）。
@@ -10,6 +12,18 @@ const createWorker = () =>
 // 出力は WebM だけ（コーデックが VP9 でも VP8 でも同じ拡張子）
 const getExtension = () => 'webm'
 
+const handleFinish = ({ options, items, failures }: ConvertResultGroup<VideoConvertOptions>) => {
+  sendToolResult(
+    { tool: 'video', outputFormat: `webm_${options.codec}` },
+    { hasOutput: items.length > 0, errorCodes: failures.map((failure) => failure.code) }
+  )
+}
+
 // 動画を 1 つずつ Worker で変換する（中身は useBatchConvert）。
 export const useVideoConvert = () =>
-  useBatchConvert<VideoConvertOptions>({ createWorker, getExtension, logLabel: 'video-convert' })
+  useBatchConvert<VideoConvertOptions>({
+    createWorker,
+    getExtension,
+    logLabel: 'video-convert',
+    onFinish: handleFinish,
+  })

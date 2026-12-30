@@ -24,6 +24,7 @@ import {
 } from '~/features/video-convert/types'
 import { CODEC_LABELS, toSettingLabel, toVideoMetaLabel } from '~/features/video-convert/utils/video-label'
 import { loadVideoThumbnail, type VideoThumbnailMeta } from '~/features/video-convert/utils/video-thumbnail'
+import { sendToolDownload } from '~/utils/tool-event.client'
 
 const FORM_ID = 'video-convert-form'
 
@@ -205,6 +206,9 @@ export const VideoConvertPanel = () => {
             }) || undefined
           }
           getWarningLabel={(code) => t(`results.warnings.${code}`, { defaultValue: '' }) || undefined}
+          onDownload={(groupOptions, method) =>
+            sendToolDownload({ tool: 'video', outputFormat: `webm_${groupOptions.codec}` }, method)
+          }
           zipNamePrefix="yorozu-videos"
           logLabel="video-convert"
         />
