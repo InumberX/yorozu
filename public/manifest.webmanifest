@@ -1,6 +1,9 @@
 {
+  "id": "/",
+  "lang": "ja",
   "name": "yorozu",
   "short_name": "yorozu",
+  "description": "開発・web制作の便利ツールを集めた Webツールハブ。画像・動画の変換などが、すべてブラウザ内で完結します。",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

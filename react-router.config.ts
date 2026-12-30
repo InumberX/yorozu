@@ -6,5 +6,16 @@ import type { Config } from '@react-router/dev/config'
 // 全ロケール × 全ルートのパスを明示的に列挙する（app/routes.ts との対応は tests/routes/prerender.test.ts が確かめる）。
 export default {
   ssr: false,
-  prerender: ['/', '/image', '/video', '/crop', '/en', '/en/image', '/en/video', '/en/crop'],
+  prerender: [
+    '/',
+    '/image',
+    '/video',
+    '/crop',
+    '/en',
+    '/en/image',
+    '/en/video',
+    '/en/crop',
+    '/robots.txt',
+    '/sitemap.xml',
+  ],
 } satisfies Config

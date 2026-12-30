@@ -11,9 +11,12 @@ import { getMetadata } from '~/utils/meta'
 export const meta: MetaFunction = (args) => {
   const lang = (args.matches.find((match) => match.id === 'root')?.loaderData as { lang?: string })?.lang ?? LANG.JA
 
+  const { NAME, DESCRIPTION } = getPageInfo({ lang }).YZ20_100
+
   return getMetadata({
     args,
-    title: getPageInfo({ lang }).YZ20_100.NAME,
+    title: NAME,
+    description: DESCRIPTION,
   })
 }
 
