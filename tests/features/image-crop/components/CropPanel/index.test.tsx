@@ -24,6 +24,8 @@ const { imageState, exportState, downloadBlobMock } = vi.hoisted(() => ({
 vi.mock('~/features/image-crop/hooks/use-crop-image', () => ({ useCropImage: () => imageState }))
 vi.mock('~/features/image-crop/hooks/use-crop-export', () => ({ useCropExport: () => exportState }))
 vi.mock('~/utils/download', () => ({ downloadBlob: downloadBlobMock }))
+const { sendToolDownloadMock } = vi.hoisted(() => ({ sendToolDownloadMock: vi.fn() }))
+vi.mock('~/features/analytics/utils/tool-event.client', () => ({ sendToolDownload: sendToolDownloadMock }))
 
 import { CropPanel } from '~/features/image-crop/components/CropPanel'
 
@@ -170,6 +172,7 @@ describe('CropPanel', () => {
 
     fireEvent.click(result.getByRole('button', { name: /ダウンロード/ }))
     await waitFor(() => expect(downloadBlobMock).toHaveBeenCalledWith(blob, 'hero.photo-1200x630.webp'))
+    expect(sendToolDownloadMock.mock.calls).toEqual([[{ tool: 'crop', outputFormat: 'webp' }, 'single']])
     expect(exportState.exportImage).toHaveBeenCalledWith(
       expect.objectContaining({
         rotation: 0,
@@ -179,6 +182,18 @@ describe('CropPanel', () => {
         quality: 85,
       })
     )
+  })
+
+  test('書き出せなかったら、保存も計測もしない', async () => {
+    exportState.exportImage.mockResolvedValue(null)
+    result = renderWithProviders(<CropPanel />)
+    await load(result)
+
+    fireEvent.click(result.getByRole('button', { name: /ダウンロード/ }))
+    await waitFor(() => expect(exportState.exportImage).toHaveBeenCalled())
+    await act(async () => undefined)
+    expect(downloadBlobMock).not.toHaveBeenCalled()
+    expect(sendToolDownloadMock).not.toHaveBeenCalled()
   })
 
   test('書き出せなかったら知らせ、設定を変えたら知らせを消す', async () => {

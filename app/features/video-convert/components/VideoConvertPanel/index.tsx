@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next'
 import { InputRadio } from '~/components/ui/forms/InputRadio'
 import { InputRange } from '~/components/ui/forms/InputRange'
 import { InputSelect } from '~/components/ui/forms/InputSelect'
+import { sendToolDownload } from '~/features/analytics/utils/tool-event.client'
 import { ConvertFileList, ConvertFileListItem } from '~/features/file-convert/components/ConvertFileList'
 import { ConvertPanel } from '~/features/file-convert/components/ConvertPanel'
 import { ConvertResults } from '~/features/file-convert/components/ConvertResults'
@@ -205,6 +206,9 @@ export const VideoConvertPanel = () => {
             }) || undefined
           }
           getWarningLabel={(code) => t(`results.warnings.${code}`, { defaultValue: '' }) || undefined}
+          onDownload={(groupOptions, method) =>
+            sendToolDownload({ tool: 'video', outputFormat: `webm_${groupOptions.codec}` }, method)
+          }
           zipNamePrefix="yorozu-videos"
           logLabel="video-convert"
         />

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import type { CropExportRequest, CropExportResponse } from '~/features/image-crop/types'
+import { sendToolResult } from '~/features/analytics/utils/tool-event.client'
+import type { CropExportErrorCode, CropExportRequest, CropExportResponse } from '~/features/image-crop/types'
 
 export type CropExportStatus = 'idle' | 'exporting' | 'failed'
 
@@ -33,9 +34,14 @@ export const useCropExport = () => {
         const id = `${sequenceRef.current}`
         setStatus('exporting')
 
-        const finish = (blob: Blob | null) => {
+        // errorCode は、Worker が返したエラーの種類。Worker ごと落ちたなど、わからなければ null
+        const finish = (blob: Blob | null, errorCode: CropExportErrorCode | null = null) => {
           stop()
           setStatus(blob ? 'idle' : 'failed')
+          sendToolResult(
+            { tool: 'crop', outputFormat: request.format },
+            { hasOutput: !!blob, errorCodes: blob ? [] : [errorCode] }
+          )
           resolve(blob)
         }
 
@@ -55,7 +61,7 @@ export const useCropExport = () => {
           }
           if (event.data.type === 'error') {
             console.error(`[image-crop] ${event.data.code}: ${event.data.message}`)
-            finish(null)
+            finish(null, event.data.code)
             return
           }
           finish(event.data.blob)

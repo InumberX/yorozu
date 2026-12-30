@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next'
 import { InputCheckbox } from '~/components/ui/forms/InputCheckbox'
 import { InputRadio } from '~/components/ui/forms/InputRadio'
 import { InputRange } from '~/components/ui/forms/InputRange'
+import { sendToolDownload } from '~/features/analytics/utils/tool-event.client'
 import { ConvertFileList, ConvertFileListItem } from '~/features/file-convert/components/ConvertFileList'
 import { ConvertPanel } from '~/features/file-convert/components/ConvertPanel'
 import { ConvertResults } from '~/features/file-convert/components/ConvertResults'
@@ -182,6 +183,9 @@ export const ImageConvertPanel = () => {
               megapixels: MAX_MEGAPIXELS,
               format: FORMAT_LABELS[groupOptions.format],
             }) || undefined
+          }
+          onDownload={(groupOptions, method) =>
+            sendToolDownload({ tool: 'image', outputFormat: groupOptions.format }, method)
           }
           zipNamePrefix="yorozu-images"
           logLabel="image-convert"

@@ -47,18 +47,18 @@ export type ConvertResultItem = {
 
 // 変換できなかった 1 ファイル。code は Worker が返したエラーの種類で、
 // Worker ごと落ちた・打ち切られたなど、理由がわからないときは null。
-export type ConvertFailure = {
+export type ConvertFailure<C extends string = string> = {
   name: string
-  code: string | null
+  code: C | null
 }
 
 // 1 回の変換でできたもののまとまり
-export type ConvertResultGroup<O> = {
+export type ConvertResultGroup<O, C extends string = string> = {
   id: string
   convertedAt: Date
   options: O
   items: ConvertResultItem[]
-  failures: ConvertFailure[]
+  failures: ConvertFailure<C>[]
 }
 
 export type ConvertStatus = 'idle' | 'converting' | 'done'
